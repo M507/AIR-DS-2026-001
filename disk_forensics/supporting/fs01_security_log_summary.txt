@@ -1,0 +1,166 @@
+fs01 — Security.evtx selective summary (EIDs 4624/4625/4634/4647/4648/4672/4688/4697/4698/4720/4722/4724/4728/4732/4756/4768/4769/4776/5140/5142/5143/5145/1100/1102)
+window 2026-12-06 17:00Z -> 2026-12-07 08:00Z ; source: osdisk-fs01 -> Windows/Security.evtx (391,188,480 B)
+parse: pure-python python-evtx; scanned=472205 records, kept=10538 (this file = derived, read-only, no secret values: account names/IPs/paths only)
+========================================================================================
+
+EID histogram (kept):
+   5954 4688
+   3535 5145
+    352 4624
+    293 5140
+    277 4672
+     80 4634
+     20 4697
+     15 4648
+     10 5142
+      1 4647
+      1 1100
+
+## 4624 LogonType histogram
+      1 LogonType=0
+      2 LogonType=10
+      7 LogonType=2
+     84 LogonType=3
+    258 LogonType=5
+
+## 4624 interactive RDP (LogonType=10) — full rows
+2026-12-06 20:39:19.716928+00:00  user=adm.r.cruz  type=10  proc=C:\Windows\System32\svchost.exe  IpAddress=10.10.2.10
+2026-12-06 20:39:19.717102+00:00  user=adm.r.cruz  type=10  proc=C:\Windows\System32\svchost.exe  IpAddress=10.10.2.10
+
+## 4624 for adm.r.cruz (all types) — time / type / source IP
+2026-12-06 19:39:36.295771+00:00  LogonType=3  IpAddress=10.10.1.20
+2026-12-06 20:39:17.501204+00:00  LogonType=3  IpAddress=10.10.2.10
+2026-12-06 20:39:19.716928+00:00  LogonType=10  IpAddress=10.10.2.10
+2026-12-06 20:39:19.717102+00:00  LogonType=10  IpAddress=10.10.2.10
+2026-12-06 23:01:41.371838+00:00  LogonType=3  IpAddress=10.10.1.20
+2026-12-06 23:01:41.494720+00:00  LogonType=3  IpAddress=10.10.1.20
+2026-12-06 23:01:41.605173+00:00  LogonType=3  IpAddress=10.10.1.20
+2026-12-06 23:01:41.713253+00:00  LogonType=3  IpAddress=10.10.1.20
+2026-12-06 23:50:05.566776+00:00  LogonType=3  IpAddress=fe80::9cba:222:7a03:51b0
+
+## 4624 for svc_settle (settlement engine) — time / type / source IP / workstation
+2026-12-06 17:15:01.409533+00:00  LogonType=3  WorkstationName=SETTLEMENT-ENGINE-29942955-RTVGX  IpAddress=10.10.3.11
+2026-12-06 18:15:02.254251+00:00  LogonType=3  WorkstationName=SETTLEMENT-ENGINE-29943015-JRP7R  IpAddress=10.10.3.11
+2026-12-06 19:15:01.311827+00:00  LogonType=3  WorkstationName=SETTLEMENT-ENGINE-29943075-9BK7R  IpAddress=10.10.3.11
+2026-12-06 19:39:36.051722+00:00  LogonType=3  WorkstationName=-  IpAddress=10.10.1.20
+2026-12-06 19:39:57.923540+00:00  LogonType=3  WorkstationName=-  IpAddress=10.10.1.20
+2026-12-06 19:39:57.929605+00:00  LogonType=3  WorkstationName=-  IpAddress=10.10.1.20
+2026-12-06 20:15:01.319178+00:00  LogonType=3  WorkstationName=SETTLEMENT-ENGINE-29943135-DCK9N  IpAddress=10.10.3.11
+2026-12-06 20:29:53.930424+00:00  LogonType=3  WorkstationName=-  IpAddress=10.10.1.20
+2026-12-06 20:29:54.322004+00:00  LogonType=3  WorkstationName=-  IpAddress=10.10.1.20
+2026-12-06 20:29:54.442169+00:00  LogonType=3  WorkstationName=-  IpAddress=10.10.1.20
+2026-12-06 20:29:54.551220+00:00  LogonType=3  WorkstationName=-  IpAddress=10.10.1.20
+2026-12-06 21:15:01.455143+00:00  LogonType=3  WorkstationName=SETTLEMENT-ENGINE-29943195-SBJL9  IpAddress=10.10.3.11
+2026-12-06 22:15:01.280060+00:00  LogonType=3  WorkstationName=SETTLEMENT-ENGINE-29943255-D77S8  IpAddress=10.10.3.11
+2026-12-06 23:10:51.126289+00:00  LogonType=3  WorkstationName=ca01  IpAddress=10.10.1.25
+2026-12-06 23:11:22.275675+00:00  LogonType=3  WorkstationName=ca01  IpAddress=10.10.1.25
+2026-12-06 23:11:22.385502+00:00  LogonType=3  WorkstationName=ca01  IpAddress=10.10.1.25
+2026-12-06 23:11:22.496462+00:00  LogonType=3  WorkstationName=ca01  IpAddress=10.10.1.25
+2026-12-06 23:15:01.687002+00:00  LogonType=3  WorkstationName=SETTLEMENT-ENGINE-29943315-LVSBF  IpAddress=10.10.3.11
+2026-12-06 23:43:06.970501+00:00  LogonType=3  WorkstationName=fs01  IpAddress=10.10.1.15
+2026-12-07 00:00:04.251925+00:00  LogonType=3  WorkstationName=fs01  IpAddress=127.0.0.1
+
+## 4648 explicit-credential logons — target / subject / source
+      5 SubjectUserName=fs01$	TargetUserName=pGMSA_59e1fd0b$	TargetServerName=localhost	IpAddress=-
+      1 SubjectUserName=-	TargetUserName=svc_settle	TargetServerName=fs01.corp.mizanchain.com	IpAddress=127.0.0.1
+      1 SubjectUserName=-	TargetUserName=svc_settle	TargetServerName=fs01.corp.mizanchain.com	IpAddress=10.10.1.15
+      1 SubjectUserName=fs01$	TargetUserName=UMFD-2	TargetServerName=localhost	IpAddress=-
+      1 SubjectUserName=fs01$	TargetUserName=UMFD-1	TargetServerName=localhost	IpAddress=-
+      1 SubjectUserName=fs01$	TargetUserName=UMFD-0	TargetServerName=localhost	IpAddress=-
+      1 SubjectUserName=fs01$	TargetUserName=FS01$	TargetServerName=fs01$	IpAddress=-
+      1 SubjectUserName=fs01$	TargetUserName=DWM-2	TargetServerName=localhost	IpAddress=-
+      1 SubjectUserName=fs01$	TargetUserName=DWM-1	TargetServerName=localhost	IpAddress=-
+      1 SubjectUserName=fs01$	TargetUserName=adm.r.cruz	TargetServerName=localhost	IpAddress=10.10.2.10
+      1 SubjectUserName=fs01$	TargetUserName=adm.r.cruz	TargetServerName=fs01.corp.mizanchain.com	IpAddress=fe80::9cba:222:7a03:51b0
+
+## 4697 service installs — ServiceName / ServiceFileName (no attacker service; winpmem = IR acquisition driver)
+      1 ServiceName=WpnUserService_c280c7	ServiceFileName=C:\Windows\system32\svchost.exe -k UnistackSvcGroup
+      1 ServiceName=winpmem	ServiceFileName=C:\Windows\Temp\winpmem.sys
+      1 ServiceName=UserDataSvc_c280c7	ServiceFileName=C:\Windows\system32\svchost.exe -k UnistackSvcGroup
+      1 ServiceName=UnistoreSvc_c280c7	ServiceFileName=C:\Windows\System32\svchost.exe -k UnistackSvcGroup
+      1 ServiceName=UdkUserSvc_c280c7	ServiceFileName=C:\Windows\system32\svchost.exe -k UdkSvcGroup
+      1 ServiceName=PrintWorkflowUserSvc_c280c7	ServiceFileName=C:\Windows\system32\svchost.exe -k PrintWorkflow
+      1 ServiceName=PimIndexMaintenanceSvc_c280c7	ServiceFileName=C:\Windows\system32\svchost.exe -k UnistackSvcGroup
+      1 ServiceName=P9RdrService_c280c7	ServiceFileName=C:\Windows\system32\svchost.exe -k P9RdrService -p
+      1 ServiceName=OneSyncSvc_c280c7	ServiceFileName=C:\Windows\system32\svchost.exe -k UnistackSvcGroup
+      1 ServiceName=NPSMSvc_c280c7	ServiceFileName=C:\Windows\system32\svchost.exe -k LocalService -p
+      1 ServiceName=DevicesFlowUserSvc_c280c7	ServiceFileName=C:\Windows\system32\svchost.exe -k DevicesFlow
+      1 ServiceName=DevicePickerUserSvc_c280c7	ServiceFileName=C:\Windows\system32\svchost.exe -k DevicesFlow
+      1 ServiceName=DeviceAssociationBrokerSvc_c280c7	ServiceFileName=C:\Windows\system32\svchost.exe -k DevicesFlow -p
+      1 ServiceName=CredentialEnrollmentManagerUserSvc_c280c7	ServiceFileName=C:\Windows\system32\CredentialEnrollmentManager.exe
+      1 ServiceName=ConsentUxUserSvc_c280c7	ServiceFileName=C:\Windows\system32\svchost.exe -k DevicesFlow
+      1 ServiceName=CloudBackupRestoreSvc_c280c7	ServiceFileName=C:\Windows\system32\svchost.exe -k UnistackSvcGroup
+      1 ServiceName=CDPUserSvc_c280c7	ServiceFileName=C:\Windows\system32\svchost.exe -k UnistackSvcGroup
+      1 ServiceName=cbdhsvc_c280c7	ServiceFileName=C:\Windows\system32\svchost.exe -k ClipboardSvcGroup -p
+      1 ServiceName=CaptureService_c280c7	ServiceFileName=C:\Windows\system32\svchost.exe -k LocalService -p
+      1 ServiceName=BluetoothUserService_c280c7	ServiceFileName=C:\Windows\system32\svchost.exe -k BthAppGroup -p
+
+## 1100 / 1102 (event-log service shutdown / log cleared)
+2026-12-06 17:42:17.802261+00:00 | 1100 | Microsoft-Windows-Eventlog | 
+1102 (log cleared) present: 0
+
+## 5140 share accesses — ShareName histogram
+    176 ShareName=\\*\IPC$
+     32 ShareName=\\*\Projects
+     24 ShareName=\\*\Treasury
+     24 ShareName=\\*\Finance
+     13 ShareName=\\*\HR
+     11 ShareName=\\*\IT
+      9 ShareName=\\*\C$
+      4 ShareName=\\*\Backups$
+
+## 5145 file-share accesses — ShareName histogram
+   1304 ShareName=\\*\Projects
+    802 ShareName=\\*\Treasury
+    699 ShareName=\\*\Finance
+    260 ShareName=\\*\IPC$
+    207 ShareName=\\*\HR
+    166 ShareName=\\*\Backups$
+     88 ShareName=\\*\IT
+      9 ShareName=\\*\C$
+
+## 5145 — SubjectUserName histogram (upstream = baseline users; adm.r.cruz/WSxx$ = collection)
+    619 SubjectUserName=d.okafor
+    536 SubjectUserName=a.berg
+    519 SubjectUserName=svc_settle
+    427 SubjectUserName=l.mansour
+    296 SubjectUserName=n.tanaka
+    208 SubjectUserName=adm.r.cruz
+    194 SubjectUserName=p.silva
+    144 SubjectUserName=WS02$
+    132 SubjectUserName=fs01$
+    126 SubjectUserName=r.cruz
+    124 SubjectUserName=LOCAL SERVICE
+    117 SubjectUserName=WS07$
+     53 SubjectUserName=o.haddad
+     40 SubjectUserName=WS03$
+
+## 5145 — adm.r.cruz access timeline (per-minute), all shares
+      2 2026-12-06 19:39
+     16 2026-12-06 23:01
+     30 2026-12-06 23:43
+     32 2026-12-06 23:44
+     88 2026-12-06 23:50
+     32 2026-12-07 00:00
+     16 2026-12-07 01:28
+     16 2026-12-07 04:25
+     34 2026-12-07 05:31
+     34 2026-12-07 05:34
+     34 2026-12-07 05:35
+     34 2026-12-07 05:38
+     22 2026-12-07 05:39
+     18 2026-12-07 05:41
+      8 2026-12-07 05:56
+
+## 5145 — adm.r.cruz per-share counts
+    152 ShareName=\\*\Backups$
+     18 ShareName=\\*\Finance
+     14 ShareName=\\*\HR
+     11 ShareName=\\*\IT
+      9 ShareName=\\*\C$
+      4 ShareName=\\*\Projects
+
+NOTE: the file shares are heavily used by MANY baseline lab accounts (d.okafor, a.berg, svc_settle, p.silva,
+n.tanaka, l.mansour, r.cruz, o.haddad) and machine accounts (WS02$/WS03$/WS07$, fs01$) throughout the window;
+most of the above is normal business access. Attacker-relevant signal = the adm.r.cruz cluster at 23:43–00:01Z
+(and adm.r.cruz logons via web01 10.10.1.20 at 23:01Z), which coincides with the RunCommand collection (DF-52).

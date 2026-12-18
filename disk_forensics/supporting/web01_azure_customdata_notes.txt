@@ -1,0 +1,11 @@
+# web01: Azure VM customData / bootstrap captured by the attacker (ad/ dir)
+# Source: osdisk-web01.vhd (read-only). Values redacted.
+
+Files captured under CUS-777777/ad/:
+  CustomData.bin   (== bootstrap.ps1, sha256 8f090ae4…)
+  bootstrap.ps1    (Mizan Chain IT first-boot bootstrap; lab provisioning script)
+  bootstrap.ps1.txt
+  unattend.xml.txt (Azure unattend; adminPassword NOT reproduced)
+
+Purpose: the operator harvested the VM's Azure customData/unattend — a provisioning-data
+source that can contain local-admin credentials and internal configuration.

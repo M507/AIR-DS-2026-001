@@ -1,0 +1,168 @@
+# Azure Logs - Microsoft 365 / Exchange / CloudApp events (Objective 10)
+# Sources: law-mizan-soc/OfficeActivity.jsonl ; m365-ual/ual.jsonl ; defender-xdr/hunting/CloudAppEvents.jsonl ; m365-exchange/*
+
+## OfficeActivity (Sentinel) - all rows
+2026-12-06T14:18:56Z         | MemberAdded                    | Microsoft Teams Sync                   | ip=                | Mizan Chain
+2026-12-06T17:55:28Z         | Set-ConditionalAccessPolicy    | NT SERVICE\MSExchangeAdminApiNetCore ( | ip=70.152.160.151:17362 | 
+2026-12-06T17:55:30Z         | New-ConditionalAccessPolicy    | NT SERVICE\MSExchangeAdminApiNetCore ( | ip=70.152.160.151:19717 | 
+2026-12-06T17:58:15Z         | Set-ConditionalAccessPolicy    | NT SERVICE\MSExchangeAdminApiNetCore ( | ip=70.152.160.150:14869 | 
+2026-12-06T17:58:15Z         | Set-ConditionalAccessPolicy    | NT SERVICE\MSExchangeAdminApiNetCore ( | ip=70.152.160.150:17274 | 
+2026-12-06T18:05:16Z         | Set-ConditionalAccessPolicy    | NT SERVICE\MSExchangeAdminApiNetCore ( | ip=70.152.153.252:18640 | 
+2026-12-06T18:05:18Z         | Set-ConditionalAccessPolicy    | NT SERVICE\MSExchangeAdminApiNetCore ( | ip=70.152.153.252:21647 | 
+2026-12-06T21:02:53Z         | SiteCollectionAdminAdded       | helpdesk.temp@mizanchain.com           | ip=20.190.190.100  | helpdesk.temp@mizanchain.com
+2026-12-06T21:02:53Z         | SiteCollectionCreated          | helpdesk.temp@mizanchain.com           | ip=20.190.190.100  | 
+2026-12-06T21:02:53Z         | SharingPolicyChanged           | helpdesk.temp@mizanchain.com           | ip=20.190.190.100  | 
+2026-12-06T21:02:53Z         | SiteLocksChanged               | helpdesk.temp@mizanchain.com           | ip=20.190.190.100  | 
+2026-12-06T21:02:53Z         | SharingPolicyChanged           | helpdesk.temp@mizanchain.com           | ip=20.190.190.100  | 
+2026-12-06T21:02:53Z         | SiteCollectionAdminRemoved     | helpdesk.temp@mizanchain.com           | ip=20.190.190.100  | SHAREPOINT\system
+2026-12-06T21:03:28Z         | Set-Mailbox                    | NT SERVICE\MSExchangeAdminApiNetCore ( | ip=[2603:1046:c0c:1c05:365:be:0:30]:23955 | 
+2026-12-06T23:00:42Z         | MemberRoleChanged              | Microsoft Teams Sync                   | ip=                | Mizan Chain
+2026-12-06T23:22:10Z         | MemberRoleChanged              | Microsoft Teams Sync                   | ip=                | Mizan Chain
+2026-12-06T23:26:03Z         | SearchQueryPerformed           | app@sharepoint                         | ip=40.126.53.24    | 
+2026-12-06T23:26:05Z         | BaselineSecurityModeThirdPartyAppHPA | app@sharepoint                         | ip=40.126.53.24    | 
+2026-12-06T23:26:28Z         | New-Mailbox                    | NT SERVICE\MSExchangeAdminApiNetCore ( | ip=[2603:1086:300:53::11]:13750 | 
+2026-12-06T23:26:36Z         | New-Mailbox                    | NT SERVICE\MSExchangeAdminApiNetCore ( | ip=[2603:1086:300:53::11]:13750 | 
+2026-12-06T23:26:36Z         | New-Mailbox                    | NT SERVICE\MSExchangeAdminApiNetCore ( | ip=[2603:1086:300:53::11]:13749 | 
+2026-12-06T23:26:56Z         | SearchQueryPerformed           | app@sharepoint                         | ip=40.126.53.25    | 
+2026-12-06T23:27:20Z         | Set-Mailbox                    | NT SERVICE\MSExchangeAdminApiNetCore ( | ip=[2603:1086:300:53::11]:12321 | 
+2026-12-06T23:27:22Z         | Set-Mailbox                    | NT SERVICE\MSExchangeAdminApiNetCore ( | ip=[2603:1086:300:53::11]:12983 | 
+2026-12-06T23:27:23Z         | Set-Mailbox                    | NT SERVICE\MSExchangeAdminApiNetCore ( | ip=[2603:1086:300:53::11]:12322 | 
+2026-12-06T23:27:23Z         | Set-Mailbox                    | NT SERVICE\MSExchangeAdminApiNetCore ( | ip=[2603:1086:300:53::11]:12983 | 
+2026-12-06T23:27:23Z         | Set-Mailbox                    | NT SERVICE\MSExchangeAdminApiNetCore ( | ip=[2603:1086:300:53::11]:12983 | 
+2026-12-06T23:27:24Z         | Set-Mailbox                    | NT SERVICE\MSExchangeAdminApiNetCore ( | ip=[2603:1086:300:53::11]:12322 | 
+2026-12-06T23:27:34Z         | SearchQueryPerformed           | app@sharepoint                         | ip=40.126.53.25    | 
+2026-12-06T23:28:25Z         | SearchQueryPerformed           | app@sharepoint                         | ip=40.126.53.24    | 
+2026-12-06T23:29:51Z         | SearchQueryPerformed           | app@sharepoint                         | ip=40.126.53.24    | 
+2026-12-06T23:30:36Z         | SearchQueryPerformed           | app@sharepoint                         | ip=40.126.53.24    | 
+
+## defender CloudAppEvents - attack-window
+2026-12-06T19:11:28Z         | Search                                   | Emergency Admin                    | ip=                      
+2026-12-06T19:11:29Z         | Search                                   | Emergency Admin                    | ip=                      
+2026-12-06T19:11:30Z         | Search                                   | Emergency Admin                    | ip=                      
+2026-12-06T19:11:30Z         | Search                                   | Emergency Admin                    | ip=                      
+2026-12-06T19:11:31Z         | Validate                                 | Emergency Admin                    | ip=                      
+2026-12-06T19:11:31Z         | Validate                                 | Emergency Admin                    | ip=                      
+2026-12-06T19:11:32Z         | Search                                   | Emergency Admin                    | ip=                      
+2026-12-06T19:11:33Z         | Search                                   | Emergency Admin                    | ip=                      
+2026-12-06T19:11:33Z         | Validate                                 | Emergency Admin                    | ip=                      
+2026-12-06T19:11:33Z         | Search                                   | Emergency Admin                    | ip=                      
+2026-12-06T19:11:33Z         | Search                                   | Emergency Admin                    | ip=                      
+2026-12-06T19:11:33Z         | Search                                   | Emergency Admin                    | ip=                      
+2026-12-06T19:11:34Z         | Search                                   | Emergency Admin                    | ip=                      
+2026-12-06T19:11:44Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-06T19:11:44Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-06T19:11:44Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-06T19:11:44Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-06T19:11:44Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-06T19:11:44Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-06T19:11:45Z         | Validate                                 | Cloud Admin (IT)                   | ip=                      
+2026-12-06T19:11:45Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-06T19:11:45Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-06T19:11:45Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-06T19:11:45Z         | Validate                                 | Cloud Admin (IT)                   | ip=                      
+2026-12-06T19:11:46Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-06T19:11:46Z         | Validate                                 | Cloud Admin (IT)                   | ip=                      
+2026-12-06T19:17:55Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-06T19:17:56Z         | Validate                                 | Cloud Admin (IT)                   | ip=                      
+2026-12-06T19:17:56Z         | Validate                                 | Cloud Admin (IT)                   | ip=                      
+2026-12-06T19:17:56Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-06T19:17:57Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-06T19:17:57Z         | Validate                                 | Cloud Admin (IT)                   | ip=                      
+2026-12-06T19:33:12Z         | Add service principal.                   | Microsoft Graph                    | ip=                      
+2026-12-06T20:59:48Z         | Add owner to application.                | Helpdesk Temp                      | ip=                      
+2026-12-06T20:59:48Z         | Add application.                         | Helpdesk Temp                      | ip=                      
+2026-12-06T20:59:48Z         | Create application – Certificates and se | Helpdesk Temp                      | ip=                      
+2026-12-06T20:59:57Z         | Update application – Certificates and se | Helpdesk Temp                      | ip=                      
+2026-12-06T20:59:57Z         | Update application.                      | Helpdesk Temp                      | ip=                      
+2026-12-06T20:59:57Z         | Add owner to service principal.          | Helpdesk Temp                      | ip=                      
+2026-12-06T20:59:57Z         | Add service principal.                   | Helpdesk Temp                      | ip=                      
+2026-12-06T21:02:53Z         | SiteCollectionAdminRemoved               | Helpdesk Temp                      | ip=20.190.190.100        
+2026-12-06T21:02:53Z         | SharingPolicyChanged                     | Helpdesk Temp                      | ip=20.190.190.100        
+2026-12-06T21:02:53Z         | SharingPolicyChanged                     | Helpdesk Temp                      | ip=20.190.190.100        
+2026-12-06T21:02:53Z         | SiteCollectionAdminAdded                 | Helpdesk Temp                      | ip=20.190.190.100        
+2026-12-06T21:02:53Z         | SiteCollectionCreated                    | Helpdesk Temp                      | ip=20.190.190.100        
+2026-12-06T21:02:53Z         | SiteLocksChanged                         | Helpdesk Temp                      | ip=20.190.190.100        
+2026-12-06T21:02:59Z         | Update user.                             | Office 365 SharePoint Online       | ip=                      
+2026-12-06T21:02:59Z         | Update user.                             | Office 365 SharePoint Online       | ip=                      
+2026-12-06T21:03:28Z         | Set-Mailbox                              | Office 365 SharePoint Online       | ip=2603:1046:c0c:1c05:365
+2026-12-06T23:00:19Z         | Add member to role.                      | Renzon Cruz (admin)                | ip=                      
+2026-12-06T23:00:30Z         | O365SyncAdminUserPromotion               | Helpdesk Temp                      | ip=172.17.0.6            
+2026-12-06T23:00:30Z         | O365SyncAdminUserPromotion               | Helpdesk Temp                      | ip=172.17.0.6            
+2026-12-06T23:00:40Z         | Add member to group.                     | Microsoft Teams Services           | ip=                      
+2026-12-06T23:00:41Z         | Add owner to group.                      | Microsoft Teams Services           | ip=                      
+2026-12-06T23:00:42Z         | MemberRoleChanged                        | microsoft teams sync               | ip=                      
+2026-12-06T23:03:03Z         | Set-ConditionalAccessPolicy              |                                    | ip=                      
+2026-12-06T23:03:04Z         | Set-ConditionalAccessPolicy              |                                    | ip=                      
+2026-12-06T23:03:04Z         | Set-ConditionalAccessPolicy              |                                    | ip=                      
+2026-12-06T23:03:05Z         | Set-ConditionalAccessPolicy              |                                    | ip=                      
+2026-12-06T23:03:05Z         | Set-ConditionalAccessPolicy              |                                    | ip=                      
+2026-12-06T23:21:53Z         | Add member to role.                      | Renzon Cruz (admin)                | ip=                      
+2026-12-06T23:22:02Z         | Update application.                      | Renzon Cruz (admin)                | ip=                      
+2026-12-06T23:22:02Z         | Update application – Certificates and se | Renzon Cruz (admin)                | ip=                      
+2026-12-06T23:22:02Z         | Update service principal.                | Renzon Cruz (admin)                | ip=                      
+2026-12-06T23:22:08Z         | Add member to group.                     | Microsoft Teams Services           | ip=                      
+2026-12-06T23:22:08Z         | Add owner to group.                      | Microsoft Teams Services           | ip=                      
+2026-12-06T23:22:10Z         | MemberRoleChanged                        | microsoft teams sync               | ip=                      
+2026-12-06T23:22:12Z         | O365SyncAdminUserPromotion               | Renzon Cruz (admin)                | ip=172.17.0.6            
+2026-12-06T23:24:43Z         | Update application.                      | Renzon Cruz (admin)                | ip=                      
+2026-12-06T23:24:43Z         | Update service principal.                | Renzon Cruz (admin)                | ip=                      
+2026-12-06T23:24:43Z         | Update application – Certificates and se | Renzon Cruz (admin)                | ip=                      
+2026-12-06T23:26:03Z         | SearchQueryPerformed                     | SIM-Vendor Cloud Backup Connector  | ip=40.126.53.24          
+2026-12-06T23:26:05Z         | BaselineSecurityModeThirdPartyAppHPA     | SIM-Vendor Cloud Backup Connector  | ip=40.126.53.24          
+2026-12-06T23:26:28Z         | New-Mailbox                              | 766ef332-38e5-4cb4-920c-baa478e39f | ip=2603:1086:300:53:0:0:0
+2026-12-06T23:26:36Z         | New-Mailbox                              | 766ef332-38e5-4cb4-920c-baa478e39f | ip=2603:1086:300:53:0:0:0
+2026-12-06T23:26:36Z         | New-Mailbox                              | 766ef332-38e5-4cb4-920c-baa478e39f | ip=2603:1086:300:53:0:0:0
+2026-12-06T23:26:56Z         | SearchQueryPerformed                     | SIM-Vendor Cloud Backup Connector  | ip=40.126.53.25          
+2026-12-06T23:27:20Z         | Set-Mailbox                              | 766ef332-38e5-4cb4-920c-baa478e39f | ip=2603:1086:300:53:0:0:0
+2026-12-06T23:27:22Z         | Set-Mailbox                              | 766ef332-38e5-4cb4-920c-baa478e39f | ip=2603:1086:300:53:0:0:0
+2026-12-06T23:27:23Z         | Set-Mailbox                              | 766ef332-38e5-4cb4-920c-baa478e39f | ip=2603:1086:300:53:0:0:0
+2026-12-06T23:27:23Z         | Set-Mailbox                              | 766ef332-38e5-4cb4-920c-baa478e39f | ip=2603:1086:300:53:0:0:0
+2026-12-06T23:27:23Z         | Set-Mailbox                              | 766ef332-38e5-4cb4-920c-baa478e39f | ip=2603:1086:300:53:0:0:0
+2026-12-06T23:27:24Z         | Set-Mailbox                              | 766ef332-38e5-4cb4-920c-baa478e39f | ip=2603:1086:300:53:0:0:0
+2026-12-06T23:27:34Z         | SearchQueryPerformed                     | SIM-Vendor Cloud Backup Connector  | ip=40.126.53.25          
+2026-12-06T23:28:25Z         | SearchQueryPerformed                     | SIM-Vendor Cloud Backup Connector  | ip=40.126.53.24          
+2026-12-06T23:29:51Z         | SearchQueryPerformed                     | SIM-Vendor Cloud Backup Connector  | ip=40.126.53.24          
+2026-12-06T23:30:36Z         | SearchQueryPerformed                     | SIM-Vendor Cloud Backup Connector  | ip=40.126.53.24          
+2026-12-07T04:19:17Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-07T04:19:18Z         | Validate                                 | Cloud Admin (IT)                   | ip=                      
+2026-12-07T04:19:19Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-07T04:19:19Z         | Validate                                 | Cloud Admin (IT)                   | ip=                      
+2026-12-07T04:19:19Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-07T04:19:19Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-07T04:19:19Z         | Validate                                 | Cloud Admin (IT)                   | ip=                      
+2026-12-07T06:05:28Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-07T06:05:30Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-07T06:05:30Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-07T06:05:30Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-07T06:05:30Z         | Validate                                 | Cloud Admin (IT)                   | ip=                      
+2026-12-07T06:05:30Z         | Validate                                 | Cloud Admin (IT)                   | ip=                      
+2026-12-07T06:05:31Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-07T06:05:31Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-07T06:05:31Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-07T06:05:31Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-07T06:05:31Z         | Validate                                 | Cloud Admin (IT)                   | ip=                      
+2026-12-07T06:05:32Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-07T06:05:32Z         | Search                                   | Cloud Admin (IT)                   | ip=                      
+2026-12-07T07:55:51Z         | Add service principal.                   | certificate                        | ip=                      
+2026-12-07T08:29:45Z         | Add service principal.                   | certificate                        | ip=                      
+
+## Mailboxes (ForwardingSmtpAddress empty => no-auto-forward)
+  a.berg@mizanchain.com                                      | forward=None | audit=True
+  c.hybrid@mizanchain.com                                    | forward=None | audit=True
+  d.okafor@mizanchain.com                                    | forward=None | audit=True
+  DiscoverySearchMailbox{D919BA05-46A6-415f-80AD-7E09334BB852}@mizanchain.onmicrosoft.com | forward=None | audit=False
+  e.costa@mizanchain.com                                     | forward=None | audit=True
+  helpdesk.temp@mizanchain.com                               | forward=None | audit=True
+  h.larsen@mizanchain.com                                    | forward=None | audit=True
+  j.doe@mizanchain.com                                       | forward=None | audit=True
+  k.mueller@mizanchain.com                                   | forward=None | audit=True
+  l.mansour@mizanchain.com                                   | forward=None | audit=True
+  l.novak@mizanchain.com                                     | forward=None | audit=True
+  m.khan@mizanchain.com                                      | forward=None | audit=True
+  n.tanaka@mizanchain.com                                    | forward=None | audit=True
+  o.haddad@mizanchain.com                                    | forward=None | audit=True
+  p.silva@mizanchain.com                                     | forward=None | audit=True
+  r.patel@mizanchain.com                                     | forward=None | audit=True
+  r.cruz@mizanchain.com                                      | forward=None | audit=True
+  adm.r.cruz@mizanchain.com                                  | forward=None | audit=True
+  s.ahmed@mizanchain.com                                     | forward=None | audit=True

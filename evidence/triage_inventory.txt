@@ -1,0 +1,416 @@
+# Host-Triage Collection Inventory (Forensics Triage/extracted)
+# Generated during triage collection
+
+## Collections
+Mizan-ca01-kape-20261207  size=1.7G files=580
+Mizan-dc01-kape-20261207  size=776M files=272
+Mizan-egress01-triage-20261207  size=2.3G files=199
+Mizan-fs01-kape-20261207  size=2.1G files=873
+Mizan-k8s01-triage-20261207  size=2.2G files=201
+Mizan-k8s02-triage-20261207  size=1.8G files=175
+Mizan-lnx01-triage-20261207  size=8.8G files=1259
+Mizan-web01-kape-20261207  size=2.0G files=867
+Mizan-ws01-kape-20261207  size=2.2G files=4908
+Mizan-ws01-metadata-20261207  size=582M files=12
+Mizan-ws02-kape-20261207  size=1.8G files=4351
+Mizan-ws02-metadata-20261207  size=615M files=12
+Mizan-ws03-kape-20261207  size=2.0G files=4686
+Mizan-ws03-metadata-20261207  size=537M files=12
+Mizan-ws04-kape-20261207  size=2.2G files=4551
+Mizan-ws04-metadata-20261207  size=578M files=12
+Mizan-ws05-kape-20261207  size=2.1G files=4670
+Mizan-ws05-metadata-20261207  size=561M files=12
+Mizan-ws06-kape-20261207  size=2.0G files=2051
+Mizan-ws07-kape-20261207  size=2.2G files=2110
+
+## Windows KAPE: results/ files
+--- Mizan-ca01-kape-20261207/results ---
+Windows.Forensics.Usn.json
+Windows.Network.ArpCache.json
+Windows.Network.Netstat.json
+Windows.NTFS.MFT.json
+Windows.System.DNSCache.json
+Windows.System.Pslist.json
+Windows.System.Services.json
+Windows.System.TaskScheduler%2FAnalysis.json
+Windows.Triage.Targets%2FAll_Matches_Metadata.json
+Windows.Triage.Targets%2FSearchGlobs.json
+Windows.Triage.Targets%2FUploads.json
+--- Mizan-dc01-kape-20261207/results ---
+Windows.Forensics.Usn.json
+Windows.Network.ArpCache.json
+Windows.Network.Netstat.json
+Windows.NTFS.MFT.json
+Windows.System.DNSCache.json
+Windows.System.Pslist.json
+Windows.System.Services.json
+Windows.System.TaskScheduler%2FAnalysis.json
+Windows.Triage.Targets%2FAll_Matches_Metadata.json
+Windows.Triage.Targets%2FSearchGlobs.json
+Windows.Triage.Targets%2FUploads.json
+--- Mizan-fs01-kape-20261207/results ---
+Windows.Forensics.Usn.json
+Windows.Network.ArpCache.json
+Windows.Network.Netstat.json
+Windows.NTFS.MFT.json
+Windows.System.DNSCache.json
+Windows.System.Pslist.json
+Windows.System.Services.json
+Windows.System.TaskScheduler%2FAnalysis.json
+Windows.Triage.Targets%2FAll_Matches_Metadata.json
+Windows.Triage.Targets%2FSearchGlobs.json
+Windows.Triage.Targets%2FUploads.json
+--- Mizan-web01-kape-20261207/results ---
+Windows.Forensics.Usn.json
+Windows.Network.ArpCache.json
+Windows.Network.Netstat.json
+Windows.NTFS.MFT.json
+Windows.System.DNSCache.json
+Windows.System.Pslist.json
+Windows.System.Services.json
+Windows.System.TaskScheduler%2FAnalysis.json
+Windows.Triage.Targets%2FAll_Matches_Metadata.json
+Windows.Triage.Targets%2FSearchGlobs.json
+Windows.Triage.Targets%2FUploads.json
+--- Mizan-ws01-kape-20261207/results ---
+Windows.Triage.Targets%2FAll_Matches_Metadata.json
+Windows.Triage.Targets%2FSearchGlobs.json
+Windows.Triage.Targets%2FUploads.json
+--- Mizan-ws02-kape-20261207/results ---
+Windows.Triage.Targets%2FAll_Matches_Metadata.json
+Windows.Triage.Targets%2FSearchGlobs.json
+Windows.Triage.Targets%2FUploads.json
+--- Mizan-ws03-kape-20261207/results ---
+Windows.Triage.Targets%2FAll_Matches_Metadata.json
+Windows.Triage.Targets%2FSearchGlobs.json
+Windows.Triage.Targets%2FUploads.json
+--- Mizan-ws04-kape-20261207/results ---
+Windows.Triage.Targets%2FAll_Matches_Metadata.json
+Windows.Triage.Targets%2FSearchGlobs.json
+Windows.Triage.Targets%2FUploads.json
+--- Mizan-ws05-kape-20261207/results ---
+Windows.Triage.Targets%2FAll_Matches_Metadata.json
+Windows.Triage.Targets%2FSearchGlobs.json
+Windows.Triage.Targets%2FUploads.json
+--- Mizan-ws06-kape-20261207/results ---
+Windows.Forensics.Usn.json
+Windows.Network.ArpCache.json
+Windows.Network.Netstat.json
+Windows.NTFS.MFT.json
+Windows.System.DNSCache.json
+Windows.System.Pslist.json
+Windows.System.Services.json
+Windows.System.TaskScheduler%2FAnalysis.json
+Windows.Triage.Targets%2FAll_Matches_Metadata.json
+Windows.Triage.Targets%2FSearchGlobs.json
+Windows.Triage.Targets%2FUploads.json
+--- Mizan-ws07-kape-20261207/results ---
+Windows.Forensics.Usn.json
+Windows.Network.ArpCache.json
+Windows.Network.Netstat.json
+Windows.NTFS.MFT.json
+Windows.System.DNSCache.json
+Windows.System.Pslist.json
+Windows.System.Services.json
+Windows.System.TaskScheduler%2FAnalysis.json
+Windows.Triage.Targets%2FAll_Matches_Metadata.json
+Windows.Triage.Targets%2FSearchGlobs.json
+Windows.Triage.Targets%2FUploads.json
+
+## Windows KAPE: uploads/auto artifact categories with counts
+--- Mizan-ca01-kape-20261207 ---
+    454 C%3A/Windows/System32
+     66 C%3A/Windows/Prefetch
+     30 C%3A/ProgramData/Microsoft
+     10 C%3A/Windows/ServiceProfiles
+--- Mizan-dc01-kape-20261207 ---
+    186 C%3A/Windows/Prefetch
+     34 C%3A/Windows/System32
+     25 C%3A/ProgramData/Microsoft
+      7 C%3A/Windows/AppCompat
+--- Mizan-fs01-kape-20261207 ---
+    466 C%3A/Windows/System32
+    209 C%3A/Windows/Prefetch
+     70 C%3A/Users/mzcadmin
+     65 C%3A/Users/adm.r.cruz
+     25 C%3A/Users/pGMSA_59e1fd0b$
+     10 C%3A/Windows/ServiceProfiles
+      8 C%3A/Windows/AppCompat
+--- Mizan-web01-kape-20261207 ---
+    466 C%3A/Windows/System32
+    209 C%3A/Windows/Prefetch
+     77 C%3A/Users/adm.r.cruz
+     26 C%3A/ProgramData/Microsoft
+     17 C%3A/Users/%2ENET v4.5 Classic
+     17 C%3A/Users/%2ENET v4.5
+     15 C%3A/Users/Default
+     10 C%3A/Windows/ServiceProfiles
+      7 C%3A/Windows/AppCompat
+      1 C%3A/Users/Public
+--- Mizan-ws01-kape-20261207 ---
+   4041 C%3A/Users/r.cruz
+    505 C%3A/Windows/System32
+    260 C%3A/Windows/Prefetch
+     38 C%3A/ProgramData/Microsoft
+     27 C%3A/Windows/appcompat
+     13 C%3A/Users/Default
+     10 C%3A/Windows/ServiceProfiles
+      1 C%3A/Users/Public
+      1 C%3A/Program Files/WindowsApps
+--- Mizan-ws02-kape-20261207 ---
+   3464 C%3A/Users/a.berg
+    501 C%3A/Windows/System32
+    287 C%3A/Windows/Prefetch
+     37 C%3A/ProgramData/Microsoft
+     26 C%3A/Windows/appcompat
+     13 C%3A/Users/Default
+     10 C%3A/Windows/ServiceProfiles
+      1 C%3A/Users/Public
+      1 C%3A/Program Files/WindowsApps
+--- Mizan-ws03-kape-20261207 ---
+   3859 C%3A/Users/d.okafor
+    502 C%3A/Windows/System32
+    265 C%3A/Windows/Prefetch
+     26 C%3A/Windows/appcompat
+     13 C%3A/Users/Default
+     10 C%3A/Windows/ServiceProfiles
+--- Mizan-ws04-kape-20261207 ---
+   4010 C%3A/Users/n.tanaka
+    456 C%3A/Windows/System32
+     33 C%3A/ProgramData/Microsoft
+     25 C%3A/Windows/appcompat
+     13 C%3A/Users/Default
+      1 C%3A/Users/Public
+      1 C%3A/Program Files/WindowsApps
+--- Mizan-ws05-kape-20261207 ---
+   3846 C%3A/Users/p.silva
+    502 C%3A/Windows/System32
+    274 C%3A/Windows/Prefetch
+     26 C%3A/Windows/appcompat
+     10 C%3A/Windows/ServiceProfiles
+--- Mizan-ws06-kape-20261207 ---
+   1273 C%3A/Users/o.haddad
+    495 C%3A/Windows/System32
+    226 C%3A/Windows/Prefetch
+     28 C%3A/Windows/appcompat
+      9 C%3A/Windows/ServiceProfiles
+--- Mizan-ws07-kape-20261207 ---
+   1285 C%3A/Users/l.mansour
+    497 C%3A/Windows/System32
+    230 C%3A/Windows/Prefetch
+     28 C%3A/Windows/appcompat
+     21 C%3A/ProgramData/Microsoft
+     13 C%3A/Users/Default
+     10 C%3A/Windows/ServiceProfiles
+      1 C%3A/Users/Public
+
+## Evtx counts per collection
+197  Mizan-ca01-kape-20261207/
+0  Mizan-dc01-kape-20261207/
+0  Mizan-egress01-triage-20261207/
+204  Mizan-fs01-kape-20261207/
+0  Mizan-k8s01-triage-20261207/
+0  Mizan-k8s02-triage-20261207/
+0  Mizan-lnx01-triage-20261207/
+204  Mizan-web01-kape-20261207/
+200  Mizan-ws01-kape-20261207/
+0  Mizan-ws01-metadata-20261207/
+200  Mizan-ws02-kape-20261207/
+0  Mizan-ws02-metadata-20261207/
+200  Mizan-ws03-kape-20261207/
+0  Mizan-ws03-metadata-20261207/
+200  Mizan-ws04-kape-20261207/
+0  Mizan-ws04-metadata-20261207/
+200  Mizan-ws05-kape-20261207/
+0  Mizan-ws05-metadata-20261207/
+195  Mizan-ws06-kape-20261207/
+196  Mizan-ws07-kape-20261207/
+
+## Registry hives (SAM/SYSTEM/SECURITY/SOFTWARE/NTUSER/Amcache) per KAPE host
+--- Mizan-ca01-kape-20261207 ---
+C%3A/Windows/System32/config/SAM
+C%3A/Windows/System32/config/SECURITY
+C%3A/Windows/System32/config/SYSTEM
+C%3A/Windows/System32/config/SOFTWARE
+C%3A/Windows/System32/config/RegBack/SAM
+C%3A/Windows/System32/config/RegBack/SECURITY
+C%3A/Windows/System32/config/RegBack/SYSTEM
+C%3A/Windows/System32/config/RegBack/SOFTWARE
+C%3A/Windows/ServiceProfiles/NetworkService/NTUSER.DAT
+C%3A/Windows/ServiceProfiles/LocalService/NTUSER.DAT
+--- Mizan-dc01-kape-20261207 ---
+C%3A/Windows/System32/config/SECURITY
+C%3A/Windows/System32/config/SYSTEM
+C%3A/Windows/System32/config/SOFTWARE
+C%3A/Windows/System32/config/RegBack/SAM
+C%3A/Windows/System32/config/RegBack/SECURITY
+C%3A/Windows/System32/config/RegBack/SYSTEM
+C%3A/Windows/System32/config/RegBack/SOFTWARE
+C%3A/Windows/AppCompat/Programs/Amcache.hve
+--- Mizan-fs01-kape-20261207 ---
+C%3A/Users/pGMSA_59e1fd0b$/NTUSER.DAT
+C%3A/Users/pGMSA_59e1fd0b$/AppData/Local/Microsoft/Windows/UsrClass.dat
+C%3A/Users/mzcadmin/NTUSER.DAT
+C%3A/Users/mzcadmin/AppData/Local/Microsoft/Windows/UsrClass.dat
+C%3A/Users/adm.r.cruz/NTUSER.DAT
+C%3A/Users/adm.r.cruz/AppData/Local/Microsoft/Windows/UsrClass.dat
+C%3A/Windows/System32/config/SAM
+C%3A/Windows/System32/config/SECURITY
+C%3A/Windows/System32/config/SYSTEM
+C%3A/Windows/System32/config/SOFTWARE
+C%3A/Windows/System32/config/RegBack/SAM
+C%3A/Windows/System32/config/RegBack/SECURITY
+C%3A/Windows/System32/config/RegBack/SYSTEM
+C%3A/Windows/System32/config/RegBack/SOFTWARE
+C%3A/Windows/AppCompat/Programs/Amcache.hve
+C%3A/Windows/ServiceProfiles/NetworkService/NTUSER.DAT
+C%3A/Windows/ServiceProfiles/LocalService/NTUSER.DAT
+--- Mizan-web01-kape-20261207 ---
+C%3A/Users/Default/NTUSER.DAT
+C%3A/Users/%2ENET v4.5/NTUSER.DAT
+C%3A/Users/%2ENET v4.5/AppData/Local/Microsoft/Windows/UsrClass.dat
+C%3A/Users/%2ENET v4.5 Classic/NTUSER.DAT
+C%3A/Users/%2ENET v4.5 Classic/AppData/Local/Microsoft/Windows/UsrClass.dat
+C%3A/Users/adm.r.cruz/NTUSER.DAT
+C%3A/Users/adm.r.cruz/AppData/Local/Microsoft/Windows/UsrClass.dat
+C%3A/Windows/System32/config/SAM
+C%3A/Windows/System32/config/SECURITY
+C%3A/Windows/System32/config/SYSTEM
+C%3A/Windows/System32/config/SOFTWARE
+C%3A/Windows/System32/config/RegBack/SAM
+C%3A/Windows/System32/config/RegBack/SECURITY
+C%3A/Windows/System32/config/RegBack/SYSTEM
+C%3A/Windows/System32/config/RegBack/SOFTWARE
+C%3A/Windows/AppCompat/Programs/Amcache.hve
+C%3A/Windows/ServiceProfiles/NetworkService/NTUSER.DAT
+C%3A/Windows/ServiceProfiles/LocalService/NTUSER.DAT
+--- Mizan-ws01-kape-20261207 ---
+C%3A/Users/Default/NTUSER.DAT
+C%3A/Users/r.cruz/NTUSER.DAT
+C%3A/Users/r.cruz/AppData/Local/Microsoft/Windows/UsrClass.dat
+C%3A/Windows/appcompat/Programs/Amcache.hve
+C%3A/Windows/System32/config/SAM
+C%3A/Windows/System32/config/SECURITY
+C%3A/Windows/System32/config/SYSTEM
+C%3A/Windows/System32/config/SOFTWARE
+C%3A/Windows/ServiceProfiles/NetworkService/NTUSER.DAT
+C%3A/Windows/ServiceProfiles/LocalService/NTUSER.DAT
+--- Mizan-ws02-kape-20261207 ---
+C%3A/Users/Default/NTUSER.DAT
+C%3A/Users/a.berg/NTUSER.DAT
+C%3A/Windows/appcompat/Programs/Amcache.hve
+C%3A/Windows/System32/config/SAM
+C%3A/Windows/System32/config/SECURITY
+C%3A/Windows/System32/config/SYSTEM
+C%3A/Windows/System32/config/SOFTWARE
+C%3A/Windows/ServiceProfiles/NetworkService/NTUSER.DAT
+C%3A/Windows/ServiceProfiles/LocalService/NTUSER.DAT
+--- Mizan-ws03-kape-20261207 ---
+C%3A/Users/Default/NTUSER.DAT
+C%3A/Users/d.okafor/NTUSER.DAT
+C%3A/Users/d.okafor/AppData/Local/Microsoft/Windows/UsrClass.dat
+C%3A/Windows/appcompat/Programs/Amcache.hve
+C%3A/Windows/System32/config/SAM
+C%3A/Windows/System32/config/SECURITY
+C%3A/Windows/System32/config/SYSTEM
+C%3A/Windows/System32/config/SOFTWARE
+C%3A/Windows/ServiceProfiles/NetworkService/NTUSER.DAT
+C%3A/Windows/ServiceProfiles/LocalService/NTUSER.DAT
+--- Mizan-ws04-kape-20261207 ---
+C%3A/Users/Default/NTUSER.DAT
+C%3A/Users/n.tanaka/NTUSER.DAT
+C%3A/Users/n.tanaka/AppData/Local/Microsoft/Windows/UsrClass.dat
+C%3A/Windows/appcompat/Programs/Amcache.hve
+C%3A/Windows/System32/config/SAM
+C%3A/Windows/System32/config/SECURITY
+C%3A/Windows/System32/config/SYSTEM
+C%3A/Windows/System32/config/SOFTWARE
+--- Mizan-ws05-kape-20261207 ---
+C%3A/Users/p.silva/NTUSER.DAT
+C%3A/Users/p.silva/AppData/Local/Microsoft/Windows/UsrClass.dat
+C%3A/Windows/appcompat/Programs/Amcache.hve
+C%3A/Windows/System32/config/SAM
+C%3A/Windows/System32/config/SECURITY
+C%3A/Windows/System32/config/SYSTEM
+C%3A/Windows/System32/config/SOFTWARE
+C%3A/Windows/ServiceProfiles/NetworkService/NTUSER.DAT
+C%3A/Windows/ServiceProfiles/LocalService/NTUSER.DAT
+--- Mizan-ws06-kape-20261207 ---
+C%3A/Users/o.haddad/NTUSER.DAT
+C%3A/Users/o.haddad/AppData/Local/Microsoft/Windows/UsrClass.dat
+C%3A/Windows/appcompat/Programs/Amcache.hve
+C%3A/Windows/System32/config/SAM
+C%3A/Windows/System32/config/SECURITY
+C%3A/Windows/System32/config/SYSTEM
+C%3A/Windows/System32/config/SOFTWARE
+C%3A/Windows/ServiceProfiles/NetworkService/NTUSER.DAT
+C%3A/Windows/ServiceProfiles/LocalService/NTUSER.DAT
+--- Mizan-ws07-kape-20261207 ---
+C%3A/Users/Default/NTUSER.DAT
+C%3A/Users/l.mansour/NTUSER.DAT
+C%3A/Users/l.mansour/AppData/Local/Microsoft/Windows/UsrClass.dat
+C%3A/Windows/appcompat/Programs/Amcache.hve
+C%3A/Windows/System32/config/SAM
+C%3A/Windows/System32/config/SECURITY
+C%3A/Windows/System32/config/SYSTEM
+C%3A/Windows/System32/config/SOFTWARE
+C%3A/Windows/ServiceProfiles/NetworkService/NTUSER.DAT
+C%3A/Windows/ServiceProfiles/LocalService/NTUSER.DAT
+
+## Prefetch counts per KAPE host
+66  Mizan-ca01-kape-20261207
+186  Mizan-dc01-kape-20261207
+209  Mizan-fs01-kape-20261207
+209  Mizan-web01-kape-20261207
+260  Mizan-ws01-kape-20261207
+287  Mizan-ws02-kape-20261207
+265  Mizan-ws03-kape-20261207
+0  Mizan-ws04-kape-20261207
+274  Mizan-ws05-kape-20261207
+226  Mizan-ws06-kape-20261207
+230  Mizan-ws07-kape-20261207
+
+## Linux/k8s/egress: [root] top-level + velociraptor collection names
+--- Mizan-lnx01-triage-20261207 ---
+etc
+opt
+tmp
+var
+  velociraptor collections:
+    changed_file_inventory
+    journal
+    log_inventory
+    metadata
+    runtime_tmp
+    syslog
+    targeted_files
+--- Mizan-egress01-triage-20261207 ---
+etc
+var
+  velociraptor collections:
+    changed_file_inventory
+    journal
+    log_inventory
+    metadata
+    syslog
+    targeted_files
+--- Mizan-k8s01-triage-20261207 ---
+etc
+var
+  velociraptor collections:
+    changed_file_inventory
+    journal
+    log_inventory
+    metadata
+    syslog
+    targeted_files
+--- Mizan-k8s02-triage-20261207 ---
+etc
+var
+  velociraptor collections:
+    changed_file_inventory
+    journal
+    log_inventory
+    metadata
+    syslog
+    targeted_files

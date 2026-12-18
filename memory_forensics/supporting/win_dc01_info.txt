@@ -1,0 +1,23 @@
+
+Variable	Value
+
+Kernel Base	0xf805c1400000
+DTB	0x5290000
+Symbols	file:///root/.cache/volatility3/symbols/windows/ntkrnlmp.pdb/5ABAED61925DE868DCA375CDA4B5789C-1.json.xz
+Is64Bit	True
+IsPAE	False
+layer_name	0 WindowsIntel32e
+memory_layer	1 FileLayer
+KdVersionBlock	0xf805c220a9b0
+Major/Minor	15.26100
+MachineType	34404
+KeNumberProcessors	2
+SystemTime	2026-12-07 04:24:04+00:00
+NtSystemRoot	C:\Windows
+NtProductType	NtProductLanManNt
+NtMajorVersion	10
+NtMinorVersion	0
+PE MajorOperatingSystemVersion	10
+PE MinorOperatingSystemVersion	0
+PE Machine	34404
+PE TimeDateStamp	Sun Sep 23 20:09:08 2029

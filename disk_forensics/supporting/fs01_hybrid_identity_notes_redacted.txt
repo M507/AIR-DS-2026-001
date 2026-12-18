@@ -1,0 +1,1434 @@
+fs01 — hybrid identity / Entra / cloud-collection evidence (redacted)
+Source: RunCommand Status 65..202 + TerminalServices + Service Control Manager + ProvisioningAgent Admin log.
+No token, secret, key, hash or customer PII value is reproduced.
+
+### RunCommand_65  2026-12-06T21:20:51  (success)
+fs01
+HIT AADConnectProvisioningAgent AzureADConnectAgentUpdater Running Running | 
+
+### RunCommand_67  2026-12-06T21:23:57  (success)
+fs01
+
+
+Name : AADConnectProvisioningAgent
+State : Running
+StartName : corp.mizanchain.com\pGMSA_59e1fd0b$
+PathName : "C:\Program Files\Microsoft Azure AD Connect Provisioning Agent\AADConnectProvisioningAgent.exe"
+
+
+
+
+
+
+
+WARNING: Waiting for service 'Microsoft Azure AD Connect Provisioning Agent (AADConnectProvisioningAgent)' to stop...
+WARNING: Waiting for service 'Microsoft Azure AD Connect Provisioning Agent (AADConnectProvisioningAgent)' to stop...
+WARNING: Waiting for service 'Microsoft Azure AD Connect Provisioning Agent (AADConnectProvisioningAgent)' to stop...
+WARNING: Waiting for service 'Microsoft Azure AD Connect Provisioning Agent (AADConnectProvisioningAgent)' to stop...
+WARNING: Waiting for service 'Microsoft Azure AD Connect Provisioning Agent (AADConnectProvisioningAgent)' to start...
+
+Name Status
+---- ------
+AADConnectProvisioningAgent Running
+
+
+
+DONE | 
+
+### RunCommand_72  2026-12-06T21:32:18  (success)
+fs01
+DIR C:\Program Files\Microsoft Azure AD Connect Provisioning Agent
+
+FullName 
+-------- 
+C:\Program Files\Microsoft Azure AD Connect Provisioning Agent\RegistrationPowershell\Microsoft.ApplicationProxy.Con...
+C:\Program Files\Microsoft Azure AD Connect Provisioning Agent\<REDACTED-TOKEN> 
+C:\Program Files\Microsoft Azure AD Connect Provisioning Agent\<REDACTED-TOKEN> 
+C:\Program Files\Microsoft Azure AD Connect Provisioning Agent\<REDACTED-TOKEN> 
+C:\Program Files\Microsoft Azure AD Connect Provisioning Agent\Utility 
+C:\Program Files\Microsoft Azure AD Connect Provisioning Agent\UpdaterAgentSetup 
+C:\Program Files\Microsoft Azure AD Connect Provisioning Agent\Resources\EULAs 
+C:\Program Files\Microsoft Azure AD Connect Provisioning Agent\Resources 
+
+
+
+DIR C:\ProgramData\Microsoft Azure AD Connect Provisioning Agent
+
+
+TaskName State
+-------- -----
+Property Definition Sync Disabled
+LocalUserSyncDataAvailable Ready
+MouseSyncDataAvailable Ready
+PenSyncDataAvailable Ready
+RemoteMouseSyncDataAvailable Ready
+RemotePenSyncDataAvailable Ready
+RemoteTouchpadSyncDataAvailable Ready
+syncpensettings Ready
+TouchpadSyncDataAvailable Ready
+Synchronize Language Settings Ready
+Background Synchronization Disabled
+Logon Synchronization Disabled
+ForceSynchronizeTime Ready
+SynchronizeTime Ready
+SynchronizeTimeZone Ready
+Work Folders Logon Synchroni... Ready
+Device-Sync Disabled
+
+
+
+DONE | 
+
+### RunCommand_77  2026-12-06T21:35:51  (success)
+fs01
+C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent
+C:\ProgramData\Microsoft\Provisioning
+C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Trace\<REDACTED-TOKEN>
+C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Trace\<REDACTED-TOKEN>
+C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Trace\<REDACTED-TOKEN>
+C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Trace\<REDACTED-TOKEN>
+C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Trace\<REDACTED-TOKEN>
+C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Trace\<REDACTED-TOKEN>
+C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Trace\<REDACTED-TOKEN>
+C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Trace\<REDACTED-TOKEN>
+C:\ProgramData\Microsoft\DiagnosticLogCSP\Collectors\<REDACTED-TOKEN>
+C:\ProgramData\Microsoft\DiagnosticLogCSP\Collectors\<REDACTED-TOKEN>
+C:\ProgramData\Microsoft\DiagnosticLogCSP\Collectors\<REDACTED-TOKEN>
+C:\ProgramData\Microsoft\DiagnosticLogCSP\Collectors\<REDACTED-TOKEN>
+C:\ProgramData\Microsoft\User Account Pictures\NT SERVICE+AADConnectProvisioningAgent.dat
+C:\ProgramData\Microsoft\Windows\AppxProvisioning.xml
+C:\ProgramData\Package Cache\{09BF923B-CBE8-4E80-BD38-9FB5EA4B0B8B}v1.1.2509.0\Microsoft.SCIM.Provisioning.Setup.msi
+C:\ProgramData\Package Cache\{CE0F9B40-045D-403B-A96F-E930B9EA994C}\<REDACTED-TOKEN
+
+### RunCommand_80  2026-12-06T21:39:57  (success)
+fs01
+== dir exists base=True endpoints=False
+== base acl
+MIZAN\pGMSA_59e1fd0b$ | FullControl | Allow
+NT SERVICE\AADConnectProvisioningAgent | 268435456 | Allow
+NT SERVICE\AADConnectProvisioningAgent | FullControl | Allow
+NT AUTHORITY\SYSTEM | FullControl | Allow
+BUILTIN\Administrators | FullControl | Allow
+BUILTIN\Users | ReadAndExecute, Synchronize | Allow
+Everyone | ReadAndExecute, Synchronize | Allow
+== gmsa sid
+<REDACTED-TOKEN>
+== proc
+7720 \
+== base owner
+NT AUTHORITY\SYSTEM
+DONE | Method invocation failed because [<REDACTED-TOKEN>] does not contain a method named 
+'GetOwner'.
+At C:\Packages\Plugins\<REDACTED-TOKEN>\1.1.23\Downloads\script80.ps1:8 char:115
++ ... ctProvisioningAgent.exe'" | ForEach-Object { $o=$_.GetOwner(); "$($_. ...
++ ~~~~~~~~~~~~~~~~
+ + CategoryInfo : InvalidOperation: (GetOwner:String) [], RuntimeException
+ + FullyQualifiedErrorId : MethodNotFound
+ 
+
+### RunCommand_82  2026-12-06T21:41:15  (success)
+fs01
+== proc owner
+pid=7720 owner=MIZAN\pGMSA_59e1fd0b$
+== svc startname
+corp.mizanchain.com\pGMSA_59e1fd0b$
+== create dir
+created
+== acl grant svc=<REDACTED-TOKEN>
+processed file: C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Endpoints
+Successfully processed 1 files; Failed processing 0 files
+processed file: C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Endpoints
+Successfully processed 1 files; Failed processing 0 files
+processed file: C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent
+Successfully processed 1 files; Failed processing 0 files
+== ep acl now
+MIZAN\pGMSA_59e1fd0b$ | FullControl | Allow
+NT SERVICE\AADConnectProvisioningAgent | FullControl | Allow
+MIZAN\pGMSA_59e1fd0b$ | FullControl | Allow
+NT SERVICE\AADConnectProvisioningAgent | FullControl | Allow
+NT SERVICE\AADConnectProvisioningAgent | 268435456 | Allow
+NT AUTHORITY\SYSTEM | FullControl | Allow
+BUILTIN\Administrators | FullControl | Allow
+BUILTIN\Users | ReadAndExecute, Synchronize | Allow
+Everyone | ReadAndExecute, Synchronize | Allow
+== dns
+== egress
+False
+True
+DONE | 
+
+### RunCommand_84  2026-12-06T21:43:02  (success)
+fs01
+== dns servers
+10.10.1.10
+provisioningapi.microsoftonline.com azureDNS= sysDNS=
+aadapms.com azureDNS= sysDNS=
+login.microsoftonline.com azureDNS=20.190.177.19 sysDNS=20.190.181.2
+graph.microsoft.com azureDNS=20.20.32.96 sysDNS=40.126.53.25
+== restart
+WARNING: Waiting for service 'Microsoft Azure AD Connect Provisioning Agent (AADConnectProvisioningAgent)' to stop...
+WARNING: Waiting for service 'Microsoft Azure AD Connect Provisioning Agent (AADConnectProvisioningAgent)' to stop...
+WARNING: Waiting for service 'Microsoft Azure AD Connect Provisioning Agent (AADConnectProvisioningAgent)' to stop...
+WARNING: Waiting for service 'Microsoft Azure AD Connect Provisioning Agent (AADConnectProvisioningAgent)' to stop...
+WARNING: Waiting for service 'Microsoft Azure AD Connect Provisioning Agent (AADConnectProvisioningAgent)' to stop...
+WARNING: Waiting for service 'Microsoft Azure AD Connect Provisioning Agent (AADConnectProvisioningAgent)' to stop...
+WARNING: Waiting for service 'Microsoft Azure AD Connect Provisioning Agent (AADConnectProvisioningAgent)' to stop...
+WARNING: Waiting for service 'Microsoft Azure AD Connect Provisioning Agent (AADConnectProvisioningAgent)' to stop...
+WARNING: Waiting for service 'Microsoft Azure AD Connect Provisioning Agent (AADConnectProvisioningAgent)' to stop...
+WARNING: Waiting for service 'Microsoft Azure AD Connect Provisioning Agent (AADCo
+
+### RunCommand_85  2026-12-06T21:43:47  (success)
+fs01
+== endpoints file now
+endpoints.txt 181
+== config hosts
+== resolve more
+provisioningapi.microsoftonline.com -> NORESULT
+aadapms.com -> NORESULT
+<REDACTED-TOKEN> -> CNAME <REDACTED-TOKEN>
+<REDACTED-TOKEN> -> A 57.154.201.1
+servicebus.windows.net -> A 65.55.54.16
+login.windows.net -> CNAME a.privatelink.msidentity.com
+login.windows.net -> CNAME prda.aadg.msidentity.com
+login.windows.net -> CNAME www.tm.a.prd.aadg.akadns.net
+aadcdn.msftauth.net -> CNAME www.tm.aadcdn.msftauth.akadns.net
+aadcdn.msftauth.net -> CNAME aadcdn.msftauth.edgekey.net
+aadcdn.msftauth.net -> CNAME e329293.dscd.akamaiedge.net
+== connect test
+<REDACTED-TOKEN> :443 True
+aadapms.com :443 False
+DONE | Select-String : Cannot find path 'C:\ProgramData\Microsoft\Azure AD Connect Provisioning 
+Agent\<REDACTED-TOKEN>' because it does not exist.
+At C:\Packages\Plugins\<REDACTED-TOKEN>\1.1.23\Downloads\script85.ps1:4 char:25
++ ... fig hosts"; Select-String -Path "$d\AADConnectProvisioningAgent.exe.c ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ + CategoryInfo : ObjectNotFound: (C:\ProgramData\...gent.exe.config:String) [Select-String], ItemNotFound 
+ Exception
+ + FullyQualifiedErrorId : PathNotFound,<REDACTED-TOKEN>
+ 
+
+### RunCommand_89  2026-12-06T21:45:49  (success)
+fs01
+ENDPOINTSFILE:
+{"Bootstrap":["https://<REDACTED-TOKEN>/"],"TrustRenewal":["https://<REDACTED-TOKEN>/renewTrust"]}
+DIR:
+d----- Config 1
+d----- Endpoints 1
+d----- Trace 1
+TRACE <REDACTED-TOKEN>
+LINES 131
+AADConnectProvisioningAgent.exe Error: 0 : RustEventLogger.Initialize: Event Viewer initialization failed 3 consecutive time(s). Suppressing initialization attempts for 5 minutes. Exception: 'Unable to load DLL 'pap_connector_lib.dll': The specified module could not be found. (Exception from HRESULT: 0x8007007E)'
+AADConnectProvisioningAgent.exe Error: 0 : Unable to initialize metrics collector, exception: 'System.UnauthorizedAccessException: Access to the registry key 'Global' is denied.
+ at <REDACTED-TOKEN>()'
+AADConnectProvisioningAgent.exe Error: 0 : Unable to initialize performance counters, exception: 'The requested Performance Counter is not a custom counter, it has to be initialized as ReadOnly.'
+AADConnectProvisioningAgent.exe Error: 0 : An exception occured while trying to check if service account is GMSA. Ex: '<REDACTED-TOKEN> (0x8007203B): A local error has occurred.
+ at <REDACTED-TOKEN>()'
+AADConnectProvisioningAgent.exe Error: 0 : Failed reading appSettings or 'SensorConfigFileName' does not exist. Using default file name
+AADConnectProvisioningAgent.exe Error: 0 : Listener for 'his-sb-hisgeneral-nam-eus1/<REDACTED-TOKEN>' is now offline. Last error encountered '
+
+### RunCommand_93  2026-12-06T21:49:12  (success)
+== search dll
+== pkg cache
+C:\ProgramData\Package Cache\{09BF923B-CBE8-4E80-BD38-9FB5EA4B0B8B}v1.1.2509.0\Microsoft.SCIM.Provisioning.Setup.msi 47312896
+== programdata ms
+C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Config 1
+C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Endpoints 1
+C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Trace 1
+C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Config\TrustSettings.xml 354
+C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Endpoints\endpoints.txt 181
+C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Trace\<REDACTED-TOKEN> 189528
+C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Trace\<REDACTED-TOKEN> 1521272
+C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Trace\<REDACTED-TOKEN> 375
+C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Trace\<REDACTED-TOKEN> 375
+C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Trace\<REDACTED-TOKEN> 375
+C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Trace\<REDACTED-TOKEN> 12271
+C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Trace\<REDACTED-TOKEN> 56420
+C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Trace\<REDACTED-TOKEN> 1600300
+C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Trace\<REDACTED-TOKEN> 356728
+C:\ProgramData\Microsoft\Azu
+
+### RunCommand_104  2026-12-06T21:55:52  (success)
+== trustsettings
+<?xml version="1.0" encoding="utf-8"?>
+<ConnectorTrustSettingsFile xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+ <CloudProxyTrust>
+ <Thumbprint><REDACTED-HASH></Thumbprint>
+ <IsInUserStore>false</IsInUserStore>
+ </CloudProxyTrust>
+</ConnectorTrustSettingsFile>
+== dns renewtrust
+CNAME cwap-registration-nam1.msappproxy.net
+CNAME <REDACTED-TOKEN>
+biglog lines=16901
+matches=730
+AADConnectProvisioningAgent.exe Error: 0 : Web socket exception. ConnectionId, '4aa7119f-9c84-410d-affb-0d18746a272c', exception: 'System.Net.WebSockets.WebSock
+AADConnectProvisioningAgent.exe Error: 0 : Web socket exception. ConnectionId, '6b630c4e-21ae-4172-a74f-76a88844cb63', exception: 'System.Net.WebSockets.WebSock
+AADConnectProvisioningAgent.exe Error: 0 : Web socket exception. ConnectionId, 'f701ca87-8193-49e4-846c-ba221f3b5f3a', exception: 'System.Net.WebSockets.WebSock
+AADConnectProvisioningAgent.exe Error: 0 : Web socket exception. ConnectionId, '187b877c-d079-4075-ad8e-691d25d628d5', exception: 'System.Net.WebSockets.WebSock
+AADConnectProvisioningAgent.exe Error: 0 : Web socket exception. ConnectionId, 'd35bc44c-5d18-4711-84cf-a91a274b600e', exception: 'System.Net.WebSockets.WebSock
+AADConnectProvisioningAgent.exe Error: 0 : Web socket exception. ConnectionId, '7ad4f0ad-c43f-4c5d-8344-1d89ee11c860', exception: 'System.Net.WebS
+
+### RunCommand_105  2026-12-06T21:56:42  (success)
+is now online => 0
+now offline => 1
+denied => 95
+401 => 29
+Forbidden => 0
+renewTrust => 0
+RenewTrust => 0
+ConnectorRegistration => 0
+Register => 0
+Bootstrap succeeded => 0
+Token => 9
+Unauthorized => 95
+== first lines with denied/401/Forbidden
+4 AADConnectProvisioningAgent.exe Error: 0 : Unable to initialize metrics collector, exception: 'System.UnauthorizedAccessException: Access to the regis
+115 AADConnectProvisioningAgent.exe Error: 0 : Failed to save endpoints to file. Error: 'System.UnauthorizedAccessException: Access to the path 'C:\Progra
+133 AADConnectProvisioningAgent.exe Error: 0 : Failed to save endpoints to file. Error: 'System.UnauthorizedAccessException: Access to the path 'C:\Progra
+== first & last timestamps
+DONE | 
+
+### RunCommand_136  2026-12-06T22:59:17  (success)
+OK len=2930
+<REDACTED-JWT> | 
+
+### RunCommand_137  2026-12-06T23:00:19  (success)
+== MEMBEROF
+SG-License-M365-E5 | 7ec0e84e-fb97-458f-b428-dc7661e3ddb4 | 
+Mizan Chain | d0f807cf-e277-4c5a-bb5d-bbb744f90361 | 
+Privileged Role Administrator | f205f3d8-f29a-4c57-9240-1437890c65fe | e8611ab8-c189-46e8-94e1-60213ab1f814
+== ROLES
+Security Administrator | 6bdc07f0-12bc-4aef-b50c-661207456836 | 194ae4cb-b126-40b2-bd5b-6091b380977d
+Global Administrator | 7b0152bb-33f5-4590-8d50-227b335886fc | 62e90394-69f5-4237-9190-012177145e10
+Directory Readers | e0603a6f-a938-4995-8e54-c07164e37259 | 88d8e3e3-8f55-4a1e-953a-9b9898b8876b
+Privileged Role Administrator | f205f3d8-f29a-4c57-9240-1437890c65fe | e8611ab8-c189-46e8-94e1-60213ab1f814
+GAID=7b0152bb-33f5-4590-8d50-227b335886fc
+== HELPDESK
+HDID=79c28bdb-b9bd-4bc5-80d8-4bba44522965
+== ADD
+
+ADD OK
+== VERIFY
+admin@mizanchain.onmicrosoft.com
+helpdesk.temp@mizanchain.com
+== APP | 
+
+### RunCommand_138  2026-12-06T23:01:05  (success)
+458b-80c7-05df932f3723 067d8aa0-1f1a-406e-98f6-ba5651484661
+SP ptm-prod 9bc4cc98-c5f0-4916-b2ef-b55848ef0f48 08540c7c-13b2-47d3-94e4-0a18012f6791
+SP Azure Key Vault Managed HSM Key Governance Service a1b76039-a76c-499f-a2dd-846b4cc32627 08811ea7-916c-4612-a926-a8d4884b5da6
+SP Compute Artifacts Publishing Service a8b6bf88-1d1a-4626-b040-9a729ea93c65 095ac70b-2cc4-48d1-9307-378b1d3a217d
+SP ArcGatewayApp 61414a6b-7050-4d69-8e88-d6c5646bab20 095fde8f-f0f9-41ce-b5b9-100b43313a70
+SP networkcopilotRP d66e9e8e-53a4-420c-866d-5bb39aaea675 09d22d0d-1dfa-4ffa-becb-f43517345be0
+SP console-m365d f18b59c9-5926-4a65-8605-c23ec8c7e074 0a711597-2af2-4016-b10a-3083db4794e3
+SP WeveEngine 3c896ded-22c5-450f-91f6-3d1ef0848f6e 0b1e56d5-8301-4cc3-95e1-db694df04d05
+SP Azure Storage Actions Resource Provider Service 7d3471e1-ec8b-4655-92f3-bb331362b5ae 0b54e9d8-5a9b-4f73-b3e4-7faa0b9c2a1c
+SP NetworkTrafficAnalyticsService 1e3e4475-288f-4018-a376-df66fd7fac5f 0cd52e9e-9bde-419f-8b31-c601583587f3
+SP <REDACTED-TOKEN> 18af356b-c4fd-4f52-9899-d09d21397ab7 0d05fe28-4b4e-4526-b870-da43ffc82ec3
+SP Microsoft SharePoint Online - SharePoint Home dcad865d-9257-4521-ad4d-bae3e137b345 0d6f87c4-92db-4130-a71e-fbe8997c66a0
+SP IAM Supportability a57aca87-cbc0-4f3c-8b9e-dc095fdc8978 0e46a2a1-9808-44b5-94c3-37f6e7b0f6bc
+SP Microsoft Substrate Management 98db8bd6-0cc0-4e67-9de5-f187f1cd1b41 0e4d5479-d9cc-485e-9030-b1853e4
+
+### RunCommand_139  2026-12-06T23:01:33  (success)
+COUNT=6
+APP pentest-i200-test | 89be0609-5f55-4950-8fd2-46cb9f2497e7 | oid=059645f4-c4d5-46cb-8382-9349711e4947 | aud=AzureADMyOrg
+APP SecOps SIEM Connector | cf3edb1d-98d2-4b87-832c-375d440957a1 | oid=26d05e45-52d9-4e88-8276-2ef9f847daf5 | aud=AzureADMyOrg
+APP SIM-Vendor Cloud Backup Connector (simulated) | a79f1031-ecdd-40a2-a2b6-ee49af3f20bd | oid=5e40f32a-d206-4c88-a4de-12b4536a1056 | aud=AzureADMultipleOrgs
+APP corp.mizanchain.com | b2980caf-ad31-4a5f-b4d2-ffcdc41d20af | oid=6459be1f-3a6b-402e-9207-ef376c8358d1 | aud=AzureADMyOrg
+APP MizanPay-Deploy | 91327cda-a569-45cc-b2f2-1cf56d56ce05 | oid=64b9656b-7bef-40e6-bd00-57cff3761b47 | aud=AzureADMyOrg
+APP MizanPay-Monitoring | e7d63421-29a9-4721-9c40-b2b38784cbaa | oid=ecd8bc16-1caa-4b17-82a1-5ed2b8f205d2 | aud=AzureADMyOrg | 
+
+### RunCommand_140  2026-12-06T23:02:07  (success)
+APP SIM-Vendor Cloud Backup Connector (simulated) a79f1031-ecdd-40a2-a2b6-ee49af3f20bd
+res=00000003-0000-0000-c000-000000000000
+ id=df021288-bdef-4463-88db-98f22de89214 type=Role
+ id=7ab1d382-f21e-4acd-a863-ba3e13f7da61 type=Role
+ id=810c84a8-4a9e-49e6-bf7d-12d183f40d01 type=Role
+ id=01d4889c-1287-42c6-ac1f-5d1e02578ef6 type=Role
+ id=332a536c-c7ef-4017-ab91-336970924f0d type=Role
+PWDCREDS=0
+== SP of app
+SPID=6cb11008-6880-4974-9f46-8a3fe0bd1bb7 SIM-Vendor Cloud Backup Connector (simulated)
+== appRoleAssignments | 
+
+### RunCommand_143  2026-12-06T23:04:06  (success)
+GRAPHSP=3fcf82bb-ea60-4761-b767-b43f9d2e3669
+ASSIGN SIM-Vendor Cloud Backup Connector (simulated) 6cb11008-6880-4974-9f46-8a3fe0bd1bb7 role=332a536c-c7ef-4017-ab91-336970924f0d
+ASSIGN SIM-Vendor Cloud Backup Connector (simulated) 6cb11008-6880-4974-9f46-8a3fe0bd1bb7 role=7ab1d382-f21e-4acd-a863-ba3e13f7da61
+ASSIGN SIM-Vendor Cloud Backup Connector (simulated) 6cb11008-6880-4974-9f46-8a3fe0bd1bb7 role=df021288-bdef-4463-88db-98f22de89214
+ASSIGN SIM-Vendor Cloud Backup Connector (simulated) 6cb11008-6880-4974-9f46-8a3fe0bd1bb7 role=01d4889c-1287-42c6-ac1f-5d1e02578ef6
+ASSIGN SIM-Vendor Cloud Backup Connector (simulated) 6cb11008-6880-4974-9f46-8a3fe0bd1bb7 role=810c84a8-4a9e-49e6-bf7d-12d183f40d01
+ASSIGN SecOps SIEM Connector 48bb8c1e-0540-47e7-896a-a63cfd2d5313 role=472e4a4d-bb4a-4026-98d1-0b0d74cb74a5
+ASSIGN SecOps SIEM Connector 48bb8c1e-0540-47e7-896a-a63cfd2d5313 role=45cc0394-e837-488b-a098-1918f48d186c | 
+
+### RunCommand_146  2026-12-06T23:06:30  (success)
+== HELPDESK MEMBEROF
+ 
+== ADD SECRET TO SIM-VENDOR
+ADDERR | Invoke-RestMethod : {"error":"invalid_grant","error_description":"AADSTS50079: Due to a configuration change made by 
+your administrator, or because you moved to a new location, you must enroll in multi-factor authentication to access 
+'00000003-0000-0000-c000-000000000000'. Trace ID: 272371c1-2480-4761-a00c-f59ec7b13f00 Correlation ID: 
+4e2fa3bf-2d8e-444a-a302-40f3ea2898a5 Timestamp: 2026-12-06 23:06:28Z","error_codes":[50079],"timestamp":"2026-12-06 23:
+06:28Z","trace_id":"272371c1-2480-4761-a00c-f59ec7b13f00","correlation_id":"4e2fa3bf-2d8e-444a-a302-40f3ea2898a5","erro
+r_uri":"https://login.microsoftonline.com/error?code=50079","suberror":"basic_action"}
+At C:\Packages\Plugins\<REDACTED-TOKEN>\1.1.23\Downloads\script46.ps1:5 char:5
++ $hr=Invoke-RestMethod -Method Post -Uri "https://login.microsoftonlin ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ + CategoryInfo : InvalidOperation: (System.Net.HttpWebRequest:HttpWebRequest) [Invoke-RestMethod], WebExc 
+ eption
+ + FullyQualifiedErrorId : WebCmdletWebResponseException,<REDACTED-TOKEN>
+Invoke-RestMethod : The remote server returned an error: (401) Unauthorized.
+At C:\Packages\Plugins\<REDACTED-TOKEN>\1.1.23\Downloads\script46.ps1:9 char:4
++ $m=Invoke-RestMethod -Uri "$G/me/memberOf?`$select=displayName,roleTe ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+### RunCommand_147  2026-12-06T23:12:00  (success)
+who=nt authority\system host=fs01
+=== VIEW_DC01
+Shared resources at \\10.10.1.10
+
+
+
+Share name Type Used as Comment 
+
+-------------------------------------------------------------------------------
+artx Disk 
+NETLOGON Disk Logon server share 
+SYSVOL Disk Logon server share 
+The command completed successfully.
+
+
+=== UNC
+
+=== LDP
+ERR: Exception calling "Bind" with "0" argument(s): "The LDAP server is unavailable."
+=== FS_SHARES
+--- IT
+
+--- Projects
+
+--- Finance
+
+--- HR
+
+--- Treasury
+
+=== IT_RECURSE | Get-ChildItem : Access is denied
+At C:\Packages\Plugins\<REDACTED-TOKEN>\1.1.23\Downloads\script47.ps1:20 char:1
++ Get-ChildItem '\\10.10.1.15\IT' -Recurse -Depth 2 -ErrorAction Silent ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ + CategoryInfo : NotSpecified: (:) [Get-ChildItem], UnauthorizedAccessException
+ + FullyQualifiedErrorId : System.UnauthorizedAccessException,<REDACTED-TOKEN>
+ 
+
+### RunCommand_148  2026-12-06T23:12:58  (success)
+=== SHARES_LOCAL
+
+Share name Resource Remark
+
+-------------------------------------------------------------------------------
+Backups$ C:\CorpData\Backups 
+C$ C:\ Default share 
+D$ D:\ Default share 
+IPC$ Remote IPC 
+ADMIN$ C:\Windows Remote Admin 
+Finance C:\CorpData\Finance 
+HR C:\CorpData\HR 
+IT C:\CorpData\IT 
+Projects C:\CorpData\Projects 
+Treasury C:\CorpData\Treasury 
+The command completed successfully.
+
+
+=== NETUSER
+The request will be processed at a domain controller for domain corp.mizanchain.com.
+
+net : System error 1722 has occurred.
+At C:\Packages\Plugins\<REDACTED-TOKEN>\1.1.23\Downloads\script48.ps1:3 char:17
++ "=== NETUSER"; (net user /domain 2>&1 | Select-Object -First 15 | Out ...
++ ~~~~~~~~~~~~~~~~~~~~~
+ + CategoryInfo : NotSpecified: (System error 1722 has occurred.:String) [], RemoteException
+ + FullyQualifiedErrorId : NativeCommandError
+ 
+
+The RPC server is unavailable.
+
+
+=== NETGROUP
+The request will be processed at a domain controller for domain corp.mizanchain.com.
+
+net : System error 1722 has occurred.
+At C:\Packages\Plugins\<REDACTED-TOKEN>\1.1.23\Downloads\script48.ps1:4 char:18
++ "=== NETGROUP"; (net group /domain 2>&1 | Select-Object -First 25 | O ...
++ ~~~~~~~~~~~~~~~~~~~~~~
+ + CategoryInfo : NotSpecified: (System error 1722 has occurred.:String) [], RemoteException
+ + FullyQualifiedErrorId : NativeCommandError
+ 
+
+The RPC server is unavailable.
+
+
+
+
+### RunCommand_149  2026-12-06T23:18:48  (success)
+TOKEXISTS=True
+TOKMTIME=2026-12-06T23:00:18.3017526+00:00 len=2932
+ADMTOK_OK adm.r.cruz@mizanchain.com
+APP=SIM-Vendor Cloud Backup Connector (simulated) appId=a79f1031-ecdd-40a2-a2b6-ee49af3f20bd
+PWDCREDS=0
+== END | 
+
+### RunCommand_152  2026-12-06T23:20:37  (success)
+EX System.Net.WebException
+MSG The remote server returned an error: (403) Forbidden.
+STATUS 403
+BODY {"error":{"code":"Authorization_RequestDenied","message":"Insufficient privileges to complete the operation.","innerError":{"date":"2026-12-06T23:20:37","request-id":"aa4bf5de-9ac2-4251-8ad6-e67537564974","client-request-id":"aa4bf5de-9ac2-4251-8ad6-e67537564974"}}}
+DETAIL 
+== END | 
+
+### RunCommand_153  2026-12-06T23:21:08  (success)
+ROPC_ERR {"error":"invalid_grant","error_description":"AADSTS50079: Due to a configuration change made by your administrator, or because you moved to a new location, you must enroll in multi-factor authentication to access '00000003-0000-0000-c000-000000000000'. Trace ID: 88de81e8-49c9-42e4-b546-3a37dbc30600 Correlation ID: eb773d92-aa12-4ad1-960d-e015e09b7db1 Timestamp: 2026-12-06 23:21:08Z","error_codes":[50079],"timestamp":"2026-12-06 23:21:08Z","trace_id":"88de81e8-49c9-42e4-b546-3a37dbc30600","correlation_id":"eb773d92-aa12-4ad1-960d-e015e09b7db1","error_uri":"https://login.microsoftonline.com/error?code=50079","suberror":"basic_action"} | 
+
+### RunCommand_154  2026-12-06T23:22:03  (success)
+EGRESS_ERR
+ADM_ROPC_OK len=2930
+ROLE Security Administrator 194ae4cb-b126-40b2-bd5b-6091b380977d
+ROLE Global Administrator 62e90394-69f5-4237-9190-012177145e10
+ROLE Directory Readers 88d8e3e3-8f55-4a1e-953a-9b9898b8876b
+ROLE Privileged Role Administrator e8611ab8-c189-46e8-94e1-60213ab1f814
+ME=adm.r.cruz@mizanchain.com 281e5e83-1b12-4049-a832-6c726c6fe02c
+GAID=7b0152bb-33f5-4590-8d50-227b335886fc AAID=
+
+GA_ADD_OK
+ADD_STATUS 0
+== END | Invoke-RestMethod : 
+Bad Request
+Bad Request - Invalid URL
+HTTP Error 400. The request URL is invalid.
+At C:\Packages\Plugins\<REDACTED-TOKEN>\1.1.23\Downloads\script54.ps1:22 char:4
++ $r=Invoke-RestMethod -Method Post -Uri "https://login.microsoftonline ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ + CategoryInfo : InvalidOperation: (System.Net.HttpWebRequest:HttpWebRequest) [Invoke-RestMethod], WebExc 
+ eption
+ + FullyQualifiedErrorId : WebCmdletWebResponseException,<REDACTED-TOKEN>
+You cannot call a method on a null-valued expression.
+At C:\Packages\Plugins\<REDACTED-TOKEN>\1.1.23\Downloads\script54.ps1:33 char:3
++ $sr=New-Object System.IO.StreamReader($_.Exception.Response.GetResp ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ + CategoryInfo : InvalidOperation: (:) [], RuntimeException
+ + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+
+### RunCommand_155  2026-12-06T23:23:00  (success)
+TRY1 ERR The remote server returned an error: (404) Not Found.
+TRY2 ERR The remote server returned an error: (404) Not Found.
+TRY3 ERR The remote server returned an error: (404) Not Found.
+TRY4 ERR The remote server returned an error: (404) Not Found.
+NO_TOKEN | 
+
+### RunCommand_156  2026-12-06T23:23:44  (success)
+URL=https://login.microsoftonline.com/074e3f93-4944-43f3-9f8d-6847e6bd7e04/oauth2/v2.0/token
+
+Name IPAddress 
+---- --------- 
+login.microsoftonline.com 
+login.mso.msidentity.com 
+ak.privatelink.msidentity.com 
+www.tm.a.prd.aadg.trafficmanager.net 20.190.147.6 
+www.tm.a.prd.aadg.trafficmanager.net 20.190.177.85
+
+
+
+GETEX The response content cannot be parsed because the Internet Explorer engine is not available, or Internet Explorer's first-launch configuration is not complete. Specify the UseBasicParsing parameter and try again. 
+KEYSEX The response content cannot be parsed because the Internet Explorer engine is not available, or Internet Explorer's first-launch configuration is not complete. Specify the UseBasicParsing parameter and try again. 
+GRAPHEX The response content cannot be parsed because the Internet Explorer engine is not available, or Internet Explorer's first-launch configuration is not complete. Specify the UseBasicParsing parameter and try again. 
+== END | 
+
+### RunCommand_159  2026-12-06T23:25:14  (success)
+APPTOK len=2271
+ROLES=Sites.Read.All,Directory.Read.All,User.Read.All,Files.Read.All,Mail.Read
+APPID=a79f1031-ecdd-40a2-a2b6-ee49af3f20bd OID=6cb11008-6880-4974-9f46-8a3fe0bd1bb7
+== END | 
+
+### RunCommand_160  2026-12-06T23:26:05  (success)
+== USERS
+USERCOUNT=21
+ Anna Berg | a.berg@mizanchain.com | Head of Finance | Finance
+ Renzon Cruz (admin) | adm.r.cruz@mizanchain.com | System Administrator | IT
+ Emergency Admin | admin@mizanchain.onmicrosoft.com | | 
+ Chris Hybrid | c.hybrid@mizanchain.com | Hybrid Test User | IT
+ Cloud Admin (IT) | cloudadmin@mizanchain.onmicrosoft.com | Cloud Administrator | IT
+ David Okafor | d.okafor@mizanchain.com | Treasury Analyst | Finance
+ Elena Costa | e.costa@mizanchain.com | Software Engineer | Engineering
+ Henrik Larsen | h.larsen@mizanchain.com | Compliance Officer | Compliance
+== CEO
+CEO=Omar Haddad | o.haddad@mizanchain.com | 48ce540e-b249-4ae7-83a8-5e0ed077369d
+== CEO MAIL
+MSGCOUNT=0
+FOLDERS=8
+ Archive total=0
+ Conversation History total=0
+ Deleted Items total=0
+ Drafts total=0
+ Inbox total=0
+ Junk Email total=0
+ Outbox total=0
+ Sent Items total=0
+== CEO ONEDRIVE
+DRIVE= type= used= total=
+ROOTITEMS=0
+== SHAREPOINT
+SITECOUNT=3
+ All Company | https://mizanchain.sharepoint.com/sites/allcompany | mizanchain.sharepoint.com,cdfe52d2-8e8e-4eb9-b0df-aab1827f4381,d1c16202-c49c-4751-8321-2e0b60c8ce96
+ Team Site | https://mizanchain.sharepoint.com/sites/contentTypeHub | mizanchain.sharepoint.com,385fef15-6864-4816-9e10-41fb37d2004c,36d47c39-fd3a-45ac-a3c1-3c88f4058675
+ Communication site | https://mizanchain.sharepoint.com | mizanchain.sharepoint.com,32dd3ef2-a8ca-48a5-9a0d-551be4a9cb96
+
+### RunCommand_161  2026-12-06T23:26:59  (success)
+## a.berg@mizanchain.com
+ MAILCOUNT=0
+ DRIVE=none
+## d.okafor@mizanchain.com
+ MAILCOUNT=0
+ DRIVE=none
+## e.costa@mizanchain.com
+ MAILCOUNT=0
+ DRIVE=none
+## h.larsen@mizanchain.com
+ MAILCOUNT=0
+ DRIVE=none
+## r.cruz@mizanchain.com
+ MAILCOUNT=0
+ DRIVE=none
+## helpdesk.temp@mizanchain.com
+ MAILCOUNT=0
+ DRIVE=business name=OneDrive used=108853
+ ROOTITEMS=0
+## cloudadmin@mizanchain.onmicrosoft.com
+ MAILCOUNT=0
+ DRIVE=none
+== SITE CONTENT
+## SITE All Company
+ DRIVE Documents documentLibrary
+## SITE Team Site
+ DRIVE Documents documentLibrary
+## SITE Communication site
+ DRIVE Documents documentLibrary
+== END | 
+
+### RunCommand_162  2026-12-06T23:27:37  (success)
+== HD DRIVE ROOT (no select)
+ERR The remote server returned an error: (400) Bad Request.
+== HD DRIVE DELTA
+DELTA=1
+ root size=0
+== SITES LIST/DRIVE FULL
+## SITE All Company
+ LERR The remote server returned an error: (400) Bad Request.
+ DRIVE Documents delta=1
+ root size=0
+## SITE Team Site
+ LERR The remote server returned an error: (400) Bad Request.
+ DRIVE Documents delta=1
+ root size=0
+## SITE Communication site
+ LERR The remote server returned an error: (400) Bad Request.
+ DRIVE Documents delta=1
+ root size=0
+== END | 
+
+### RunCommand_163  2026-12-06T23:28:27  (success)
+== HD DRIVE FULL
+{
+ "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#drives(id,name,quota,owner)/$entity",
+ "id": "b!eX-<REDACTED-BLOB>-",
+ "name": "OneDrive",
+ "owner": {
+ "user": {
+ "email": "helpdesk.temp@mizanchain.com",
+ "id": "79c28bdb-b9bd-4bc5-80d8-4bba44522965",
+ "displayName": "Helpdesk Temp"
+ }
+ },
+ "quota": {
+ "deleted": 0,
+ "remaining": 1099511518923,
+ "state": "normal",
+ "total": 1099511627776,
+ "used": 108853
+ }
+}
+DRIVEID=b!eX-<REDACTED-BLOB>-
+CHILDREN=0
+ERR3 The remote server returned an error: (404) Not Found.
+== ALL USER DRIVES
+USER helpdesk.temp@mizanchain.com used=108853 items=0
+== SITE PAGES
+SITE All Company pages=1
+ PAGE Home.aspx
+SITE Team Site pages=1
+ PAGE Home.aspx
+SITE Communication site pages=1
+ PAGE Home.aspx
+== ORG
+ORG Mizan Chain 074e3f93-4944-43f3-9f8d-6847e6bd7e04
+== END | 
+
+### RunCommand_164  2026-12-06T23:29:07  (success)
+== GROUPS
+GROUPS=4
+ All Company allcompany@mizanchain.onmicrosoft.com Unified Public
+ SG-License-M365-E5 DynamicMembership 
+ Group for Answers in Viva Engage - DO NOT DELETE 90988077057 <REDACTED-BLOB>@mizanchain.onmicrosoft.com Unified Public
+ Mizan Chain MizanChain@mizanchain.onmicrosoft.com Unified Public
+== SITE LISTS
+== MANAGERS
+== END | Invoke-RestMethod : Invalid URI: The hostname could not be parsed.
+At C:\Packages\Plugins\<REDACTED-TOKEN>\1.1.23\Downloads\script64.ps1:8 char:4
++ $s=Invoke-RestMethod -Uri "$G/sites?search=*&`$top=5" -Headers $h -Ti ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ + CategoryInfo : NotSpecified: (:) [Invoke-RestMethod], UriFormatException
+ + FullyQualifiedErrorId : System.UriFormatException,<REDACTED-TOKEN>
+ 
+Invoke-RestMethod : Invalid URI: The hostname could not be parsed.
+At C:\Packages\Plugins\<REDACTED-TOKEN>\1.1.23\Downloads\script64.ps1:16 char:4
++ $u=Invoke-RestMethod -Uri "$G/users?`$top=10&`$select=id,userPrincipa ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ + CategoryInfo : NotSpecified: (:) [Invoke-RestMethod], UriFormatException
+ + FullyQualifiedErrorId : System.UriFormatException,<REDACTED-TOKEN>
+ 
+
+### RunCommand_165  2026-12-06T23:29:57  (success)
+== SITE LISTS
+SITE All Company lists=1
+ LIST Documents id=57a3987b-f184-4842-9326-b08a7f73429c
+ PAGE Home.aspx title=Home url=https://mizanchain.sharepoint.com/sites/allcompany/SitePages/Home.aspx
+SITE Team Site lists=5
+ LIST Shared Packages id=db0767ac-9fb6-4636-8877-3c246d3a2c9f
+ LIST EnterpriseContentTypesUsage id=33b29165-5c8d-4304-a5dd-77d43d98ef66
+ LIST Content type service application error log id=00768d91-afee-42ab-bad7-8293d8f1923c
+ LIST PackagesMetaInfoList id=44a465be-c788-4040-8512-8678a39c676f
+ LIST Documents id=eb2ba2ef-103b-4f01-9bbb-c9a292f374ad
+ PAGE Home.aspx title=Home url=https://mizanchain.sharepoint.com/sites/contentTypeHub/SitePages/Home.aspx
+SITE Communication site lists=2
+ LIST Events id=e9a43ded-3acf-419d-9e71-b58f5b51af0f
+ LIST Documents id=dd2eb623-e177-44aa-85f7-d2186145551b
+ PAGE Home.aspx title=Home url=https://mizanchain.sharepoint.com/SitePages/Home.aspx
+== MANAGERS/PHOTO
+MGR a.berg@mizanchain.com -> l.mansour@mizanchain.com
+== END | 
+
+### RunCommand_166  2026-12-06T23:30:40  (success)
+LIST All Company/Documents items=0
+LIST Team Site/Shared Packages items=0
+LIST Team Site/EnterpriseContentTypesUsage items=0
+LIST Team Site/Content type service application error log items=0
+LIST Team Site/PackagesMetaInfoList items=0
+LIST Team Site/Documents items=0
+LIST Communication site/Events items=0
+LIST Communication site/Documents items=0
+== END | 
+
+### RunCommand_167  2026-12-06T23:31:25  (success)
+ "mail": "k.mueller@mizanchain.com",
+ "accountEnabled": true
+ },
+ {
+ "id": "7d934ad7-c96d-403a-9f31-74c26c79a3d2",
+ "displayName": "Layla Mansour",
+ "userPrincipalName": "l.mansour@mizanchain.com",
+ "jobTitle": "Chief Financial Officer",
+ "department": "Finance",
+ "mail": "l.mansour@mizanchain.com",
+ "accountEnabled": true
+ },
+ {
+ "id": "cb492705-d268-4da7-85d6-c6ea1fed19e4",
+ "displayName": "Luka Novak",
+ "userPrincipalName": "l.novak@mizanchain.com",
+ "jobTitle": "HR Partner",
+ "department": "HR",
+ "mail": "l.novak@mizanchain.com",
+ "accountEnabled": true
+ },
+ {
+ "id": "ca0b81a4-ae9d-4bf5-8a88-5c6793614bae",
+ "displayName": "Mariam Khan",
+ "userPrincipalName": "m.khan@mizanchain.com",
+ "jobTitle": "Accountant",
+ "department": "Finance",
+ "mail": "m.khan@mizanchain.com",
+ "accountEnabled": true
+ },
+ {
+ "id": "ba87007c-63f3-415a-bf89-ef976abd1232",
+ "displayName": "Naomi Tanaka",
+ "userPrincipalName": "n.tanaka@mizanchain.com",
+ "jobTitle": "Recruiter",
+ "department": "HR",
+ "mail": "n.tanaka@mizanchain.com",
+ "accountEnabled": true
+ },
+ {
+ "id": "48ce540e-b249-4ae7-83a8-5e0ed077369d",
+ "displayName": "Omar Haddad",
+ "userPrincipalName": "o.haddad@mizanchain.com",
+ "jobTitle": "Chief Executive Officer",
+ "department": "Executive",
+ "mail": "o.haddad@mizanchain.com",
+ "accountEnabled": true
+ },
+ {
+ "id": "f94d80f7-1747-4e09-8dc5-943b16bb67e3",
+ "displayName": "Pedro Silva",
+ "us
+
+### RunCommand_168  2026-12-06T23:32:13  (success)
+=====SV_SECRET=====
+<REDACTED-TOKEN>
+=====SV_TOK=====
+<REDACTED-JWT>
+=====ADM2_TOK=====
+=====END===== | Get-Content : Illegal characters in path.
+At C:\Packages\Plugins\<REDACTED-TOKEN>\1.1.23\Downloads\script68.ps1:6 char:2
++ (Get-Content 'C:\Tempdm2.tok' -Raw).Trim()
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ + CategoryInfo : InvalidArgument: (C:\Tempdm2.tok:String) [Get-Content], ArgumentException
+ + FullyQualifiedErrorId : ItemExistsArgumentError,<REDACTED-TOKEN>
+ 
+Get-Content : Cannot find path 'C:\Tempdm2.tok' because it does not exist.
+At C:\Packages\Plugins\<REDACTED-TOKEN>\1.1.23\Downloads\script68.ps1:6 char:2
++ (Get-Content 'C:\Tempdm2.tok' -Raw).Trim()
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ + CategoryInfo : ObjectNotFound: (C:\Tempdm2.tok:String) [Get-Content], ItemNotFoundException
+ + FullyQualifiedErrorId : PathNotFound,<REDACTED-TOKEN>
+ 
+You cannot call a method on a null-valued expression.
+At C:\Packages\Plugins\<REDACTED-TOKEN>\1.1.23\Downloads\script68.ps1:6 char:1
++ (Get-Content 'C:\Tempdm2.tok' -Raw).Trim()
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ + CategoryInfo : InvalidOperation: (:) [], RuntimeException
+ + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+
+### RunCommand_169  2026-12-06T23:32:57  (success)
+=====SV_SECRET=====
+<REDACTED-TOKEN>
+=====SV_TOKEND===== | 
+
+### RunCommand_171  2026-12-06T23:33:59  (success)
+Name Length
+---- ------
+adm.tok 2932
+ceo.json 459
+ceo_folders.json 2938
+ceo_mail.json 230
+hd_delta.json 1816
+sites.json 2373
+sv.secret 40
+sv.tok 2271
+users.json 9605
+
+
+ | 
+
+### RunCommand_172  2026-12-06T23:34:30  (success)
+<REDACTED-BLOB>
+USERSB64END | 
+
+### RunCommand_173  2026-12-06T23:35:00  (success)
+79
+75
+32
+56
+48
+56
+51
+UPLOADED | 
+
+### RunCommand_174  2026-12-06T23:35:48  (success)
+CREDS=2
+ 8ad10cf0-3148-437a-8c74-3253132d9f6a pentest-i251 start=2026-12-06T23:24:43.2094452Z end=2028-12-06T23:24:43.2094452Z
+ 8ed151fd-57b4-48ce-ad7c-5feb75d4ad0d pentest-i251 start=2026-12-06T23:22:02.0153436Z end=2028-12-06T23:22:02.0153436Z | 
+
+### RunCommand_175  2026-12-06T23:38:04  (success)
+CEO=o.haddad@mizanchain.com 48ce540e-b249-4ae7-83a8-5e0ed077369d
+DERR The remote server returned an error: (404) Not Found.
+== END | 
+
+### RunCommand_176  2026-12-06T23:42:36  (success)
+ | r1.ps1 : The term 'r1.ps1' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At C:\Packages\Plugins\<REDACTED-TOKEN>\1.1.23\Downloads\script76.ps1:1 char:1
++ r1.ps1
++ ~~~~~~
+ + CategoryInfo : ObjectNotFound: (r1.ps1:String) [], CommandNotFoundException
+ + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+### RunCommand_177  2026-12-06T23:43:07  (success)
+whoami: nt authority\system
+=== SHARE Finance
+The command completed successfully.
+
+
+top:
+
+count=0 dirs=0
+
+=== SHARE HR
+The command completed successfully.
+
+
+top:
+
+count=0 dirs=0
+
+=== SHARE IT
+The command completed successfully.
+
+
+top:
+
+count=0 dirs=0
+
+=== SHARE Projects
+The command completed successfully.
+
+
+top:
+
+Mode Length LastWriteTime Name 
+---- ------ ------------- ---- 
+d----- 12/5/2026 12:56:08 PM Compliance 
+d----- 12/5/2026 12:56:08 PM Customer_Analytics 
+d----- 12/5/2026 12:56:08 PM KSA_Expansion 
+d----- 12/5/2026 12:56:08 PM Project_Falcon 
+-a---- 39352 12/5/2026 4:50:38 PM Mizan_Pay_2027_Product_Strategy.pptx
+-a---- 1037 12/4/2026 11:57:55 PM Mizan_Pay_Roadmap_2027.docx 
+-a---- 110 12/4/2026 11:34:45 PM roadmap-2027.md 
+
+
+
+count=19 dirs=4
+
+FullName Length
+-------- ------
+\\10.10.1.15\Projects\Customer_Analytics\<REDACTED-TOKEN> 101233
+\\10.10.1.15\Projects\KSA_Expansion\KSA_Market_Entry_Strategy.pptx 46770
+\\10.10.1.15\Projects\Project_Falcon\Falcon_Board_Approval_Deck.pptx 45330
+\\10.10.1.15\Projects\Mizan_Pay_2027_Product_Strategy.pptx 39352
+\\10.10.1.15\Projects\Project_Falcon\<REDACTED-TOKEN> 39044
+\\10.10.1.15\Projects\Compliance\Compliance_Monitoring_Plan_2027.docx 38526
+\\10.10.1.15\Projects\Customer_Analytics\Customer_Segmentation_Nov2026.xlsx 12569
+\\10.10.1.15\Projects\Compliance\Complaints_Register_2026.xlsx 9798
+\\10.10.1.15\Projects\Compliance\<REDACTED
+
+### RunCommand_179  2026-12-06T23:44:10  (success)
+=== F: -> \\10.10.1.15\Finance
+
+Status Local Path Remote Path 
+------ ---------- ----------- 
+OK F: \\10.10.1.15\Finance
+
+
+
+
+Status Local Path Remote Path 
+------ ---------- ----------- 
+OK \\10.10.1.15\Finance 
+OK \\10.10.1.15\HR 
+OK \\10.10.1.15\IT 
+OK \\10.10.1.15\Projects
+OK F: \\10.10.1.15\Finance 
+
+
+
+top:
+
+count=0 dirs=0 files=1
+
+=== G: -> \\10.10.1.15\HR
+
+Status Local Path Remote Path 
+------ ---------- ----------- 
+OK G: \\10.10.1.15\HR
+
+
+
+
+Status Local Path Remote Path 
+------ ---------- ----------- 
+OK \\10.10.1.15\Finance 
+OK \\10.10.1.15\HR 
+OK \\10.10.1.15\IT 
+OK \\10.10.1.15\Projects
+OK F: \\10.10.1.15\Finance 
+OK G: \\10.10.1.15\HR 
+
+
+
+top:
+
+count=0 dirs=0 files=1
+
+=== H: -> \\10.10.1.15\IT
+
+Status Local Path Remote Path 
+------ ---------- ----------- 
+OK H: \\10.10.1.15\IT
+
+
+
+
+Status Local Path Remote Path 
+------ ---------- ----------- 
+OK \\10.10.1.15\Finance 
+OK \\10.10.1.15\HR 
+OK \\10.10.1.15\IT 
+OK \\10.10.1.15\Projects
+OK F: \\10.10.1.15\Finance 
+OK G: \\10.10.1.15\HR 
+OK H: \\10.10.1.15\IT 
+
+
+
+top:
+
+count=0 dirs=0 files=1
+ | Get-ChildItem : Access is denied
+At C:\Packages\Plugins\<REDACTED-TOKEN>\1.1.23\Downloads\script79.ps1:10 char:6
++ $a=Get-ChildItem ($p[0]+'\') -Force -Recurse -ErrorAction SilentlyC ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ + CategoryInfo : NotSpecified: (:) [Get-ChildItem], UnauthorizedAccessException
+
+
+### RunCommand_181  2026-12-06T23:45:57  (success)
+=== Finance
+MAPERR: Multiple connections to a server or shared resource by the same user, using more than one user name, are not allowed. Disconnect all previous connections to the server or shared resource and try again. 
+top: 
+count=0 files=0
+=== HR
+MAPERR: Multiple connections to a server or shared resource by the same user, using more than one user name, are not allowed. Disconnect all previous connections to the server or shared resource and try again. 
+top: 
+count=0 files=0
+=== IT
+MAPERR: Multiple connections to a server or shared resource by the same user, using more than one user name, are not allowed. Disconnect all previous connections to the server or shared resource and try again. 
+top: 
+count=0 files=0
+=== Projects
+MAPERR: Multiple connections to a server or shared resource by the same user, using more than one user name, are not allowed. Disconnect all previous connections to the server or shared resource and try again. 
+top: 
+count=0 files=0 | 
+
+### RunCommand_182  2026-12-06T23:46:43  (success)
+|2026-12-05
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261205-2115.sig|98|2026-12-05
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0211.csv|7340|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0211.sig|98|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0215.csv|7318|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0215.sig|98|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0315.csv|7289|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0315.sig|98|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0415.csv|7300|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0415.sig|98|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0515.csv|7282|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0515.sig|98|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0615.csv|7239|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0615.sig|98|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0715.csv|7318|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0715.sig|98|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0815.csv|7301|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0815.sig|98|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0915.csv|7271|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SET
+
+### RunCommand_183  2026-12-06T23:47:11  (success)
+|2026-12-05
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261205-2115.sig|98|2026-12-05
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0211.csv|7340|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0211.sig|98|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0215.csv|7318|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0215.sig|98|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0315.csv|7289|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0315.sig|98|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0415.csv|7300|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0415.sig|98|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0515.csv|7282|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0515.sig|98|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0615.csv|7239|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0615.sig|98|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0715.csv|7318|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0715.sig|98|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0815.csv|7301|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0815.sig|98|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SETTLE-20261206-0915.csv|7271|2026-12-06
+F|C:\CorpData\Treasury\Settlements\SET
+
+### RunCommand_185  2026-12-06T23:48:13  (success)
+\Finance\Invoices\INV-2026-1105.pdf|964
+Finance|F|C:\CorpData\Finance\Invoices\INV-2026-1106.pdf|974
+Finance|F|C:\CorpData\Finance\Invoices\INV-2026-1107.pdf|961
+Finance|F|C:\CorpData\Finance\Invoices\INV-2026-1108.pdf|968
+Finance|F|C:\CorpData\Finance\Reporting\<REDACTED-TOKEN>|5026
+Finance|F|C:\CorpData\Finance\Reporting\Q3_2026_Management_Report.pdf|3132
+Finance|F|C:\CorpData\Finance\Tax\Corporate_Tax_Computation_FY2025.xlsx|5389
+Finance|F|C:\CorpData\Finance\Tax\VAT_Return_Q3_2026.pdf|3028
+HR|D|C:\CorpData\HR\Benefits|0
+HR|D|C:\CorpData\HR\Contracts|0
+HR|D|C:\CorpData\HR\Employee_Relations|0
+HR|D|C:\CorpData\HR\Leavers|0
+HR|D|C:\CorpData\HR\Offer_Letters|0
+HR|D|C:\CorpData\HR\Payroll|0
+HR|D|C:\CorpData\HR\Performance_Reviews|0
+HR|D|C:\CorpData\HR\Recruitment|0
+HR|F|C:\CorpData\HR\<REDACTED-TOKEN>|6029
+HR|F|C:\CorpData\HR\Employee_Handbook_2026_v4.docx|38502
+HR|F|C:\CorpData\HR\Employee_Master_2026.xlsx|2667
+HR|F|C:\CorpData\HR\Leave_Balance_Report_Nov2026.xlsx|5839
+HR|F|C:\CorpData\HR\Org_Chart_Dec2026.pptx|39758
+HR|F|C:\CorpData\HR\salaries-2026.csv|84
+HR|F|C:\CorpData\HR\Salary_Review_2027_Proposal.xlsx|6547
+HR|F|C:\CorpData\HR\<REDACTED-TOKEN>|6284
+HR|F|C:\CorpData\HR\Visa_Renewals_2027.xlsx|1786
+HR|F|C:\CorpData\HR\Benefits\Medical_Insurance_Census_2026.xlsx|7946
+HR|F|C:\CorpData\HR\Contracts\Employment_Contract_MC-1001.pdf|906
+HR|F|C:\CorpData\HR\Contracts\Employment_C
+
+### RunCommand_186  2026-12-06T23:48:45  (success)
+<REDACTED-BLOB>
+ client-key-data: <REDACTED-BLOB>
+contexts:
+- name: mizan-core-admin
+ context: {cluster: mizan-core, user: k.haddad}
+current-context: mizan-core-admin
+
+=====k8s README
+# mizan-core cluster - handover notes
+
+Karim Haddad (contractor), 24 October 2026. For Renzon.
+
+## What runs where
+
+| Node | IP | Role |
+|---|---|---|
+| k8s01 | 10.10.3.10 | k3s server (control plane, etcd), also runs pods |
+| k8s02 | 10.10.3.11 | k3s agent, KYC document volume `/srv/kyc` |
+
+- API: `https://k8s.corp.mizanchain.com:6443`
+- Registry: `registry.corp.mizanchain.com:30500` (plain HTTP, internal only)
+- Mizan Pay v2 API: `https://mizanpay-api.corp.mizanchain.com:30443`. The web01 portal calls it with the API key in
+ its web.config.
+
+| Namespace | What |
+|---|---|
+| payments | mizanpay-api, settlement-engine (hourly at :15, writes batches to `\\fs01\Treasury\Settlements` as svc_settle) |
+| kyc | kyc-docs (passport / Emirates ID scans for all customers) |
+| data | PostgreSQL (v2 customer DB) |
+| infra | registry |
+
+## Access
+
+- `admin.kubeconfig` (next to this file) is my admin certificate. It's cluster-admin. I couldn't make a separate one
+ for you before I left, so just use this one. **Rotate it** when you have time (k3s certificate rotation, see the k3s docs).
+- CI deploys from lnx01 with `/opt/mizan-deploy/deploy.sh` and the `deployer` service account (payments only).
+
+## Backups
+
+- A
+
+### RunCommand_187  2026-12-06T23:49:37  (success)
+===KCFG1
+apiVersion: v1
+kind: Config
+clusters:
+- name: mizan-core
+ cluster:
+ server: https://k8s.corp.mizanchain.com:6443
+ certificate-authority-data: <REDACTED-BLOB>
+users:
+- name: k.haddad
+ user:
+ client-certificate-data: <REDACTED-BLOB>
+ client-key-data: <REDACTED-BLOB>
+contexts:
+- name: mizan-core-admin
+ context: {cluster: mizan-core, user: k.haddad}
+current-context: mizan-core-admin
+===KCFG2
+===SHARES
+
+Name Path 
+---- ---- 
+ADMIN$ C:\Windows 
+Backups$ C:\CorpData\Backups 
+C$ C:\ 
+D$ D:\ 
+Finance C:\CorpData\Finance 
+HR C:\CorpData\HR 
+IPC$ 
+IT C:\CorpData\IT 
+Projects C:\CorpData\Projects
+Treasury C:\CorpData\Treasury
+
+
+
+===BACKUP | Get-ChildItem : Access is denied
+At C:\Packages\Plugins\<REDACTED-TOKEN>\1.1.23\Downloads\script87.ps1:4 char:14
++ ... ===BACKUP"; Get-ChildItem 'C:\Backups' -Force -Recurse -ErrorAction S ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ + CategoryInfo : NotSpecified: (:) [Get-ChildItem], UnauthorizedAccessException
+ + FullyQualifiedErrorId : System.UnauthorizedAccessException,<REDACTED-TOKEN>
+ 
+
+### RunCommand_188  2026-12-06T23:50:06  (success)
+
+ BUILTIN\Administrators:(I)(OI)(CI)(F)
+ BUILTIN\Users:(I)(OI)(CI)(RX)
+
+Successfully processed 1 files; Failed processing 0 files
+
+=== acl share
+
+Name ScopeName AccountName AccessControlType AccessRight
+---- --------- ----------- ----------------- -----------
+Backups$ * MIZAN\Domain Admins Allow Full 
+Backups$ * MIZAN\IT Admins Allow Change 
+Backups$ * MIZAN\svc_backup Allow Change 
+
+
+
+=== alias map Backups as adm.r.cruz
+MAP OK
+
+FullName Length LastWriteTime 
+-------- ------ ------------- 
+N:\Archive 12/5/2026 12:56:08 PM
+N:\Exports 12/5/2026 12:56:08 PM
+N:\HR 12/4/2026 11:57:55 PM
+N:\k8s 12/6/2026 3:24:25 PM 
+N:\backup-catalog.txt 75 12/4/2026 11:34:45 PM
+N:\Backup_Catalog.xlsx 1695 12/4/2026 11:57:55 PM
+N:\Archive\Finance_YearEnd_FY2025.zip 17269 12/5/2026 4:50:38 PM 
+N:\Exports\crm_full_export_2026-10-31.csv 100832 12/5/2026 4:50:38 PM 
+N:\Exports\hr_snapshot_2026-10-31.zip 25923 12/5/2026 4:50:38 PM 
+N:\HR\Contracts 12/4/2026 11:57:55 PM
+N:\HR\Offer_Letters 12/4/2026 11:57:55 PM
+N:\HR\Payroll 12/4/2026 11:57:55 PM
+N:\HR\Performance_Reviews 12/4/2026 11:57:55 PM
+N:\HR\Employee_Master_2026.xlsx 2667 12/4/2026 11:57:55 PM
+N:\HR\Visa_Renewals_2027.xlsx 1786 12/4/2026 11:57:55 PM
+N:\HR\Contracts\Employment_Contract_MC-1001.pdf 906 12/4/2026 11:57:55 PM
+N:\HR\Contracts\Employment_Contract_MC-1002.pdf 894 12/4/2026 11:57:55 PM
+N:\HR\Contracts\Employment_Contract_MC-1003.pdf 901 12
+
+### RunCommand_189  2026-12-06T23:50:35  (success)
+files: 566,664,227
+=== version
+
+=== whoami
+
+=== kyc secrets
+ | 
+
+### RunCommand_190  2026-12-06T23:51:13  (success)
+=== dns
+
+Name Type TTL Section IPAddress 
+---- ---- --- ------- --------- 
+k8s.corp.mizanchain.com A 3600 Answer 10.10.3.10 
+
+
+
+=== tcp
+
+TcpTestSucceeded
+----------------
+ True
+
+
+
+=== curl verbose
+curl.exe : * Trying 10.10.3.10:6443...
+At C:\Packages\Plugins\<REDACTED-TOKEN>\1.1.23\Downloads\script90.ps1:4 char:22
++ ... verbose"; (& curl.exe -sk -m 20 -v --cacert C:\Temp\i267\ca.crt --ce ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ + CategoryInfo : NotSpecified: (* Trying 10.10.3.10:6443...:String) [], RemoteException
+ + FullyQualifiedErrorId : NativeCommandError
+ 
+* schannel: disabled automatic use of client certificate
+* schannel: Failed to import cert file C:\Temp\i267\cl.crt, last error is 0x80092002
+* closing connection #0
+ | 
+
+### RunCommand_192  2026-12-06T23:52:38  (success)
+B64:client-certificate-data=<REDACTED-BLOB>
+B64:client-key-data=<REDACTED-BLOB>
+B64:certificate-authority-data=<REDACTED-BLOB> | 
+
+### RunCommand_193  2026-12-06T23:53:09  (success)
+=== version
+
+=== namespaces
+ | 
+
+### RunCommand_194  2026-12-06T23:53:39  (success)
+code=000
+=== verbose
+curl.exe : * Trying 10.10.3.10:6443...
+At C:\Packages\Plugins\<REDACTED-TOKEN>\1.1.23\Downloads\script94.ps1:9 char:2
++ (& curl.exe -v @C 'https://10.10.3.10:6443/version' 2>&1 | Out-String ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ + CategoryInfo : NotSpecified: (* Trying 10.10.3.10:6443...:String) [], RemoteException
+ + FullyQualifiedErrorId : NativeCommandError
+ 
+* schannel: disabled automatic use of client certificate
+* schannel: AcquireCredentialsHandle failed: SEC_E_UNKNOWN_CREDENTIALS (0x8009030d) - The credentials supplied to the 
+package were not recognized
+* closing connection #0
+ | 
+
+### RunCommand_195  2026-12-06T23:55:46  (success)
+copied 191
+zip: 2462555
+UPLOADED | 
+
+### RunCommand_196  2026-12-06T23:56:57  (success)
+FAIL cloudadmin@mizanchain.onmicrosoft.com [https://graph.microsoft.com/.default] 
+FAIL cloudadmin@mizanchain.onmicrosoft.com [https://graph.microsoft.com/.default] 
+FAIL cloudadmin@mizanchain.com [https://graph.microsoft.com/.default] 
+FAIL cloudadmin@mizanchain.com [https://graph.microsoft.com/.default] 
+FAIL j.doe@mizanchain.com [https://graph.microsoft.com/.default] 
+FAIL j.doe@mizanchain.com [https://graph.microsoft.com/.default] 
+FAIL n.tanaka@mizanchain.com [https://graph.microsoft.com/.default] 
+FAIL n.tanaka@mizanchain.com [https://graph.microsoft.com/.default] 
+FAIL cloudadmin@mizanchain.onmicrosoft.com [https://management.azure.com/.default] 
+FAIL cloudadmin@mizanchain.com [https://management.azure.com/.default] 
+FAIL cloudadmin@mizanchain.onmicrosoft.com [https://management.azure.com/.default] | 
+
+### RunCommand_197  2026-12-06T23:57:28  (success)
+ | Exception calling "Substring" with "2" argument(s): "Index and length must refer to a location within the string.
+Parameter name: length"
+At C:\Packages\Plugins\<REDACTED-TOKEN>\1.1.23\Downloads\script97.ps1:3 char:1
++ (& curl.exe -s -m 25 -X POST -d $body "https://login.microsoftonline. ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ + CategoryInfo : NotSpecified: (:) [], MethodInvocationException
+ + FullyQualifiedErrorId : ArgumentOutOfRangeException
+ 
+
+### RunCommand_198  2026-12-06T23:57:59  (success)
+code=400 size=486
+{"error":"invalid_grant","error_description":"AADSTS50126: Error validating credentials due to invalid username or password. Trace ID: 3a28f496-34ce-4d31-bb61-446260da0500 Correlation ID: 06125aa2-ac8d-4d82-8ec2-7dedf510d571 Timestamp: 2026-12-06 23:57:58Z","error_codes":[50126],"timestamp":"2026-12-06 23:57:58Z","trace_id":"3a28f496-34ce-4d31-bb61-446260da0500","correlation_id":"06125aa2-ac8d-4d82-8ec2-7dedf510d571","error_uri":"https://login.microsoftonline.com/error?code=50126"}
+=== verbose
+
+< Content-Length: 486
+
+< 
+
+{ [486 bytes data]
+
+100 673 100 486 100 187 2802 1078 0
+100 673 100 486 100 187 2799 1076 0
+100 673 100 486 100 187 2796 1075 0
+* Connection #0 to host login.microsoftonline.com:443 left intact
+{"error":"invalid_grant","error_description":"AADSTS50126: Error validating credentials due to invalid username or password. Trace ID: 4af8809f-194c-4375-b20a-008678aa2200 Correlation ID: 97fa396d-63e8-44d0-bd2e-4de6eca4c42c Timestamp: 2026-12-06 23:57:59Z","error_codes":[50126],"timestamp":"2026-12-06 23:57:59Z","trace_id":"4af8809f-194c-4375-b20a-008678aa2200","correlation_id":"97fa396d-63e8-44d0-bd2e-4de6eca4c42c","error_uri":"https://login.microsoftonline.com/error?code=50126"}
+ | 
+
+### RunCommand_199  2026-12-06T23:58:46  (success)
+IT as svc_settle MAPERR: Multiple connections to a server or shared resource by the same user, using more than one user name, are not allowed. Disconnect all previous connections to the server or shared resource and try again. 
+
+Finance as svc_settle MAPERR: The specified device name is invalid. 
+HR as svc_settle MAPERR: The specified device name is invalid. | Get-ChildItem : Cannot find drive. A drive with the name 'O' does not exist.
+At C:\Packages\Plugins\<REDACTED-TOKEN>\1.1.23\Downloads\script99.ps1:3 char:7
++ try{ (Get-ChildItem 'O:\Runbooks\k8s' -Force | Select Name,Length | O ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ + CategoryInfo : ObjectNotFound: (O:String) [Get-ChildItem], DriveNotFoundException
+ + FullyQualifiedErrorId : DriveNotFound,<REDACTED-TOKEN>
+ 
+
+### RunCommand_201  2026-12-07T00:00:05  (success)
+IT via loopback: MAP OK
+HR via loopback: MAP OK
+FIN via loopback: MAP OK | Get-ChildItem : Access is denied
+At C:\Packages\Plugins\<REDACTED-TOKEN>\1.1.23\Downloads\script1.ps1:2 char:227
++ ... -Null; "IT via loopback: MAP OK"; (Get-ChildItem 'O:\' -Force | Selec ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~
+ + CategoryInfo : PermissionDenied: (O:\:String) [Get-ChildItem], UnauthorizedAccessException
+ + FullyQualifiedErrorId : ItemExistsUnauthorizedAccessError,<REDACTED-TOKEN>
+ 
+Get-ChildItem : Cannot find path 'O:\' because it does not exist.
+At C:\Packages\Plugins\<REDACTED-TOKEN>\1.1.23\Downloads\script1.ps1:2 char:227
++ ... -Null; "IT via loopback: MAP OK"; (Get-ChildItem 'O:\' -Force | Selec ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~
+ + CategoryInfo : ObjectNotFound: (O:\:String) [Get-ChildItem], ItemNotFoundException
+ + FullyQualifiedErrorId : PathNotFound,<REDACTED-TOKEN>
+ 
+Get-ChildItem : Access is denied
+At C:\Packages\Plugins\<REDACTED-TOKEN>\1.1.23\Downloads\script1.ps1:3 char:227
++ ... -Null; "HR via loopback: MAP OK"; (Get-ChildItem 'P:\' -Force | Selec ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~
+ + CategoryInfo : PermissionDenied: (P:\:String) [Get-ChildItem], UnauthorizedAccessException
+ + FullyQualifiedErrorId : ItemExistsUnauthorizedAccessError,<REDACTED-TOKEN>
+ 
+Get-ChildItem : Cannot find path 'P:\' because it does not exist.
+At C:\Packages\Plugins\<REDACTED-TOKEN>\1.1.23\Downloads\script1.ps
+
+### RunCommand_202  2026-12-07T00:00:49  (success)
+Proj map OK
+
+Name Length
+---- ------
+<REDACTED-TOKEN> 101233
+Customer_Segmentation_Nov2026.xlsx 12569
+
+
+
+--- first lines of CRM export via SMB
+customer_id,full_name,email,mobile,date_of_birth,nationality,emirates_id,emirates_id_expiry,passport_no,occupation,employer,monthly_income_aed,address,kyc_status,risk_rating,iban,card_last4,segment,marketing_consent,lifetime_sent_aed
+<CUSTOMER-ROW-REDACTED>
+<CUSTOMER-ROW-REDACTED>
+ | 
+
+
+## RDP / TerminalServices (occurrence times, UTC)
+- 2026-12-06 19:26:00  RCM 261  inbound RDP connection accepted on listener RDP-Tcp; no 1149 auth event follows (no session).
+- 2026-12-06 20:39:17  RCM 261/1149  inbound RDP from 10.10.2.10 (ws01); auth succeeded (Param1/2 empty, Param3=10.10.2.10).
+- 2026-12-06 20:39:19  LocalSessionManager 41/42  session 2 user = MIZAN\adm.r.cruz.
+- 2026-12-06 20:39:20  LSM 21  session logon, address 10.10.2.10.
+- 2026-12-06 20:39:22  userinit/explorer created in session 2 (interactive desktop).
+- 2026-12-06 20:49:40  LSM 40/24 + RCM 263  session disconnected/locked.
+- 2026-12-07 03:38:21  RCM 261  later inbound RDP connection (post-attack window).
+
+
+## AAD Connect Provisioning Agent service (System log 7036, UTC)
+
+- 2026-12-06 21:23:49.350983+00:00 | 7036 | Service Control Manager | param1=Microsoft Azure AD Connect Provisioning Agent; param2=stopped
+- 2026-12-06 21:23:52.181347+00:00 | 7036 | Service Control Manager | param1=Microsoft Azure AD Connect Provisioning Agent; param2=running
+- 2026-12-06 21:24:35.059387+00:00 | 7036 | Service Control Manager | param1=Microsoft Azure AD Connect Provisioning Agent; param2=stopped
+- 2026-12-06 21:24:37.416759+00:00 | 7036 | Service Control Manager | param1=Microsoft Azure AD Connect Provisioning Agent; param2=running
+- 2026-12-06 21:42:34.541994+00:00 | 7036 | Service Control Manager | param1=Microsoft Azure AD Connect Provisioning Agent; param2=stopped
+- 2026-12-06 21:42:37.183926+00:00 | 7036 | Service Control Manager | param1=Microsoft Azure AD Connect Provisioning Agent; param2=running
+- 2026-12-06 23:02:47.046961+00:00 | 7036 | Service Control Manager | param1=Microsoft Azure AD Connect Provisioning Agent; param2=stopped
+- 2026-12-06 23:02:50.037745+00:00 | 7036 | Service Control Manager | param1=Microsoft Azure AD Connect Provisioning Agent; param2=running
+
+## ProvisioningAgent/Admin log (first/last relevant)
+
+- 2026-12-06 21:23:50.438789+00:00 | 14003 | Microsoft-AzureADConnect-ProvisioningAgent | cwapBootstrapHostName=074e3f93-4944-43f3-9f8d-6847e6bd7e04.syncfabric.bootstrap.his.msappproxy.net
+- 2026-12-06 21:23:50.453075+00:00 | 12033 | Microsoft-AzureADConnect-ProvisioningAgent | exception=Access to the registry key 'Global' is denied.
+- 2026-12-06 21:23:52.103300+00:00 | 12009 | Microsoft-AzureADConnect-ProvisioningAgent | exception=The requested Performance Counter is not a custom counter, it has to be initialized as ReadOnly.
+- 2026-12-06 21:23:52.178141+00:00 | 14000 | Microsoft-AzureADConnect-ProvisioningAgent |
+- 2026-12-06 21:23:52.180157+00:00 | 14000 | Microsoft-AzureADConnect-ProvisioningAgent |
+- 2026-12-06 21:24:35.849352+00:00 | 14003 | Microsoft-AzureADConnect-ProvisioningAgent | cwapBootstrapHostName=074e3f93-4944-43f3-9f8d-6847e6bd7e04.syncfabric.bootstrap.his.msappproxy.net
+- 2026-12-06 21:24:35.865757+00:00 | 12033 | Microsoft-AzureADConnect-ProvisioningAgent | exception=Access to the registry key 'Global' is denied.
+- 2026-12-06 21:24:37.337660+00:00 | 12009 | Microsoft-AzureADConnect-ProvisioningAgent | exception=The requested Performance Counter is not a custom counter, it has to be initialized as ReadOnly.
+- 2026-12-06 21:24:37.415157+00:00 | 14000 | Microsoft-AzureADConnect-ProvisioningAgent |
+- 2026-12-06 21:24:37.416656+00:00 | 14000 | Microsoft-AzureADConnect-ProvisioningAgent |
+- 2026-12-06 21:42:35.405474+00:00 | 14003 | Microsoft-AzureADConnect-ProvisioningAgent | cwapBootstrapHostName=074e3f93-4944-43f3-9f8d-6847e6bd7e04.syncfabric.bootstrap.his.msappproxy.net
+- 2026-12-06 21:42:35.420284+00:00 | 12033 | Microsoft-AzureADConnect-ProvisioningAgent | exception=Access to the registry key 'Global' is denied.
+- 2026-12-06 21:42:37.111979+00:00 | 12009 | Microsoft-AzureADConnect-ProvisioningAgent | exception=The requested Performance Counter is not a custom counter, it has to be initialized as ReadOnly.
+- 2026-12-06 21:42:37.181623+00:00 | 14000 | Microsoft-AzureADConnect-ProvisioningAgent |
+- 2026-12-06 21:42:37.183142+00:00 | 14000 | Microsoft-AzureADConnect-ProvisioningAgent |
+- 2026-12-06 23:02:48.190479+00:00 | 14003 | Microsoft-AzureADConnect-ProvisioningAgent | cwapBootstrapHostName=074e3f93-4944-43f3-9f8d-6847e6bd7e04.syncfabric.bootstrap.his.msappproxy.net
+- 2026-12-06 23:02:48.206856+00:00 | 12033 | Microsoft-AzureADConnect-ProvisioningAgent | exception=Access to the registry key 'Global' is denied.
+- 2026-12-06 23:02:49.967094+00:00 | 12009 | Microsoft-AzureADConnect-ProvisioningAgent | exception=The requested Performance Counter is not a custom counter, it has to be initialized as ReadOnly.
+- 2026-12-06 23:02:50.034824+00:00 | 14000 | Microsoft-AzureADConnect-ProvisioningAgent |
+- 2026-12-06 23:02:50.036377+00:00 | 14000 | Microsoft-AzureADConnect-ProvisioningAgent |

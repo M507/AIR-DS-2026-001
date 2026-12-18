@@ -1,0 +1,19 @@
+IIS access — requests originating from attacker 37.27.52.19 (via App Gateway XFF)
+  docs scanned=30,106  attacker requests counted; total request bytes=27,109,541  total response bytes=186,922,321
+
+== top paths by IIS response bytes ==
+   151,057,103  /uploads/kyc/CUS-777777/f.ASHX
+    22,521,403  /admin/Default.aspx
+     5,232,852  /Track.aspx
+     4,066,593  /uploads/kyc/CUS-777777/mk.exe
+       996,106  /uploads/kyc/CUS-777777/Certify.exe
+       770,734  /uploads/kyc/CUS-777777/sh.ASHX
+       474,378  /uploads/kyc/CUS-777777/Rubeus.exe
+       262,783  /kyc/Upload.aspx
+       218,152  /backups/mizanpay_db_2026-11-30.sql
+       176,578  /uploads/kyc/CUS-777777/g.ASHX
+       109,821  /uploads/kyc/CUS-777777/pp.jpg
+        74,769  /
+        66,755  /uploads/kyc/CUS-777777/e.ASHX
+        55,195  /uploads/kyc/CUS-777777/ad/CustomData.bin
+        55,181  /uploads/kyc/CUS-777777/ad/bootstrap.ps1.txt

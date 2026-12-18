@@ -1,0 +1,41 @@
+# k8s02 — application pod access logs (post-attack enumeration & traversal)
+# Sources: /var/log/pods/* and /var/log/containers/* inside osdisk-k8s02.vhd
+# Untrusted attacker data. No secrets present in these logs.
+
+## kyc-docs pod (`kyc/kyc-docs-...`)
+- Window: 2026-12-06T18:10:08Z (start) → later; 84 requests logged.
+- Requesters: `10.42.1.1` (pod-network gateway / kube-proxy) ×11,
+  `127.0.0.1` ×72 (in-pod loopback — consistent with an attacker script run
+  inside/adjacent to the pod, or a proxy collapsing source IPs).
+
+### Top routes
+| Count | Path |
+|---|---|
+| 16 | /kyc/CUS-100007 |
+| 10 | /kyc/CUS-100007/kyc.json |
+|  7 | / |
+|  5 | /health |
+|  5 | /kyc/CUS-100014/kyc.json |
+
+### Path-traversal / enumeration probes (client 127.0.0.1)
+```
+21:24:22Z  /kyc/CUS-100007/../../kyc.py
+21:24:27Z  /kyc/CUS-100007/../../kyc.py
+21:24:31Z  /kyc/CUS-100007/../../kyc.py
+21:24:35Z  /kyc/CUS-100007/../../kyc.py
+21:24:45Z  /kyc/CUS-100007/../../kyc.py
+21:25:03Z  /kyc/..   /kyc/../kyc   /kyc/../kubelet   /kyc/CUS-100007/..   /kyc/%2e%2e
+21:25:04Z  /kyc/..   /kyc/../kyc   /kyc/../kubelet   /kyc/CUS-100007/..   /kyc/%2e%2e
+```
+Interpretation: after the SQLi RCE the attacker enumerated KYC customer records
+(`CUS-100007`, `CUS-100014`) and probed for source-file disclosure (`kyc.py`) and
+**kubelet** access. The `%2e%2e` encoding shows an attempt to bypass naive
+normalisation.
+
+## mizanpay-api pod (`payments/mizanpay-api-...`)
+- ~949 KB log, 5,587 records; event types: 5,586 `http` + 1 `start`.
+- No attacker indicators (no `CUS-100007`/traversal/`union`/`COPY`/shell tokens);
+  steady `/health` polling. Included for completeness / negative result.
+
+## kyc-seed, mizanpay-db-seed pods
+- Seed jobs; routine `start`/`done` events only.

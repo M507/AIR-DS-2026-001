@@ -1,0 +1,45 @@
+# k8s02 — host summary (osdisk-k8s02.vhd)
+
+- **Host:** k8s02 (10.10.3.11), k3s **agent / worker node**, Ubuntu 24.04
+  (kernel/cloudimg rootfs), Azure VM.
+- **Image:** `osdisk-k8s02.vhd` — recomputed SHA-256 = `41729c3d91c0b70c701a1875a087e824086cb07ac26e46fedf9f7620b1bc04cf`
+  (matches manifest). Decompressed size 32,213,303,808 B.
+- **Filesystem:** GPT — `sda1` ext4 `cloudimg-rootfs` (31,138,496,000 B), `sda14` bios-grub,
+  `sda15` vfat `UEFI`, `sda16` ext4 `BOOT`. Analysis mount: `/dev/sda1`.
+- **Accounts (`/etc/passwd`):** standard Ubuntu + `mzcadmin` (uid 1000, /home/mzcadmin),
+  `mdatp` (999), `azureotelcollector` (997), `azuremetricsext` (995), `tcpdump` (107).
+  No rogue accounts.
+- **Services (multi-user.target.wants):** k3s-agent, falco-modern-bpf, elastic-agent,
+  azuremonitor*, mdatp, mde_netfilter_v2, velociraptor_client, auditd, **mizan-egress-guard**,
+  cron, rsyslog, walinuxagent, ufw, etc. No unexpected/attacker service.
+- **Hardening controls present:**
+  - `mizan-egress-guard.service` → `/usr/sbin/nft -f /etc/mizan/cluster-egress-guard.nft`
+    ("drop k3s pod/service-range packets leaving on eth0").
+  - Falco (`falco-modern-bpf`) writing JSON to `/var/log/falco/events.json`.
+  - auditd (34 rules; `mizan-bootstrap.log` reports "role: server, audit rules: 34 loaded,
+    audit->syslog: active").
+  - Microsoft Defender for Endpoint (`wdavdaemon`), Azure Monitor/OTel collector.
+- **k3s/containerd:** `k3s-agent.service` → `/usr/local/bin/k3s agent`;
+  containerd config from k3s generator (`certs.d` registry config path present, no attacker
+  registry mirror injected into `config.toml`). Registry image-poisoning is evidenced at the
+  **image** level (below), not by a node-level mirror override.
+- **No `/opt/mizan-deploy` on k8s02** (that path is an lnx01 kubeconfig location).
+
+## Notable in-image artefacts
+- `/tmp/zR0M2U/` — hidden capture directory:
+  - `06073392-72dd-4b13-8ec3-9595990c591b.cap` — 4,464 B, 3 packets, 20:31:15Z (mtime 20:31:17Z).
+  - `119eb894-05d0-4c69-8789-b0db08e4e7f0/capture.cap` — **3,969,212,410 B** (mtime 2026-12-07T01:34:16Z).
+  - `dae8e6c8-5bfa-4a7f-9916-4e1199990ed0/capture.cap` — **1,073,741,581 B** (mtime 20:31:15Z).
+  These sizes/times == the shipped `pcap-20261206T1848Z-k8s02.cap` (1,073,741,581 B) and
+  `pcap-20261206T1848Z-k8s02b.cap` (3,969,212,410 B). **Provenance link:** the k8s02 wire
+  captures in the Network category were produced on this host into `/tmp/zR0M2U/`.
+- `/var/log/azure/Microsoft.CPlat.Core.RunCommandHandlerLinux/` — Azure RunCommand handler
+  extension `mzc-k8s-node` (env own management tooling).
+- `/var/lib/waagent/run-command/download/{0..37}/` — 38 RunCommand invocations
+  (all fiducial **environment/IR** jobs: k3s config validation, Velociraptor client install,
+  `MZC-K8S-VERIFY-*` probes). No attacker-authored script in this set.
+- `/var/log/pods/...` and `/var/log/containers/...` — application logs (see pod-access analysis;
+  the poisoned settlement-engine output is the key artefact).
+- `/var/log/audit/audit.log{,.1-4}` — auditd; `.4` covers 17:36–19:25Z (attack start).
+  The 18:42–19:30Z window contains only benign monitoring (Azure Monitor/config checks, sysstat);
+  **no attacker command execution observed on the node itself**.

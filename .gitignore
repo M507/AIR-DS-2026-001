@@ -1,0 +1,22 @@
+# Large data files (>50 MB) excluded from git — kept on disk only.
+# Re-derive or store these outside the repository (e.g. object storage / Git LFS).
+derived/window/logs-system.syslog-mizan.window.jsonl
+derived/window/logs-windows.powershell_operational-mizan.window.jsonl
+derived/window/logs-auditd.log-mizan.window.jsonl
+derived/window/logs-system.security-mizan.window.jsonl
+derived/window/logs-m365_defender.event-mizan.window.jsonl
+derived/window/logs-windows.sysmon_operational-mizan.window.jsonl
+derived/window/logs-azure.platformlogs-mizan.window.jsonl
+derived/window/logs-azure_network_watcher_vnet.log-mizan.window.jsonl
+derived/window/logs-azure.application_gateway-mizan.window.jsonl
+derived/window/logs-microsoft_defender_endpoint.log-mizan.window.jsonl
+derived/window/logs-mizan_egress.proxy-mizan.window.jsonl
+derived/window/metrics-elastic_agent.filebeat_input-mizan.window.jsonl
+derived/window/logs-m365_defender.incident-mizan.window.jsonl
+derived/window/logs-mizanpay.api-mizan.window.jsonl
+derived/window/metrics-elastic_agent.elastic_agent-mizan.window.jsonl
+derived/window/logs-iis.access-mizan.window.jsonl
+derived/window/metrics-elastic_agent.filebeat-mizan.window.jsonl
+evidence/security_tgs.jsonl
+derived/window/metrics-elastic_agent.metricbeat-mizan.window.jsonl
+derived/window/logs-azure.graphactivitylogs-mizan.window.jsonl

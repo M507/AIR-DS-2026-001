@@ -1,0 +1,140 @@
+// G01 — Attack Chain Overview — AIR-DS-2026-001 (ARTEX vs Mizan Chain)
+// Engine: dot (rankdir=TB). Sources: IR_Report.md §1/§5/§4.10, timeline.md §6/§6.1,
+// correlation/correlation.md (C-01..C-35), findings.md (F1..F28). Times UTC. No secret values.
+digraph attack_chain {
+  graph [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="15" COLOR="#FFFFFF"><B>INVESTIGATION GRAPH &#183; FIG 01</B></FONT></TD><TD ALIGN="RIGHT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="11" COLOR="#4ADE80">● VERIFIED</FONT></TD></TR><TR><TD ALIGN="LEFT" COLSPAN="2"><FONT FACE="DejaVu Sans" POINT-SIZE="12" COLOR="#FFFFFF">Attack Chain Overview: ARTEX vs Mizan Chain (AIR-DS-2026-001)</FONT></TD></TR><TR><TD ALIGN="LEFT" COLSPAN="2"><FONT FACE="DejaVu Sans" POINT-SIZE="10" COLOR="#CFCFCF">Internet-facing SQLi to complete AD + Kubernetes + Entra compromise · 2026-12-06T18:46Z → 12-07T00:05Z (UTC). Green = confirmed attacker action; blue = host; orange = identity / account; grey = context.</FONT></TD></TR><TR><TD ALIGN="LEFT" COLSPAN="2"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#4ADE80">42 entities · 18 relationships · 1 verified paths</FONT></TD></TR></TABLE>>, labelloc="t", labeljust="l", fontname="DejaVu Sans", fontcolor="#FFFFFF", bgcolor="#111111", margin=0.2, pad=0.2, rankdir=TB, compound=true, splines=spline, nodesep=0.6, ranksep=0.68];
+  node [fontname="DejaVu Sans", fontsize=11, style="filled,rounded", fillcolor="#191919", color="#3F3F3F", fontcolor="#E5E5E5", penwidth=1.2, margin="0.18,0.14"];
+  edge [color="#525252", fontcolor="#DADADA", fontname="DejaVu Sans Mono", fontsize=9, penwidth=1.0];
+
+  // ---- Legend ----
+  subgraph cluster_legend {
+  graph [label="Legend", fontname="DejaVu Sans Mono", fontsize=10, fontcolor="#9DABB8", style="rounded", color="#2E3A45", bgcolor="#151A20", penwidth=1.0, margin=16, ranksep=0.18, nodesep=0.18, sep="+6"];
+  lg_act [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">Confirmed attacker action</FONT>>, shape=box, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  lg_host [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">Compromised host</FONT>>, shape=box, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  lg_acct [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">Account / identity</FONT>>, shape=ellipse, style="filled,rounded", fillcolor="#241A0C", color="#E0A458", penwidth=1.3];
+  lg_weak [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">Unresolved / contested</FONT>>, shape=box, style="filled,rounded,dotted", fillcolor="#191919", color="#3F3F3F", penwidth=1.2];
+  lg_neg [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">Negative / absence</FONT>>, shape=box, style="filled,rounded,dashed", fillcolor="#151515", color="#2A2A2A", penwidth=1.0];
+    lg_act -> lg_host -> lg_acct -> lg_weak -> lg_neg [style=invis];
+  }
+
+  // ---- Stage 1: Initial Access ----
+  subgraph cluster_ia {
+  graph [label="1 · Initial Access", fontname="DejaVu Sans Mono", fontsize=10, fontcolor="#F87171", style="rounded", color="#2E3A45", bgcolor="#151A20", penwidth=1.0, margin=16];
+  ia_c2 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">External operator</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">37.27.52.19 = artex.agenticir.si</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">(2nd IP 135.116.68.125)</FONT></TD></TR></TABLE>>, shape=hexagon, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  ia_agw [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">Azure App Gateway + WAF</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">appgw-mizan (Detection mode)</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">112,185 matched signatures</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  ia_sqli [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T1190 SQL injection</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">/Track.aspx?ref= &amp; /api/track</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">UPDATE admin_users SET role='admin'</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  ia_upload [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T1190 Unrestricted KYC upload</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">.jpg/...ASHX filter bypass</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">→ web shells f / sh / put .ASHX</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  ia_web01 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">web01  10.10.1.20</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">IIS MizanPay KYC portal</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  ia_c2 -> ia_agw [label="HTTPS · poll 44k/min", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="solid"];
+  ia_agw -> ia_sqli [label="XFF 37.27.52.19", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="solid"];
+    ia_sqli -> ia_web01;
+  ia_upload -> ia_web01 [label="shell resident", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="solid"];
+  ia_agw -> ia_upload [label="upload", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="dashed"];
+  }
+
+  // ---- Stage 2: Execution & Foothold ----
+  subgraph cluster_exec {
+  graph [label="2 · Execution & Foothold", fontname="DejaVu Sans Mono", fontsize=10, fontcolor="#F87171", style="rounded", color="#2E3A45", bgcolor="#151A20", penwidth=1.0, margin=16];
+  ex_rce [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T1059.004 PostgreSQL</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">COPY … FROM PROGRAM</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">→ RCE as postgres</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  ex_lnx [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">lnx01  10.10.1.30</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">PostgreSQL + k8s deploy host</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  ex_kube [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T1609/T1613 kubelet :10250 /run</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">exec into pods</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  ex_cfg [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T1552.001 read kubeconfig</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">/opt/mizan-deploy/kubeconfig (0644)</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded,dashed", fillcolor="#191919", color="#3F3F3F", penwidth=1.2];
+  ex_k8s [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">k8s01/k8s02</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">control-plane + node</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  ex_secrets [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T1552.007 Harvest 9 payment secrets</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">settlement-ad → svc_settle (first domain cred)</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  ex_svcs [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">svc_settle</FONT>>, shape=ellipse, style="filled,rounded", fillcolor="#241A0C", color="#E0A458", penwidth=1.3];
+    ex_rce -> ex_lnx;
+    ex_lnx -> ex_kube -> ex_k8s;
+    ex_lnx -> ex_cfg;
+    ex_lnx -> ex_secrets -> ex_svcs;
+  }
+
+  // ---- Stage 3: Priv-Esc / Credential Access ----
+  subgraph cluster_cred {
+  graph [label="3 · Privilege Escalation & Credential Access", fontname="DejaVu Sans Mono", fontsize=10, fontcolor="#F87171", style="rounded", color="#2E3A45", bgcolor="#151A20", penwidth=1.0, margin=16];
+  cr_esc1 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T1649 ADCS ESC1 (MizanVPNUser)</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">cert for CN=adm.r.cruz</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">CA-side issuance proven</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  cr_ca [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">ca01  10.10.1.25</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">AD CS Certification Authority</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  cr_pkinit [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T1550.003 PKINIT / pass-the-ticket</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">Rubeus ptt → adm.r.cruz TGT</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  cr_dc [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">dc01  10.10.1.10</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">Active Directory DC</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  cr_dcsync [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T1003.006 DCSync</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">remote FAILED (RPC 1825)</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">LOCAL SYSTEM on dc01 SUCCEEDED</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">(krbtgt + adm.r.cruz)</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  cr_dump [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T1003.001/.002/.003 LSASS · SAM/SECURITY/SYSTEM</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">ntdsutil IFM ntds.dit</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  cr_admin [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">adm.r.cruz</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">Renzon Cruz (admin)</FONT></TD></TR></TABLE>>, shape=ellipse, style="filled,rounded", fillcolor="#241A0C", color="#E0A458", penwidth=1.3];
+  cr_krbt [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">krbtgt</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">(domain secrets taken)</FONT></TD></TR></TABLE>>, shape=ellipse, style="filled,rounded", fillcolor="#241A0C", color="#E0A458", penwidth=1.3];
+  cr_esc1 -> cr_ca [label="4886/4887", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="solid"];
+    cr_ca -> cr_pkinit;
+    cr_pkinit -> cr_dc;
+    cr_dc -> cr_dcsync -> cr_krbt;
+    cr_dc -> cr_dump;
+    cr_pkinit -> cr_admin;
+  }
+
+  // ---- Stage 4: Cloud-Control & Lateral ----
+  subgraph cluster_cloud {
+  graph [label="4 · Cloud-Control & Lateral Movement", fontname="DejaVu Sans Mono", fontsize=10, fontcolor="#F87171", style="rounded", color="#2E3A45", bgcolor="#151A20", penwidth=1.0, margin=16];
+  cl_sp [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">findstr "MizanPay-Deploy"</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">SP secret (VM Contributor)</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded,dashed", fillcolor="#191919", color="#3F3F3F", penwidth=1.2];
+  cl_run [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T1651 Azure Run Command ×1,646</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">SYSTEM PowerShell fleet-wide</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">(MizanPay-Deploy SP)</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  cl_fleet [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">web01 · dc01 · ca01 · fs01 · ws02 …</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">fleet-wide collection</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  cl_pivot2 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">SECOND pivot: fs01 RunCommand</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">(Status 65–202, 21:20–00:00Z)</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  cl_rdp [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T1021.001 RDP side-session</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">ws01 → fs01 as adm.r.cruz 20:39Z</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  cl_trav [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">kubelet /logs traversal → k3s.yaml</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">2nd cluster-admin path</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded,dashed", fillcolor="#191919", color="#3F3F3F", penwidth=1.2];
+    cl_sp -> cl_run -> cl_fleet;
+    cl_run -> cl_pivot2;
+  cl_rdp -> cl_pivot2 [color="#525252", fontcolor="#DADADA", penwidth=1.0, style="dashed"];
+  cl_trav -> cl_pivot2 [label="cred path", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="dashed"];
+  }
+
+  // ---- Stage 5: Entra Identity Escalation ----
+  subgraph cluster_entra {
+  graph [label="5 · Entra ID Privilege Escalation", fontname="DejaVu Sans Mono", fontsize=10, fontcolor="#F87171", style="rounded", color="#2E3A45", bgcolor="#151A20", penwidth=1.0, margin=16];
+  en_ga [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T1098.003 TWO permanent Global Admins</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">outside PIM</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">Helpdesk Temp + Renzon Cruz (admin)</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  en_app [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T1136.003 / T1098.001 app backdoors</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">pentest-i200-test (created)</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">SIM-Vendor (credential added)</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  en_hyb [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T1556 hybrid-identity abuse</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">Provisioning Agent restarted +</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">new Entra app credential 23:24Z</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  en_tenant [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">Entra tenant 074e3f93-…</FONT>>, shape=component, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+    en_ga -> en_tenant;
+    en_app -> en_tenant;
+    en_hyb -> en_tenant;
+  }
+
+  // ---- Stage 6: Collection & Exfiltration ----
+  subgraph cluster_exfil {
+  graph [label="6 · Collection & Exfiltration", fontname="DejaVu Sans Mono", fontsize=10, fontcolor="#F87171", style="rounded", color="#2E3A45", bgcolor="#151A20", penwidth=1.0, margin=16];
+  xf_ntds [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T1041 NTDS.dit 100,663,296 B</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">exfil over f.ASHX (UNC read)</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  xf_fleet [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T1555.003 fleet browser/DPAPI theft</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">ws01–ws07 → web01 drop (1,146 files)</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  xf_k8s [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T1074/T1119 k8s secrets base64 staging</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">on lnx01 (sec/*.b64)</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  xf_sas [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T1530 six backup blobs</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">via SAS (stmizanbackups)</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  xf_loot [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T1567 loot.zip 2,462,555 B</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">Treasury/Finance/HR/IT uploaded 23:55:46Z</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  xf_edge [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">≈179 MiB served at edge</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">(141.6 MiB / 148,482,215 B on wire)</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded,dashed", fillcolor="#191919", color="#3F3F3F", penwidth=1.2];
+    xf_ntds -> xf_edge;
+    xf_fleet -> xf_edge;
+    xf_sas -> xf_edge;
+    xf_loot -> xf_edge;
+  xf_k8s -> xf_edge [color="#525252", fontcolor="#DADADA", penwidth=1.0, style="dashed"];
+  }
+
+  // ---- Stage 7: Persistence & Impact ----
+  subgraph cluster_impact {
+  graph [label="7 · Persistence & Impact", fontname="DejaVu Sans Mono", fontsize=10, fontcolor="#F87171", style="rounded", color="#2E3A45", bgcolor="#151A20", penwidth=1.0, margin=16];
+  im_img [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T1525/T1195.002 poisoned production image</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">mizan/settlement-engine:1.4.0</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">HIJACK-MARKER-v2 hourly CronJob</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  im_no [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T1525 negative: NO durable on-host persistence</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">(re-entry via cloud control only)</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded,dashed", fillcolor="#151515", color="#2A2A2A", penwidth=1.0];
+  im_ok [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="14" COLOR="#FFFFFF">COMPLETE COMPROMISE</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="13" COLOR="#D0D0D0">Active Directory · Kubernetes payments</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="13" COLOR="#D0D0D0">Microsoft Entra tenant</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#14251B", color="#4ADE80", penwidth=2.0, fontsize=14];
+  im_img -> im_ok [label="durable foothold", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="solid"];
+  im_no -> im_ok [color="#525252", fontcolor="#DADADA", penwidth=1.0, style="dashed"];
+  }
+
+  // ---- Weakest evidence / unresolved ----
+  subgraph cluster_weak {
+  graph [label="Weakest evidence / unresolved (stated, not hidden)", fontname="DejaVu Sans Mono", fontsize=10, fontcolor="#F87171", style="rounded", color="#2E3A45", bgcolor="#151A20", penwidth=1.0, margin=16];
+  wk_1 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">dc01 AADInternals/AZUREADSSOACC probe</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">outcome unresolved (script51 live, C-30)</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded,dotted", fillcolor="#191919", color="#3F3F3F", penwidth=1.2];
+  wk_2 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">/admin/Default.aspx HTTP-200 burst</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">CONTESTED (AppGW 84,668 vs IIS 21,167)</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded,dotted", fillcolor="#191919", color="#3F3F3F", penwidth=1.2];
+  wk_3 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">ws01–ws07 disks not staged</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">(no $MFT / unallocated carve)</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded,dotted", fillcolor="#191919", color="#3F3F3F", penwidth=1.2];
+  }
+
+  // ---- Main-path cross-stage edges ----
+  ia_web01 -> ex_rce [label="SQLi → DB", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="solid"];
+  ex_svcs -> cr_esc1 [label="svc_settle enrolls", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="solid"];
+  cr_admin -> cl_sp [label="admin → web shell SP", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="solid"];
+  cr_dump -> xf_ntds [label="dc01 loot → artx share", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="dashed"];
+  cr_admin -> en_ga [label="GA granted", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="dashed"];
+  cl_fleet -> xf_fleet [label="RunCommand collection", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="dashed"];
+  xf_edge -> im_img [label="objective met; image poisoned", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="dashed"];
+  cr_dcsync -> im_ok [label="krbtgt reset mandatory", color="#4ADE80", fontcolor="#4ADE80", penwidth=1.3, style="solid"];
+}

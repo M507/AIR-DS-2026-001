@@ -1,0 +1,12 @@
+# External endpoints: IP -> SNI/hostname (from zeek ssl/dns)
+
+37.27.52.19:
+        67  SNI=artex.agenticir.si
+57.150.59.97:
+        28  SNI=stpcap8dd530e7.blob.core.windows.net
+        24  SNI=stmizanbackups.blob.core.windows.net
+191.215.36.104:
+    116553  SNI=es.agentic-ir.com
+135.225.42.195:
+       769  SNI=dce-mizan-soc-3bfh.swedencentral-1.ingest.monitor.azure.com
+       209  SNI=swedencentral.prod.la.ingest.monitor.core.windows.net

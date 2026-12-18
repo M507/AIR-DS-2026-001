@@ -1,0 +1,75 @@
+// G04 — Lateral Movement & Host-to-Host Activity — AIR-DS-2026-001 (ARTEX vs Mizan Chain)
+// Engine: dot (rankdir=LR). Sources: IR_Report.md §5, §6, §7.6; correlation/correlation.md
+// (C-19/C-27/C-28/C-29/C-31/C-35); disk_forensics/findings.md (DF-42/43/46/48/56). Times UTC.
+digraph lateral_movement {
+  graph [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="15" COLOR="#FFFFFF"><B>INVESTIGATION GRAPH &#183; FIG 04</B></FONT></TD><TD ALIGN="RIGHT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="11" COLOR="#4ADE80">● VERIFIED</FONT></TD></TR><TR><TD ALIGN="LEFT" COLSPAN="2"><FONT FACE="DejaVu Sans" POINT-SIZE="12" COLOR="#FFFFFF">Lateral Movement &amp; Host-to-Host Activity</FONT></TD></TR><TR><TD ALIGN="LEFT" COLSPAN="2"><FONT FACE="DejaVu Sans" POINT-SIZE="10" COLOR="#CFCFCF">How activity propagated between systems. Blue = host; orange = identity; green = confirmed movement; dashed grey = possible / partial or failed. Times UTC.</FONT></TD></TR><TR><TD ALIGN="LEFT" COLSPAN="2"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#4ADE80">16 entities · 20 relationships · 14 verified paths</FONT></TD></TR></TABLE>>, labelloc="t", labeljust="l", fontname="DejaVu Sans", fontcolor="#FFFFFF", bgcolor="#111111", margin=0.2, pad=0.2, rankdir=LR, compound=true, splines=spline, nodesep=0.68, ranksep=1.65];
+  node [fontname="DejaVu Sans", fontsize=11, style="filled,rounded", fillcolor="#191919", color="#3F3F3F", fontcolor="#E5E5E5", penwidth=1.2, margin="0.18,0.14"];
+  edge [color="#525252", fontcolor="#DADADA", fontname="DejaVu Sans Mono", fontsize=9, penwidth=1.0, arrowsize=0.8];
+
+  // ---- Legend ----
+  subgraph cluster_legend {
+  graph [label="Legend", fontname="DejaVu Sans Mono", fontsize=10, fontcolor="#9DABB8", style="rounded", color="#2E3A45", bgcolor="#151A20", penwidth=1.0, margin=16, ranksep=0.18, nodesep=0.18, sep="+6"];
+  lg_h [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">Host / system</FONT>>, shape=box, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  lg_a [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">Account / identity</FONT>>, shape=ellipse, style="filled,rounded", fillcolor="#241A0C", color="#E0A458", penwidth=1.3];
+  lg_c [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">Confirmed movement</FONT>>, shape=box, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  lg_p [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">Possible / failed</FONT>>, shape=box, style="filled,rounded,dashed", fillcolor="#191919", color="#3F3F3F", penwidth=1.2];
+    lg_h -> lg_a -> lg_c -> lg_p [style=invis];
+  }
+
+  // ---- Cloud control channel ----
+  subgraph cluster_cloud {
+  graph [label="Cloud control (no host-to-host path needed)", fontname="DejaVu Sans Mono", fontsize=10, fontcolor="#F87171", style="rounded", color="#2E3A45", bgcolor="#151A20", penwidth=1.0, margin=16];
+  sp [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">SP MizanPay-Deploy</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">(VM Contributor)</FONT></TD></TR></TABLE>>, shape=ellipse, style="filled,rounded", fillcolor="#241A0C", color="#E0A458", penwidth=1.3];
+  azrc [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">Azure Run Command ×1,646</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">SYSTEM (T1651)</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  sp -> azrc [label="VM Contributor", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="solid"];
+  }
+
+  // ---- Linux foothold ----
+  subgraph cluster_lin {
+  graph [label="Linux foothold", fontname="DejaVu Sans Mono", fontsize=10, fontcolor="#F87171", style="rounded", color="#2E3A45", bgcolor="#151A20", penwidth=1.0, margin=16];
+  lnx01 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">lnx01 · 10.10.1.30</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">(postgres RCE)</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3, width=1.5];
+  k8s02 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">k8s02 · 10.10.3.11</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">(kubelet :10250)</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  k8sapi [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">k8s API :6443</FONT>>, shape=box, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  lnx01 -> k8s02 [label="kubelet /run exec\n(T1609) 19:14Z", color="#4ADE80", fontcolor="#4ADE80", penwidth=1.3, style="solid"];
+  lnx01 -> k8sapi [label="kubeconfig →\nsecret reads", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="dashed"];
+  }
+
+  // ---- Windows estate ----
+  subgraph cluster_win {
+  graph [label="Windows estate", fontname="DejaVu Sans Mono", fontsize=10, fontcolor="#F87171", style="rounded", color="#2E3A45", bgcolor="#151A20", penwidth=1.0, margin=16];
+  web01 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">web01 · 10.10.1.20</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">IIS portal + web shells</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3, width=1.6];
+  dc01 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">dc01 · 10.10.1.10</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">Domain controller</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3, width=1.6];
+  ca01 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">ca01 · 10.10.1.25</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">AD CS CA</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3, width=1.4];
+  fs01 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">fs01 · 10.10.1.15</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">File server / Treasury</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3, width=1.6];
+  ws01 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">ws01 · 10.10.2.10</FONT>>, shape=box, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  ws04 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">ws04 · 10.10.2.13</FONT>>, shape=box, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  fleet [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">ws01–ws07 workstations</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">(fleet collection)</FONT></TD></TR></TABLE>>, shape=box, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  }
+
+  // ---- Accounts ----
+  svc_settle [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">svc_settle</FONT>>, shape=ellipse, style="filled,rounded", fillcolor="#241A0C", color="#E0A458", penwidth=1.3];
+  adm_rcruz [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">adm.r.cruz</FONT>>, shape=ellipse, style="filled,rounded", fillcolor="#241A0C", color="#E0A458", penwidth=1.3];
+  krbtgt [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">krbtgt</FONT>>, shape=ellipse, style="filled,rounded", fillcolor="#241A0C", color="#E0A458", penwidth=1.3];
+
+  // ---- Movement edges ----
+  lnx01 -> dc01 [label="LDAP bind as svc_settle\n(dc01:636) 19:24Z", color="#4ADE80", fontcolor="#4ADE80", penwidth=1.3, style="solid"];
+  svc_settle -> ca01 [label="ESC1 enroll\n20:33Z", color="#4ADE80", fontcolor="#4ADE80", penwidth=1.3, style="solid"];
+  web01 -> dc01 [label="SMB reads ntds.dit/SYSTEM +\n4662 DCSync attempts 19:47–20:34Z", color="#4ADE80", fontcolor="#4ADE80", penwidth=1.3, style="solid"];
+  web01 -> fs01 [label="svc_settle explicit logon\n(4648) 19:39Z", color="#4ADE80", fontcolor="#4ADE80", penwidth=1.3, style="solid"];
+  web01 -> ca01 [label="Certify ESC1 request\n(svc_settle) 20:31Z", color="#4ADE80", fontcolor="#4ADE80", penwidth=1.3, style="solid"];
+  ca01 -> dc01 [label="Rubeus PTT adm.r.cruz\n(SYSTEM) 21:09Z", color="#4ADE80", fontcolor="#4ADE80", penwidth=1.3, style="solid"];
+  dc01 -> krbtgt [label="local SYSTEM DCSync\n(krbtgt) 20:56Z", color="#4ADE80", fontcolor="#4ADE80", penwidth=1.3, style="solid"];
+  adm_rcruz -> fs01 [label="Treasury share access\n23:08–23:47Z", color="#4ADE80", fontcolor="#4ADE80", penwidth=1.3, style="solid"];
+  ws01 -> fs01 [label="RDP side-session\n(LogonType 10) 20:39Z", color="#4ADE80", fontcolor="#4ADE80", penwidth=1.3, style="solid"];
+  ca01 -> fs01 [label="net view \\\\10.10.1.15\n→ Treasury discovery 23:08Z", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="dashed"];
+  ws04 -> dc01 [label="net use R: \\\\…\\artx\n(svc_settle/adm.r.cruz) 23:15Z", color="#4ADE80", fontcolor="#4ADE80", penwidth=1.3, style="solid"];
+  fs01 -> k8sapi [label="certutil MergePFX + curl\nk8s API → FAILED code=000 23:50Z", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="dashed"];
+  azrc -> web01 [label="SYSTEM RunCommand", color="#4ADE80", fontcolor="#4ADE80", penwidth=1.3, style="solid"];
+  azrc -> fs01 [label="2nd pivot: RunCommand\n21:20–00:00Z", color="#4ADE80", fontcolor="#4ADE80", penwidth=1.3, style="solid"];
+  web01 -> fleet [label="web-shell file-read exfil\n(f.ASHX) → web01 drop", color="#4ADE80", fontcolor="#4ADE80", penwidth=1.3, style="solid"];
+  svc_settle -> web01 [label="credential reuse\n(net use C$)", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="dashed"];
+
+  // ---- Contradiction ----
+  cloudadmin [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">cloudadmin ROPC</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#D0D0D0">CONTRADICTED (50126)</FONT></TD></TR></TABLE>>, shape=ellipse, style="filled,rounded,dotted", fillcolor="#191919", color="#3F3F3F", penwidth=1.2];
+  fs01 -> cloudadmin [label="ROPC attempt 23:57:58Z\n(cred invalid)", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="dashed"];
+}

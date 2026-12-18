@@ -1,0 +1,62 @@
+## 20261206T1848Z  (total alerts=35250)
+  29395  SURICATA Applayer Wrong direction first Data
+   2814  SURICATA HTTP unable to match response to request
+   1306  SURICATA IPv4 truncated packet
+    223  ET INFO Microsoft Connection Test
+    204  ET INFO Windows Powershell User-Agent Usage
+    204  ET INFO Observed WindowsPowerShell/5.1 User Agent Usage
+    108  SURICATA STREAM Packet with invalid timestamp
+     89  SURICATA STREAM Packet with invalid ack
+     70  SURICATA HTTP Request line incomplete
+     70  SURICATA HTTP Host part of URI is invalid
+     69  SURICATA STREAM ESTABLISHED packet out of window
+     67  SURICATA STREAM ESTABLISHED invalid ack
+     66  SURICATA TLS multiple SNI extensions
+     48  GPL ATTACK_RESPONSE id check returned root
+     39  ET HUNTING curl User-Agent to Dotted Quad
+     36  ET INFO Windows Update P2P Activity
+     34  ET INFO NTLM Session Setup Request - Negotiate
+     34  ET INFO NTLM Session Setup Request - Auth
+     34  ET INFO External IP Lookup Domain (ifconfig .me) in DNS Lookup
+     30  ET INFO HTTP HEAD invalid method case outbound
+     28  ET INFO NTLMv1 Session Setup Response - Challenge
+     27  ET HUNTING Single NULL Byte Port 443
+     27  ET INFO Python-urllib/ Suspicious User Agent
+     23  ET HUNTING ZIP file exfiltration over raw TCP
+     22  SURICATA Applayer Mismatch protocol both directions
+     22  SURICATA STREAM SHUTDOWN RST invalid ack
+     12  SURICATA HTTP Response excessive header repetition
+     12  ET HUNTING Possible Powershell .ps1 Script Use Over SMB
+     11  ET INFO Python BaseHTTP ServerBanner
+     10  SURICATA Applayer Detect protocol only one direction
+      9  SURICATA STREAM FIN invalid ack
+      9  SURICATA STREAM ESTABLISHED SYN resend with different seq
+      8  ET INFO SMB2 NT Create AndX Request For a DLL File - Possible Lateral Movement
+      7  ET INFO Dotted Quad Host TGZ Request
+      7  SURICATA STREAM FIN out of window
+      7  SURICATA STREAM ESTABLISHED SYNACK resend with different ACK
+      7  SURICATA HTTP Request unrecognized authorization method
+      6  ET INFO SMB2 NT Create AndX Request For a Powershell .ps1 File
+      6  ET USER_AGENTS WinRM User Agent Detected - Possible Lateral Movement
+      5  ET INFO Observed External IP Lookup Domain (ifconfig .me) in TLS SNI
+      5  ET SCAN Potential SSH Scan OUTBOUND
+      4  ET INFO Packed Executable Download
+      4  ET RPC DCERPC SVCCTL - Remote Service Control Manager Access
+      4  ET INFO WinRM wsman Access - Possible Lateral Movement
+      4  ET INFO External IP Address Lookup Domain (ipify .org) in TLS SNI
+      4  SURICATA HTTP too many warnings
+      4  SURICATA STREAM 3way handshake wrong seq wrong ack
+      4  SURICATA STREAM excessive retransmissions
+      3  ET INFO External IP Lookup Domain (ipify .org) in DNS Lookup
+      2  ET INFO SMB Executable File Transfer
+      2  ET INFO Abused Hosting Domain in DNS Lookup (azurewebsites .net)
+      2  ET HUNTING SQL Database Version Discovery
+      1  ET INFO PE EXE or DLL Windows file download HTTP
+      1  SURICATA Applayer Protocol detection skipped
+      1  ET INFO External IP Lookup Domain (ifconfig .me)
+
+## 20261206T0410Z  (total alerts=3)
+      1  SURICATA STREAM ESTABLISHED packet out of window
+      1  SURICATA STREAM ESTABLISHED invalid ack
+      1  SURICATA STREAM Packet with invalid ack
+

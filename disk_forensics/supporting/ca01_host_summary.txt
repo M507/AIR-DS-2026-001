@@ -1,0 +1,53 @@
+# ca01 (10.10.1.25) — Enterprise CA host — disk triage summary
+# Image: osdisk-ca01.vhd  (GPT: sda1 EFI, sda2 vfat, sda3 NTFS "Windows")
+#   decompressed size 136,367,309,312 B
+#   recomputed SHA-256 = 4830115af46dc22fe8cb1ee32eb3f257178ebc51585035b1017d2b9de8988a33
+#   == manifest vhd_sha256  -> INTEGRITY_MATCH
+# Analysed read-only with `guestfish --ro -a ca01.vhd -m /dev/sda3`. Nothing in the evidence tree
+# was modified; extracted artefacts are copied under investigation/disk_forensics/supporting/.
+
+## Role
+Windows Server (build 10.0.26100), domain-joined member server (corp.mizanchain.com), enterprise
+**Certification Authority** "MizanChain-Root-CA". Azure VM with the lab's
+`Microsoft.CPlat.Core.RunCommandWindows` extension present. The attacker reached ca01 as **NT
+AUTHORITY\SYSTEM** through that RunCommand channel (playbook, see DF-41/DF-42).
+
+## Attacker artefacts in C:\Temp (created 2026-12-06 21:09–21:11Z)
+| file | size (B) | SHA-256 | note |
+|---|---|---|---|
+| Rubeus.exe | 474,112 | aaeb69f93cfbbcb481b50157531d1f8a38fb13723262d49fe3a945361ba5a8b1 | **= web01 Rubeus (DF-21)** |
+| mk.exe     | 1,355,264 | 61c0810a23580cf492a6ba4f7654566108331e7a4134c968c2d6a05261b2d8a1 | **= web01 mimikatz 2.2.0 (DF-21)** |
+| job.ps1    | 528 | 6158c9e50d84cdd4e1ae8067957eb0c4b5221e4954dede5ed2355fb288aa43d6 | LDAP/NETLOGON recon wrapper |
+| adm.kirbi  | 1,748 | 7a2c9b3b3f6429f27313896c1c698b450735e41983a3403b754367824112e929 | Kerberos ticket (realm CORP.MIZANCHAIN.COM, `krbtgt`) |
+
+Byte-identical hashes to the web01 toolkit prove the **same files** were staged on both hosts.
+
+## Certification Authority database
+- C:\Windows\System32\CertLog\MizanChain-Root-CA.edb (1,048,576 B) — request table carries
+  `adm.r.cruz@corp.mizanchain.com` (ESC1-issued cert). Details: `ca01_ca_esc1_notes.txt`.
+- C:\Windows\System32\CertLog\edb.log (1,048,576 B, mtime 2026-12-06 21:02Z).
+
+## PowerShell transcription (lab-enabled, attacker-invoked)
+- C:\ProgramData\MizanChain\PSTranscripts\20261206\ and \20261207\ — 92 transcripts total
+  (2026-12-06 17:40Z → 2026-12-07 07:09Z). The attack-window transcripts (20:36–23:11Z) record the
+  `job.ps1` / `scriptNN.ps1` runs: `=== WHO` (nt authority\system), `=== PURGE` (klist purge),
+  `=== PTT` (`[+] Ticket successfully imported!`), `=== KLIST` (Client: `adm.r.cruz`), LDAP binds,
+  and the `\\dc01\C$\Windows\Temp\artex_esc1_ca.txt` marker write (failed).
+
+## Azure RunCommand playbook (Microsoft.CPlat.Core.RunCommandWindows 1.1.23)
+- `Status/NN.status` retains stdout/stderr for RunCommand_23…34 (2026-12-06 18:41Z → 23:11Z):
+  CA audit-filter recon (23), Rubeus PTT + DCSync(krbtgt) attempt (24), AskTGS/klist (25/26),
+  NETLOGON/`memberOf` recon (27/28), LDAP users/computers/LAPS/GPP enumeration (29/30),
+  DCLOOKUP/TCP389/636 (31), SMB/net-use with the `svc_settle` credential (32, redacted),
+  **fs01 discovery** — `net view \\10.10.1.15` → Finance/HR/IT/Projects/**Treasury**, and a `Y:`
+  mapping to `\\10.10.1.15\Treasury` plus the `DecemberSettlements-2026`/`Settlements`/bank-register
+  file listing (33), and repeat LDAP/`net view` (34).
+- Full redacted transcript: `ca01_runcommand_playbook_redacted.txt`.
+- RunCommand_6/7 (2026-12-05 20:24–20:26Z) are the **lab's** pre-intrusion Defender/Sense checks —
+  NOT attacker activity.
+
+## Not reproduced / not attacker
+- `C:\ProgramData\MizanChain\` (applocker-auditonly.xml, sysmon, velociraptor agent, telemetry-baseline.ps1,
+  `records\CertificateReview-20261206\`) = **lab** DFIR/baseline tooling.
+- `C:\Windows\System32\Tasks\MizanChain\{Agent Folder Lock, Daily Shadow Copy}` = **lab** tasks.
+- No attacker-created scheduled task, service, Run key or startup item was found on ca01.

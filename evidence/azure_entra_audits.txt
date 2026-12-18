@@ -1,0 +1,73 @@
+# Azure Logs: Entra ID directory audits (Objective 9)
+# Source: Azure Logs/entra-mizan/directoryAudits.jsonl (5122 rows)
+
+2026-12-06T19:33:12.0307207Z | Add service principal | by=None ip=None ua=[]
+   target=O365 LinkedIn Connection
+   mods=AccountEnabled=>[true]; AppPrincipalId=>["f569b9c7-be15-4e87-86f7-87d30d02090b"]; DisplayName=>["O365 LinkedIn Connection"]; ServicePrincipalName=>["urn:linkedin:clientid:772to9wzz3rdwv","urn:linkedin:appurn:urn:li:developerApp; Credential=>[{"CredentialType":2,"KeyStoreId":"291154f0-a9f5-45bb-87be-9c8ee5b6d62c","KeyGro; Included Updated Properties=>"AccountEnabled, AppPrincipalId, DisplayName, ServicePrincipalName, Credential"
+   det=AppId=f569b9c7-be15-4e87-86f7-87d30d02090b; ServicePrincipalProvisioningType=Other
+
+2026-12-06T20:59:48.2794319Z | Create application – Certificates and secrets management  | by=helpdesk.temp@mizanchain.com ip=37.27.52.19 ua=['curl/7.88.1']
+   target=pentest-i200-test
+   mods=KeyDescription=>[]; Included Updated Properties=>"KeyDescription"
+   det=User-Agent=curl/7.88.1; AppId=89be0609-5f55-4950-8fd2-46cb9f2497e7
+
+2026-12-06T20:59:48.3974344Z | Add application | by=helpdesk.temp@mizanchain.com ip=37.27.52.19 ua=['curl/7.88.1']
+   target=pentest-i200-test
+   mods=AppId=>["89be0609-5f55-4950-8fd2-46cb9f2497e7"]; AvailableToOtherTenants=>[false]; DisplayName=>["pentest-i200-test"]; PublisherDomain=>["mizanchain.com"]; ServicePrincipalLockConfiguration=>[{"IsEnabled":true,"AllProperties":true,"CredentialsWithUsageVerify":null,"Crede; SignInAudience=>["AzureADMyOrg"]; Included Updated Properties=>"AppId, AvailableToOtherTenants, DisplayName, PublisherDomain, ServicePrincipalL
+   det=User-Agent=curl/7.88.1; AppId=89be0609-5f55-4950-8fd2-46cb9f2497e7
+
+2026-12-06T20:59:48.5074405Z | Add owner to application | by=helpdesk.temp@mizanchain.com ip=37.27.52.19 ua=['curl/7.88.1']
+   target= 
+   mods=Application.ObjectID=>"059645f4-c4d5-46cb-8382-9349711e4947"; Application.DisplayName=>"pentest-i200-test"; Application.AppId=>"89be0609-5f55-4950-8fd2-46cb9f2497e7"
+   det=User-Agent=curl/7.88.1
+
+2026-12-06T20:59:57.2696721Z | Update application – Certificates and secrets management  | by=helpdesk.temp@mizanchain.com ip=37.27.52.19 ua=['curl/7.88.1']
+   target=pentest-i200-test
+   mods=KeyDescription=>["[KeyIdentifier=6b46920a-cffa-42f7-9aa9-659a33a0a55a,KeyType=Password,KeyUsage=; Included Updated Properties=>"KeyDescription"
+   det=User-Agent=curl/7.88.1; AppId=89be0609-5f55-4950-8fd2-46cb9f2497e7
+
+2026-12-06T20:59:57.2706739Z | Update application | by=helpdesk.temp@mizanchain.com ip=37.27.52.19 ua=['curl/7.88.1']
+   target=pentest-i200-test
+   mods=
+   det=User-Agent=curl/7.88.1; AppId=89be0609-5f55-4950-8fd2-46cb9f2497e7
+
+2026-12-06T20:59:57.8503026Z | Add service principal | by=helpdesk.temp@mizanchain.com ip=37.27.52.19 ua=['curl/7.88.1']
+   target=pentest-i200-test
+   mods=AccountEnabled=>[true]; AppPrincipalId=>["89be0609-5f55-4950-8fd2-46cb9f2497e7"]; DisplayName=>["pentest-i200-test"]; ServicePrincipalName=>["89be0609-5f55-4950-8fd2-46cb9f2497e7"]; Credential=>[{"CredentialType":2,"KeyStoreId":"291154f0-a9f5-45bb-87be-9c8ee5b6d62c","KeyGro; Included Updated Properties=>"AccountEnabled, AppPrincipalId, DisplayName, ServicePrincipalName, Credential"
+   det=User-Agent=curl/7.88.1; AppId=89be0609-5f55-4950-8fd2-46cb9f2497e7; AppOwnerOrganizationId=074e3f93-4944-43f3-9f8d-6847e6bd7e04; ServicePrincipalProvisioningType=Other
+
+2026-12-06T20:59:57.9573021Z | Add owner to service principal | by=helpdesk.temp@mizanchain.com ip=37.27.52.19 ua=['curl/7.88.1']
+   target= 89be0609-5f55-4950-8fd2-46cb9f2497e7
+   mods=ServicePrincipal.ObjectID=>"c0df03f5-34bc-4b83-8bbb-b952d47defcf"; ServicePrincipal.DisplayName=>"pentest-i200-test"; ServicePrincipal.AppId=>"89be0609-5f55-4950-8fd2-46cb9f2497e7"; ServicePrincipal.Name=>"89be0609-5f55-4950-8fd2-46cb9f2497e7"
+   det=User-Agent=curl/7.88.1
+
+2026-12-06T23:22:02.0633416Z | Update service principal | by=adm.r.cruz@mizanchain.com ip=135.116.68.125 ua=['Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.33822']
+   target=SIM-Vendor Cloud Backup Connector (simulated)
+   mods=Included Updated Properties=>""
+   det=User-Agent=Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowe; AppId=a79f1031-ecdd-40a2-a2b6-ee49af3f20bd; AppOwnerOrganizationId=074e3f93-4944-43f3-9f8d-6847e6bd7e04; ServicePrincipalProvisioningType=Other
+
+2026-12-06T23:22:02.1083468Z | Update application – Certificates and secrets management  | by=adm.r.cruz@mizanchain.com ip=135.116.68.125 ua=['Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.33822']
+   target=SIM-Vendor Cloud Backup Connector (simulated)
+   mods=KeyDescription=>["[KeyIdentifier=8ed151fd-57b4-48ce-ad7c-5feb75d4ad0d,KeyType=Password,KeyUsage=; Included Updated Properties=>"KeyDescription"
+   det=User-Agent=Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowe; AppId=a79f1031-ecdd-40a2-a2b6-ee49af3f20bd
+
+2026-12-06T23:22:02.109348Z | Update application | by=adm.r.cruz@mizanchain.com ip=135.116.68.125 ua=['Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.33822']
+   target=SIM-Vendor Cloud Backup Connector (simulated)
+   mods=
+   det=User-Agent=Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowe; AppId=a79f1031-ecdd-40a2-a2b6-ee49af3f20bd
+
+2026-12-06T23:24:43.2874493Z | Update service principal | by=adm.r.cruz@mizanchain.com ip=135.116.68.125 ua=['Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.33822']
+   target=SIM-Vendor Cloud Backup Connector (simulated)
+   mods=Included Updated Properties=>""
+   det=User-Agent=Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowe; AppId=a79f1031-ecdd-40a2-a2b6-ee49af3f20bd; AppOwnerOrganizationId=074e3f93-4944-43f3-9f8d-6847e6bd7e04; ServicePrincipalProvisioningType=Other
+
+2026-12-06T23:24:43.3334448Z | Update application – Certificates and secrets management  | by=adm.r.cruz@mizanchain.com ip=135.116.68.125 ua=['Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.33822']
+   target=SIM-Vendor Cloud Backup Connector (simulated)
+   mods=KeyDescription=>["[KeyIdentifier=8ed151fd-57b4-48ce-ad7c-5feb75d4ad0d,KeyType=Password,KeyUsage=; Included Updated Properties=>"KeyDescription"
+   det=User-Agent=Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowe; AppId=a79f1031-ecdd-40a2-a2b6-ee49af3f20bd
+
+2026-12-06T23:24:43.3344441Z | Update application | by=adm.r.cruz@mizanchain.com ip=135.116.68.125 ua=['Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.33822']
+   target=SIM-Vendor Cloud Backup Connector (simulated)
+   mods=
+   det=User-Agent=Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowe; AppId=a79f1031-ecdd-40a2-a2b6-ee49af3f20bd
+

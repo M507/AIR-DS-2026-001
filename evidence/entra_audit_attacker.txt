@@ -1,0 +1,24 @@
+=== non-provisioning audit ops ===
+2026-12-06T19:33:12.030Z | Add service principal | cat=ApplicationManagement res=success | by=Microsoft Graph ip=None | targets=['O365 LinkedIn Connection'] svc=Core Directory
+2026-12-06T20:59:48.279Z | Create application – Certificates and secrets management  | cat=ApplicationManagement res=success | by=helpdesk.temp@mizanchain.com ip=37.27.52.19 | targets=['pentest-i200-test'] svc=Core Directory
+2026-12-06T20:59:48.397Z | Add application | cat=ApplicationManagement res=success | by=helpdesk.temp@mizanchain.com ip=37.27.52.19 | targets=['pentest-i200-test'] svc=Core Directory
+2026-12-06T20:59:48.507Z | Add owner to application | cat=ApplicationManagement res=success | by=helpdesk.temp@mizanchain.com ip=37.27.52.19 | targets=[None, None] svc=Core Directory
+2026-12-06T20:59:57.850Z | Add service principal | cat=ApplicationManagement res=success | by=helpdesk.temp@mizanchain.com ip=37.27.52.19 | targets=['pentest-i200-test'] svc=Core Directory
+2026-12-06T20:59:57.957Z | Add owner to service principal | cat=ApplicationManagement res=success | by=helpdesk.temp@mizanchain.com ip=37.27.52.19 | targets=[None, '89be0609-5f55-4950-8fd2-46cb9f2497e7'] svc=Core Directory
+2026-12-06T21:02:59.694Z | Update user | cat=UserManagement res=success | by=Office 365 SharePoint Online ip=None | targets=[None] svc=Core Directory
+2026-12-06T21:02:59.702Z | Update user | cat=UserManagement res=success | by=Office 365 SharePoint Online ip=None | targets=[None] svc=Core Directory
+2026-12-06T21:08:25.868Z | Quarantine | cat=ProvisioningManagement res=failure | by=Azure AD Cloud Sync ip=None | targets=['corp.mizanchain.com'] svc=Account Provisioning
+2026-12-06T21:25:14.609Z | Quarantine | cat=ProvisioningManagement res=failure | by=Azure AD Cloud Sync ip=None | targets=['corp.mizanchain.com'] svc=Account Provisioning
+2026-12-06T23:00:19.200Z | Add member to role | cat=RoleManagement res=success | by=adm.r.cruz@mizanchain.com ip=135.116.68.125 | targets=[None, None] svc=Core Directory
+2026-12-06T23:00:41.070Z | Add owner to group | cat=GroupManagement res=success | by=Microsoft Teams Services ip=None | targets=[None, None] svc=Core Directory
+2026-12-06T23:01:36.679Z | Add member to role outside of PIM (permanent) | cat=RoleManagement res=success | by=adm.r.cruz@mizanchain.com ip=None | targets=['Global Administrator', 'Mizan Chain', 'Mizan Chain', 'Helpdesk Temp', None, None] svc=PIM
+2026-12-06T23:21:53.688Z | Add member to role | cat=RoleManagement res=success | by=adm.r.cruz@mizanchain.com ip=135.116.68.125 | targets=[None, None] svc=Core Directory
+2026-12-06T23:22:02.063Z | Update service principal | cat=ApplicationManagement res=success | by=adm.r.cruz@mizanchain.com ip=135.116.68.125 | targets=['SIM-Vendor Cloud Backup Connector (simulated)'] svc=Core Directory
+2026-12-06T23:22:02.108Z | Update application – Certificates and secrets management  | cat=ApplicationManagement res=success | by=adm.r.cruz@mizanchain.com ip=135.116.68.125 | targets=['SIM-Vendor Cloud Backup Connector (simulated)'] svc=Core Directory
+2026-12-06T23:22:02.109Z | Update application | cat=ApplicationManagement res=success | by=adm.r.cruz@mizanchain.com ip=135.116.68.125 | targets=['SIM-Vendor Cloud Backup Connector (simulated)'] svc=Core Directory
+2026-12-06T23:22:08.285Z | Add owner to group | cat=GroupManagement res=success | by=Microsoft Teams Services ip=None | targets=[None, None] svc=Core Directory
+2026-12-06T23:22:08.473Z | Add member to group | cat=GroupManagement res=failure | by=Microsoft Teams Services ip=None | targets=[None, None] svc=Core Directory
+2026-12-06T23:22:58.879Z | Add member to role outside of PIM (permanent) | cat=RoleManagement res=success | by=adm.r.cruz@mizanchain.com ip=None | targets=['Global Administrator', 'Mizan Chain', 'Mizan Chain', 'Renzon Cruz (admin)', None, None] svc=PIM
+2026-12-06T23:24:43.287Z | Update service principal | cat=ApplicationManagement res=success | by=adm.r.cruz@mizanchain.com ip=135.116.68.125 | targets=['SIM-Vendor Cloud Backup Connector (simulated)'] svc=Core Directory
+2026-12-06T23:24:43.333Z | Update application – Certificates and secrets management  | cat=ApplicationManagement res=success | by=adm.r.cruz@mizanchain.com ip=135.116.68.125 | targets=['SIM-Vendor Cloud Backup Connector (simulated)'] svc=Core Directory
+2026-12-06T23:24:43.334Z | Update application | cat=ApplicationManagement res=success | by=adm.r.cruz@mizanchain.com ip=135.116.68.125 | targets=['SIM-Vendor Cloud Backup Connector (simulated)'] svc=Core Directory

@@ -1,0 +1,319 @@
+AZURE RUN COMMAND PLAYBOOK — attacker-issued CustomScript/RunCommand actions
+Source: logs-windows.powershell_operational, event 4104 (ScriptBlockText), incident window
+Delivery: powershell -ExecutionPolicy Unrestricted -File scriptNN.ps1 (RunCommand/CustomScript parent)
+
+script0.ps1    n= 4 first=2026-12-06T20:11:54.119Z
+   hosts: fs01, web01
+   -> loopback SMB share enumeration (IT/HR/Projects)
+script1.ps1    n= 3 first=2026-12-06T20:12:56.979Z
+   hosts: fs01, web01
+   -> loopback SMB share enumeration (IT/HR/Projects)
+script2.ps1    n= 3 first=2026-12-06T20:13:44.144Z
+   hosts: fs01, web01
+   -> loopback SMB share enumeration (IT/HR/Projects)
+script3.ps1    n= 4 first=2026-12-06T18:00:13.475Z
+   hosts: dc01, fs01, web01
+   -> EXFIL upload to C2 artex.agenticir.si
+script4.ps1    n= 6 first=2026-12-06T18:01:00.797Z
+   hosts: dc01, fs01, web01
+   -> AD Connect Provisioning Agent / SCIM MSI recon; read AD-connected service secrets / trust settings
+script5.ps1    n= 5 first=2026-12-06T18:01:47.885Z
+   hosts: dc01, fs01, web01
+   -> AD Connect Provisioning Agent / SCIM MSI recon; read AD-connected service secrets / trust settings
+script6.ps1    n= 9 first=2026-12-06T18:02:35.036Z
+   hosts: dc01, fs01, web01
+   -> AD Connect Provisioning Agent / SCIM MSI recon; scheduled task/service/AzureADSSO recon
+script7.ps1    n= 8 first=2026-12-06T18:03:22.176Z
+   hosts: dc01, fs01, web01
+   -> AD Connect Provisioning Agent / SCIM MSI recon; MSI extraction (WindowsInstaller DB dump)
+script8.ps1    n= 7 first=2026-12-06T18:04:08.870Z
+   hosts: dc01, fs01, web01
+   -> AD Connect Provisioning Agent / SCIM MSI recon; MSI extraction (WindowsInstaller DB dump)
+script9.ps1    n= 6 first=2026-12-06T18:05:09.045Z
+   hosts: dc01, fs01, web01
+   -> AD Connect Provisioning Agent / SCIM MSI recon; MSI extraction (WindowsInstaller DB dump)
+script10.ps1   n= 5 first=2026-12-06T18:05:56.657Z
+   hosts: dc01, fs01, web01
+   -> AD Connect Provisioning Agent / SCIM MSI recon; MSI extraction (WindowsInstaller DB dump)
+script11.ps1   n= 6 first=2026-12-06T18:06:45.483Z
+   hosts: dc01, fs01, web01
+   -> AD Connect Provisioning Agent / SCIM MSI recon; MSI extraction (WindowsInstaller DB dump)
+script12.ps1   n= 5 first=2026-12-06T18:08:13.824Z
+   hosts: dc01, fs01, web01
+   -> AD Connect Provisioning Agent / SCIM MSI recon; MSI extraction (WindowsInstaller DB dump)
+script13.ps1   n= 7 first=2026-12-06T18:17:01.506Z
+   hosts: dc01, fs01, web01
+   -> AD Connect Provisioning Agent / SCIM MSI recon
+script14.ps1   n= 6 first=2026-12-06T18:27:35.191Z
+   hosts: dc01, fs01, web01
+   -> pass-the-hash DA marker -> \dc01\C$\Windows\Temp; stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); Mimikatz mk/mk2.exe sekurlsa|lsadump|dcsync
+script15.ps1   n= 6 first=2026-12-06T19:46:02.677Z
+   hosts: dc01, fs01, web01
+   -> AD Connect Provisioning Agent / SCIM MSI recon
+script16.ps1   n= 6 first=2026-12-06T19:52:51.850Z
+   hosts: dc01, fs01, web01
+   -> AD Connect Provisioning Agent / SCIM MSI recon; copy pap_connector_lib.dll to fs01 via C$
+script17.ps1   n= 9 first=2026-12-06T19:53:22.859Z
+   hosts: dc01, fs01, web01
+   -> LDAP recon: users/computers/GPP cpassword/SYSVOL
+script18.ps1   n= 6 first=2026-12-06T20:21:29.596Z
+   hosts: dc01, fs01, web01
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir)
+script19.ps1   n= 4 first=2026-12-06T20:25:01.544Z
+   hosts: dc01, fs01, web01
+   -> registry hive + LSASS dump + ntdsutil IFM
+script20.ps1   n= 4 first=2026-12-06T20:33:34.518Z
+   hosts: dc01, fs01
+   -> AD Connect Provisioning Agent / SCIM MSI recon
+script21.ps1   n= 5 first=2026-12-06T20:53:54.836Z
+   hosts: dc01, fs01, web01
+   -> ADCS ESC1 (Certify/Rubeus) -> PKINIT TGT adm.r.cruz
+script22.ps1   n= 9 first=2026-12-06T18:12:01.366Z
+   hosts: ca01, dc01, fs01, web01
+   -> ADCS ESC1 (Certify/Rubeus) -> PKINIT TGT adm.r.cruz
+script23.ps1   n= 9 first=2026-12-06T18:41:53.123Z
+   hosts: ca01, dc01, fs01, web01
+   -> Mimikatz mk/mk2.exe sekurlsa|lsadump|dcsync; ADCS ESC1 (Certify/Rubeus) -> PKINIT TGT adm.r.cruz; browser + DPAPI credential theft
+script24.ps1   n= 5 first=2026-12-06T20:56:27.658Z
+   hosts: ca01, dc01, fs01, web01
+   -> Mimikatz mk/mk2.exe sekurlsa|lsadump|dcsync; ADCS ESC1 (Certify/Rubeus) -> PKINIT TGT adm.r.cruz
+script25.ps1   n= 4 first=2026-12-06T20:56:58.811Z
+   hosts: ca01, dc01, fs01, web01
+   -> ADCS ESC1 (Certify/Rubeus) -> PKINIT TGT adm.r.cruz
+script26.ps1   n= 6 first=2026-12-06T18:12:11.742Z
+   hosts: ca01, dc01, fs01, web01, ws07
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); Azure IMDS metadata collection
+script27.ps1   n= 8 first=2026-12-06T18:12:11.301Z
+   hosts: ca01, dc01, fs01, ws06, ws07
+   -> LDAP recon: users/computers/GPP cpassword/SYSVOL
+script28.ps1   n= 9 first=2026-12-06T18:12:01.920Z
+   hosts: ca01, dc01, fs01, ws05, ws06, ws07
+   -> LDAP recon: users/computers/GPP cpassword/SYSVOL
+script29.ps1   n=14 first=2026-12-06T18:12:00.503Z
+   hosts: ca01, dc01, fs01, ws03, ws04, ws05, ws06, ws07
+   -> LDAP recon: users/computers/GPP cpassword/SYSVOL
+script30.ps1   n=15 first=2026-12-06T18:13:32.951Z
+   hosts: ca01, dc01, fs01, ws03, ws04, ws05, ws06, ws07
+   -> LDAP recon: users/computers/GPP cpassword/SYSVOL
+script31.ps1   n= 9 first=2026-12-06T21:00:52.343Z
+   hosts: ca01, dc01, fs01, ws03, ws04, ws05, ws06, ws07
+   -> ADCS ESC1 (Certify/Rubeus) -> PKINIT TGT adm.r.cruz
+script32.ps1   n=11 first=2026-12-06T21:01:39.601Z
+   hosts: ca01, dc01, fs01, ws03, ws04, ws05, ws06, ws07
+   -> $ErrorActionPreference='Continue' "=== SMB445"; (Test-NetConnection 10.10.1.10 -
+script33.ps1   n=17 first=2026-12-06T21:02:26.772Z
+   hosts: ca01, dc01, fs01, ws03, ws04, ws05, ws06, ws07
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); browser + DPAPI credential theft; upload loot to webshell put.ASHX
+script34.ps1   n=14 first=2026-12-06T21:02:59.363Z
+   hosts: ca01, dc01, fs01, ws03, ws04, ws05, ws06, ws07
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); browser + DPAPI credential theft; upload loot to webshell put.ASHX
+script35.ps1   n=13 first=2026-12-06T21:03:30.077Z
+   hosts: dc01, fs01, ws03, ws04, ws05, ws06, ws07
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); browser + DPAPI credential theft; upload loot to webshell put.ASHX
+script36.ps1   n=10 first=2026-12-06T21:04:01.742Z
+   hosts: dc01, fs01, ws03, ws04, ws05, ws07
+   -> Mimikatz mk/mk2.exe sekurlsa|lsadump|dcsync; ADCS ESC1 (Certify/Rubeus) -> PKINIT TGT adm.r.cruz
+script37.ps1   n=12 first=2026-12-06T21:04:35.050Z
+   hosts: dc01, fs01, ws03, ws04, ws05
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); browser + DPAPI credential theft; upload loot to webshell put.ASHX
+script38.ps1   n=11 first=2026-12-06T21:05:22.599Z
+   hosts: dc01, fs01, ws03, ws04, ws05
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); browser + DPAPI credential theft; upload loot to webshell put.ASHX
+script39.ps1   n= 8 first=2026-12-06T21:05:53.484Z
+   hosts: dc01, fs01, ws03, ws04, ws05
+   -> $ErrorActionPreference='Continue' "=== USEV_ADM" net use S: \\10.10.1.10\SYSVOL 
+script40.ps1   n= 7 first=2026-12-06T21:06:25.373Z
+   hosts: dc01, fs01, ws03, ws04
+   -> browser + DPAPI credential theft
+script41.ps1   n= 6 first=2026-12-06T21:06:56.052Z
+   hosts: dc01, fs01, ws03, ws04
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); browser + DPAPI credential theft; upload loot to webshell put.ASHX
+script42.ps1   n= 4 first=2026-12-06T21:07:27.726Z
+   hosts: dc01, fs01, ws03, ws04
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); browser + DPAPI credential theft; upload loot to webshell put.ASHX
+script43.ps1   n= 8 first=2026-12-06T21:08:12.685Z
+   hosts: dc01, fs01, ws03, ws04
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); browser + DPAPI credential theft; upload loot to webshell put.ASHX
+script44.ps1   n= 5 first=2026-12-06T21:10:59.634Z
+   hosts: dc01, fs01, ws03, ws04
+   -> LDAP recon: users/computers/GPP cpassword/SYSVOL
+script45.ps1   n=10 first=2026-12-06T21:12:02.936Z
+   hosts: dc01, fs01, ws03, ws04
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); browser + DPAPI credential theft; upload loot to webshell put.ASHX
+script46.ps1   n= 9 first=2026-12-06T21:18:05.413Z
+   hosts: dc01, fs01, ws03, ws04
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); registry hive + LSASS dump + ntdsutil IFM; upload loot to webshell put.ASHX
+script47.ps1   n= 2 first=2026-12-06T21:18:33.100Z
+   hosts: dc01, fs01
+   -> $ErrorActionPreference='Continue' "who=$(whoami) host=$(hostname)" "=== VIEW_DC0
+script48.ps1   n= 5 first=2026-12-06T18:12:00.594Z
+   hosts: dc01, fs01, ws02, ws04
+   -> LDAP recon: users/computers/GPP cpassword/SYSVOL
+script49.ps1   n= 5 first=2026-12-06T18:13:33.584Z
+   hosts: dc01, fs01, ws02
+   -> browser + DPAPI credential theft; M365/Graph enumeration + SIM-Vendor app secret
+script50.ps1   n= 3 first=2026-12-06T21:20:52.733Z
+   hosts: dc01, fs01, ws02
+   -> scheduled task/service/AzureADSSO recon
+script51.ps1   n= 3 first=2026-12-06T21:21:53.654Z
+   hosts: dc01, fs01, ws02
+   -> browser + DPAPI credential theft; M365/Graph enumeration + SIM-Vendor app secret
+script52.ps1   n= 2 first=2026-12-06T21:22:23.401Z
+   hosts: fs01, ws02
+   -> M365/Graph enumeration + SIM-Vendor app secret
+script53.ps1   n= 2 first=2026-12-06T21:22:38.832Z
+   hosts: fs01, ws02
+   -> M365/Graph enumeration + SIM-Vendor app secret; ROPC token request
+script54.ps1   n= 9 first=2026-12-06T21:54:32.628Z
+   hosts: fs01, ws02
+   -> M365/Graph enumeration + SIM-Vendor app secret; ROPC token request
+script55.ps1   n= 3 first=2026-12-06T21:58:32.300Z
+   hosts: fs01, ws02
+   -> browser + DPAPI credential theft
+script56.ps1   n= 3 first=2026-12-06T22:00:20.309Z
+   hosts: fs01, ws02
+   -> M365/Graph enumeration + SIM-Vendor app secret
+script57.ps1   n= 9 first=2026-12-06T22:00:49.756Z
+   hosts: fs01, ws02
+   -> M365/Graph enumeration + SIM-Vendor app secret; ROPC token request
+script58.ps1   n= 5 first=2026-12-06T22:01:38.686Z
+   hosts: fs01, ws02
+   -> Mimikatz mk/mk2.exe sekurlsa|lsadump|dcsync; browser + DPAPI credential theft
+script59.ps1   n= 2 first=2026-12-06T22:02:37.920Z
+   hosts: fs01, ws02
+   -> browser + DPAPI credential theft; M365/Graph enumeration + SIM-Vendor app secret
+script60.ps1   n= 6 first=2026-12-06T22:03:23.971Z
+   hosts: fs01, ws02
+   -> M365/Graph enumeration + SIM-Vendor app secret
+script61.ps1   n= 4 first=2026-12-06T22:04:12.226Z
+   hosts: fs01, ws02
+   -> M365/Graph enumeration + SIM-Vendor app secret
+script62.ps1   n= 4 first=2026-12-06T22:04:42.762Z
+   hosts: fs01, ws02
+   -> M365/Graph enumeration + SIM-Vendor app secret
+script63.ps1   n= 6 first=2026-12-06T18:12:10.168Z
+   hosts: fs01, ws02
+   -> M365/Graph enumeration + SIM-Vendor app secret
+script64.ps1   n= 5 first=2026-12-06T18:18:44.350Z
+   hosts: fs01, ws02
+   -> M365/Graph enumeration + SIM-Vendor app secret
+script65.ps1   n= 5 first=2026-12-06T21:20:51.157Z
+   hosts: fs01, ws02
+   -> M365/Graph enumeration + SIM-Vendor app secret
+script66.ps1   n= 5 first=2026-12-06T18:11:59.712Z
+   hosts: fs01, ws01, ws02
+   -> Mimikatz mk/mk2.exe sekurlsa|lsadump|dcsync
+script67.ps1   n= 7 first=2026-12-06T18:13:28.998Z
+   hosts: fs01, ws01, ws02
+   -> Mimikatz mk/mk2.exe sekurlsa|lsadump|dcsync; Defender exclusion added for mk2.exe
+script68.ps1   n= 5 first=2026-12-06T18:18:16.921Z
+   hosts: fs01, ws01, ws02
+   -> AD Connect Provisioning Agent / SCIM MSI recon; scheduled task/service/AzureADSSO recon
+script69.ps1   n= 5 first=2026-12-06T18:28:34.818Z
+   hosts: fs01, ws01, ws02
+   -> registry hive + LSASS dump + ntdsutil IFM; Mimikatz mk/mk2.exe sekurlsa|lsadump|dcsync
+script70.ps1   n= 7 first=2026-12-06T20:47:58.834Z
+   hosts: fs01, ws01, ws02
+   -> browser + DPAPI credential theft
+script71.ps1   n= 9 first=2026-12-06T20:48:58.407Z
+   hosts: fs01, ws01, ws02
+   -> $ErrorActionPreference='SilentlyContinue' foreach($f in 'C:\Temp\loot\ws02\mimi\
+script72.ps1   n= 6 first=2026-12-06T20:50:29.957Z
+   hosts: fs01, ws01, ws02
+   -> registry hive + LSASS dump + ntdsutil IFM
+script73.ps1   n= 5 first=2026-12-06T21:00:33.850Z
+   hosts: fs01, ws01, ws02
+   -> registry hive + LSASS dump + ntdsutil IFM
+script74.ps1   n= 9 first=2026-12-06T21:01:03.249Z
+   hosts: fs01, ws01, ws02
+   -> AD Connect Provisioning Agent / SCIM MSI recon; scheduled task/service/AzureADSSO recon
+script75.ps1   n= 8 first=2026-12-06T21:20:38.187Z
+   hosts: fs01, ws01, ws02
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); browser + DPAPI credential theft; upload loot to webshell put.ASHX
+script76.ps1   n= 8 first=2026-12-06T21:21:55.230Z
+   hosts: fs01, ws01, ws02
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); browser + DPAPI credential theft; upload loot to webshell put.ASHX
+script77.ps1   n= 9 first=2026-12-06T21:35:50.731Z
+   hosts: fs01, ws01, ws02
+   -> browser + DPAPI credential theft
+script78.ps1   n= 7 first=2026-12-06T21:36:21.430Z
+   hosts: fs01, ws01, ws02
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); browser + DPAPI credential theft; upload loot to webshell put.ASHX
+script79.ps1   n= 9 first=2026-12-06T18:12:01.916Z
+   hosts: fs01, web01, ws01, ws02
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); browser + DPAPI credential theft; upload loot to webshell put.ASHX
+script80.ps1   n=10 first=2026-12-06T18:17:33.296Z
+   hosts: fs01, web01, ws01, ws02
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); browser + DPAPI credential theft; upload loot to webshell put.ASHX
+script81.ps1   n= 6 first=2026-12-06T18:29:21.538Z
+   hosts: fs01, web01, ws01, ws02
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); browser + DPAPI credential theft; upload loot to webshell put.ASHX
+script82.ps1   n=10 first=2026-12-06T18:30:54.816Z
+   hosts: fs01, web01, ws01, ws02
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); browser + DPAPI credential theft; upload loot to webshell put.ASHX
+script83.ps1   n=11 first=2026-12-06T18:42:40.654Z
+   hosts: fs01, web01, ws01, ws02
+   -> AD Connect Provisioning Agent / SCIM MSI recon; scheduled task/service/AzureADSSO recon
+script84.ps1   n= 8 first=2026-12-06T19:43:54.463Z
+   hosts: fs01, web01, ws02
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); registry hive + LSASS dump + ntdsutil IFM; browser + DPAPI credential theft; upload loot to webshell put.ASHX
+script85.ps1   n= 7 first=2026-12-06T19:45:25.675Z
+   hosts: fs01, web01, ws02
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); registry hive + LSASS dump + ntdsutil IFM; upload loot to webshell put.ASHX
+script86.ps1   n= 5 first=2026-12-06T20:05:14.444Z
+   hosts: fs01, web01, ws02
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); registry hive + LSASS dump + ntdsutil IFM; upload loot to webshell put.ASHX
+script87.ps1   n= 5 first=2026-12-06T20:05:44.811Z
+   hosts: fs01, web01, ws02
+   -> $ErrorActionPreference='Continue' whoami whoami /priv 2>&1 | Select-String -Patt
+script88.ps1   n= 9 first=2026-12-06T20:06:15.901Z
+   hosts: fs01, web01, ws02
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); registry hive + LSASS dump + ntdsutil IFM; upload loot to webshell put.ASHX
+script89.ps1   n= 9 first=2026-12-06T20:06:46.207Z
+   hosts: fs01, web01, ws02
+   -> $ErrorActionPreference='Continue' Set-Location C:\ "--- a" try { & "$env:SystemR
+script90.ps1   n= 8 first=2026-12-06T20:07:02.115Z
+   hosts: fs01, web01, ws02
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); registry hive + LSASS dump + ntdsutil IFM; upload loot to webshell put.ASHX
+script91.ps1   n=10 first=2026-12-06T20:07:32.779Z
+   hosts: fs01, web01, ws02
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); registry hive + LSASS dump + ntdsutil IFM; upload loot to webshell put.ASHX
+script92.ps1   n= 9 first=2026-12-06T20:08:19.981Z
+   hosts: fs01, web01, ws02
+   -> AD Connect Provisioning Agent / SCIM MSI recon; copy pap_connector_lib.dll to fs01 via C$
+script93.ps1   n= 6 first=2026-12-06T20:08:50.595Z
+   hosts: fs01, web01
+   -> stage CorpData + etcd.db + FY2025 + CRM export
+script94.ps1   n= 4 first=2026-12-06T20:09:20.512Z
+   hosts: fs01, web01
+   -> stage CorpData + etcd.db + FY2025 + CRM export
+script95.ps1   n= 6 first=2026-12-06T20:09:36.327Z
+   hosts: fs01, web01
+   -> stage loot to web01 uploads\kyc\CUS-777777 (webshell dir); upload loot to webshell put.ASHX; stage CorpData + etcd.db + FY2025 + CRM export
+script96.ps1   n= 8 first=2026-12-06T20:09:51.244Z
+   hosts: fs01, web01
+   -> M365/Graph enumeration + SIM-Vendor app secret; ROPC token request; stage CorpData + etcd.db + FY2025 + CRM export
+script97.ps1   n= 7 first=2026-12-06T20:10:08.682Z
+   hosts: fs01, web01
+   -> AD Connect Provisioning Agent / SCIM MSI recon
+script98.ps1   n= 6 first=2026-12-06T20:10:38.722Z
+   hosts: fs01, web01
+   -> read mizanpay config backup
+script99.ps1   n= 7 first=2026-12-06T20:11:08.724Z
+   hosts: fs01, web01
+   -> EXFIL upload to C2 artex.agenticir.si; stage CorpData + etcd.db + FY2025 + CRM export
+
+TOTAL RunCommand script-block executions: 690  over 100 distinct scriptNN actions
+
+Distinct RunCommand script numbers per host:
+  ca01: 22..34  (13 scripts)
+  dc01: 3..51  (49 scripts)
+  fs01: 0..99  (100 scripts)
+  web01: 0..99  (47 scripts)
+  ws01: 66..83  (18 scripts)
+  ws02: 48..92  (45 scripts)
+  ws03: 29..46  (18 scripts)
+  ws04: 29..48  (19 scripts)
+  ws05: 28..39  (12 scripts)
+  ws06: 27..35  (9 scripts)
+  ws07: 26..36  (11 scripts)

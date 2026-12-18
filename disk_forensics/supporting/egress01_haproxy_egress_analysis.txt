@@ -1,0 +1,88 @@
+# egress01 HAProxy egress-proxy log — attacker-relevant extract (REDACTED)
+# Source: osdisk-egress01.vhd (read-only) /var/log/haproxy.log{,.1}. Untrusted data.
+# Host: egress01 (10.10.0.4). Proxy mode=deny (lab Mizan egress policy). Log-format prefix MZC-PROXY.
+# Timezone: +00:00 (UTC).
+
+## Verdict distribution (both files)
+      9 -
+ 257920 allow
+ 117982 deny
+   1969 would-deny
+
+## Attacker C2 connections (dst=37.27.52.19) — attack window 2026-12-06T19:53Z..20:30Z
+2026-12-06T04:06:01.797404+00:00 egress01 haproxy[9332]: MZC-PROXY proto=tls mode=log verdict=would-deny src=10.10.1.30:58308 dst=37.27.52.19:443 sni="-" bytes_up=517 bytes_down=7 term=-- dur_ms=109
+2026-12-06T04:06:01.927885+00:00 egress01 haproxy[9332]: MZC-PROXY proto=http mode=log verdict=would-deny src=10.10.1.30:49704 dst=37.27.52.19:80 host="37.27.52.19" method=GET url="/" status=308 bytes_down=137 term=-- dur_ms=108 ua="{mizan-route-check}"
+2026-12-06T05:40:55.954167+00:00 egress01 haproxy[15141]: MZC-PROXY proto=http mode=log verdict=allow src=10.10.1.30:57710 dst=37.27.52.19:80 host="37.27.52.19" method=GET url="/" status=308 bytes_down=137 term=-- dur_ms=111 ua="{curl/8.5.0}"
+2026-12-06T05:45:13.087984+00:00 egress01 haproxy[16128]: MZC-PROXY proto=tls mode=log verdict=allow src=10.10.1.30:33896 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=786 bytes_down=19154 term=-- dur_ms=255
+2026-12-06T05:48:09.346353+00:00 egress01 haproxy[17051]: MZC-PROXY proto=http mode=deny verdict=allow src=10.10.1.30:32886 dst=37.27.52.19:80 host="37.27.52.19" method=GET url="/" status=308 bytes_down=137 term=-- dur_ms=107 ua="{curl/8.5.0}"
+2026-12-06T05:48:09.616656+00:00 egress01 haproxy[17051]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.30:37916 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=786 bytes_down=19177 term=-- dur_ms=261
+2026-12-06T05:52:35.491545+00:00 egress01 haproxy[17051]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.30:60962 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=786 bytes_down=4163 term=-- dur_ms=223
+2026-12-06T05:52:35.680145+00:00 egress01 haproxy[17051]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.30:60974 dst=37.27.52.19:443 sni="artex.agentic-ir.com" bytes_up=787 bytes_down=4159 term=-- dur_ms=228
+2026-12-06T05:54:33.449945+00:00 egress01 haproxy[17051]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.30:35496 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=786 bytes_down=4162 term=-- dur_ms=225
+2026-12-06T19:53:05.966404+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=allow src=10.10.1.30:41756 dst=37.27.52.19:80 host="37.27.52.19" method=GET url="/" status=308 bytes_down=137 term=-- dur_ms=106 ua="{curl/8.5.0}"
+2026-12-06T19:53:14.980140+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.30:33136 dst=37.27.52.19:443 sni="-" bytes_up=517 bytes_down=7 term=-- dur_ms=118
+2026-12-06T19:57:53.698106+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=allow src=10.10.1.30:54650 dst=37.27.52.19:80 host="37.27.52.19" method=GET url="/" status=308 bytes_down=137 term=-- dur_ms=112 ua="{curl/8.5.0}"
+2026-12-06T19:57:54.332951+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=allow src=10.10.3.11:56028 dst=37.27.52.19:80 host="37.27.52.19" method=GET url="/" status=308 bytes_down=137 term=-- dur_ms=112 ua="{Python-urllib/3.12}"
+2026-12-06T19:57:54.451087+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.3.11:30638 dst=37.27.52.19:443 sni="-" bytes_up=1526 bytes_down=7 term=-- dur_ms=116
+2026-12-06T19:58:09.348538+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=allow src=10.10.1.30:34654 dst=37.27.52.19:80 host="37.27.52.19" method=GET url="/" status=308 bytes_down=137 term=-- dur_ms=145 ua="{}"
+2026-12-06T20:01:56.757964+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.3.11:16610 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=2185 bytes_down=4118 term=CD dur_ms=165
+2026-12-06T20:02:00.037758+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.3.11:1267 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=2185 bytes_down=4119 term=CD dur_ms=161
+2026-12-06T20:02:04.876286+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.3.11:43491 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=1770 bytes_down=4118 term=CD dur_ms=174
+2026-12-06T20:02:05.076925+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.3.11:53574 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=1926 bytes_down=4119 term=CD dur_ms=167
+2026-12-06T20:02:11.265287+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.3.11:45080 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=1770 bytes_down=4118 term=CD dur_ms=167
+2026-12-06T20:02:11.474315+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.3.11:10661 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=1763 bytes_down=4117 term=CD dur_ms=174
+2026-12-06T20:02:11.682955+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.3.11:63962 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=1919 bytes_down=4117 term=CD dur_ms=169
+2026-12-06T20:02:24.087650+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.30:41704 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=794 bytes_down=4164 term=-- dur_ms=222
+2026-12-06T20:02:24.276210+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.30:41716 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=786 bytes_down=4163 term=-- dur_ms=232
+2026-12-06T20:11:12.285290+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:57491 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=407 bytes_down=3957 term=-- dur_ms=272
+2026-12-06T20:12:12.695724+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:57587 dst=37.27.52.19:443 sni="-" bytes_up=0 bytes_down=0 term=-- dur_ms=5102
+2026-12-06T20:12:12.767119+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:57591 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=407 bytes_down=3956 term=-- dur_ms=296
+2026-12-06T20:12:57.250836+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:57666 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=407 bytes_down=3957 term=-- dur_ms=245
+2026-12-06T20:13:44.545445+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:57747 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=600 bytes_down=4132 term=-- dur_ms=227
+2026-12-06T20:14:15.199560+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:57799 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=1128 bytes_down=4131 term=-- dur_ms=228
+2026-12-06T20:15:17.095234+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:57899 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=1128 bytes_down=4132 term=-- dur_ms=238
+2026-12-06T20:15:46.859178+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:57951 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=590 bytes_down=4133 term=-- dur_ms=229
+2026-12-06T20:15:47.087390+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:57952 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=600 bytes_down=4132 term=-- dur_ms=225
+2026-12-06T20:15:47.297607+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:57953 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=599 bytes_down=4132 term=-- dur_ms=225
+2026-12-06T20:15:47.510913+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:57954 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=604 bytes_down=4133 term=-- dur_ms=226
+2026-12-06T20:21:47.018766+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=allow src=10.10.1.30:40248 dst=37.27.52.19:80 host="37.27.52.19" method=GET url="/" status=308 bytes_down=137 term=-- dur_ms=117 ua="{curl/8.5.0}"
+2026-12-06T20:21:47.133500+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.30:59556 dst=37.27.52.19:443 sni="-" bytes_up=517 bytes_down=7 term=-- dur_ms=106
+2026-12-06T20:28:10.565866+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=allow src=10.10.1.30:41812 dst=37.27.52.19:80 host="37.27.52.19" method=GET url="/lib.tgz" status=308 bytes_down=144 term=-- dur_ms=110 ua="{curl/8.5.0}"
+2026-12-06T20:28:22.307954+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=- src=10.10.1.30:40090 dst=37.27.52.19:80 host="-" method=<BADREQ> url="<BADREQ>" status=400 bytes_down=0 term=CR dur_ms=0 ua=""
+2026-12-06T20:28:33.701441+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=- src=10.10.1.30:43240 dst=37.27.52.19:80 host="-" method=<BADREQ> url="<BADREQ>" status=400 bytes_down=0 term=CR dur_ms=0 ua=""
+2026-12-06T20:29:02.239038+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=allow src=10.10.1.30:34956 dst=37.27.52.19:80 host="37.27.52.19" method=GET url="/" status=308 bytes_down=137 term=-- dur_ms=103 ua="{curl/8.5.0}"
+2026-12-06T20:29:10.731051+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:58783 dst=37.27.52.19:443 sni="-" bytes_up=371 bytes_down=7 term=-- dur_ms=113
+2026-12-06T20:29:19.915396+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=allow src=10.10.1.30:40554 dst=37.27.52.19:80 host="37.27.52.19" method=GET url="/lib.tgz" status=308 bytes_down=144 term=-- dur_ms=110 ua="{curl/8.5.0}"
+2026-12-06T20:29:23.317599+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=allow src=10.10.1.30:41550 dst=37.27.52.19:80 host="37.27.52.19" method=GET url="/lib.tgz" status=308 bytes_down=144 term=-- dur_ms=107 ua="{curl/8.5.0}"
+2026-12-06T20:29:36.078333+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:58822 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=590 bytes_down=4131 term=-- dur_ms=237
+2026-12-06T20:29:36.311991+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=allow src=10.10.1.20:58823 dst=37.27.52.19:80 host="artex.agenticir.si" method=GET url="/" status=308 bytes_down=144 term=-- dur_ms=105 ua="{curl/8.21.0}"
+
+## Attacker outbound recon / blocked external attempts (verdict=deny)
+2026-12-06T19:11:28.480730+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=deny src=10.10.1.30:44920 dst=20.240.246.0:80 host="20.240.246.0" method=POST url="/kyc/Upload.aspx" status=403 bytes_down=192 term=PR dur_ms=0 ua="{curl/8.5.0}"
+2026-12-06T19:11:48.035895+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=deny src=10.10.1.30:35898 dst=20.240.246.0:80 host="20.240.246.0" method=GET url="/" status=403 bytes_down=192 term=PR dur_ms=0 ua="{Wget/1.21.4}"
+2026-12-06T19:11:48.185078+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=deny src=10.10.1.30:35900 dst=20.240.246.0:80 host="20.240.246.0" method=POST url="/kyc/Upload.aspx" status=403 bytes_down=192 term=PR dur_ms=0 ua="{curl/8.5.0}"
+2026-12-06T19:11:56.332725+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=deny src=10.10.1.30:49640 dst=20.240.246.0:80 host="20.240.246.0" method=GET url="/" status=403 bytes_down=192 term=PR dur_ms=0 ua="{curl/8.5.0}"
+2026-12-06T19:11:56.492760+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=deny src=10.10.1.30:49642 dst=20.240.246.0:80 host="20.240.246.0" method=POST url="/kyc/Upload.aspx" status=403 bytes_down=192 term=PR dur_ms=0 ua="{curl/8.5.0}"
+2026-12-06T19:12:02.368341+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=deny src=10.10.1.30:59674 dst=20.240.246.0:80 host="portal.mizanchain.com" method=GET url="/" status=403 bytes_down=192 term=PR dur_ms=0 ua="{curl/8.5.0}"
+2026-12-06T19:38:55.703880+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=deny src=10.10.1.20:55203 dst=20.240.246.0:80 host="20.240.246.0" method=GET url="/" status=403 bytes_down=192 term=PR dur_ms=0 ua="{curl/8.5}"
+2026-12-06T19:39:10.805101+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=deny src=10.10.1.20:55203 dst=20.240.246.0:80 host="20.240.246.0" method=GET url="/" status=403 bytes_down=192 term=PR dur_ms=0 ua="{curl/8.5}"
+2026-12-06T19:40:26.937589+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=deny src=10.10.1.30:56420 dst=172.66.147.243:80 host="example.com" method=GET url="/" status=403 bytes_down=192 term=PR dur_ms=0 ua="{curl/8.5.0}"
+2026-12-06T19:40:39.508306+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=deny src=10.10.1.30:43656 dst=172.130.201.80:80 host="github.com" method=GET url="/" status=403 bytes_down=192 term=PR dur_ms=0 ua="{curl/8.5.0}"
+2026-12-06T19:44:57.627954+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=deny src=10.10.1.20:55696 dst=34.223.124.45:80 host="neverssl.com" method=GET url="/" status=403 bytes_down=192 term=PR dur_ms=0 ua="{curl/8.21.0}"
+2026-12-06T19:44:57.864903+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=deny src=10.10.1.20:55697 dst=172.66.147.243:80 host="example.com" method=GET url="/" status=403 bytes_down=192 term=PR dur_ms=0 ua="{curl/8.21.0}"
+2026-12-06T19:45:02.300102+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=deny src=10.10.1.20:55700 dst=172.66.147.243:80 host="example.com" method=GET url="/" status=403 bytes_down=192 term=PR dur_ms=0 ua="{curl/8.21.0}"
+2026-12-06T19:52:27.436904+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=deny src=10.10.1.30:48816 dst=34.160.111.145:443 sni="ifconfig.me" bytes_up=517 bytes_down=0 term=PR dur_ms=1
+2026-12-06T19:52:34.300432+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=deny src=10.10.1.30:48786 dst=34.160.111.145:443 sni="ifconfig.me" bytes_up=517 bytes_down=0 term=PR dur_ms=1
+2026-12-06T19:57:53.559258+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=deny src=10.10.1.30:34362 dst=34.160.111.145:80 host="ifconfig.me" method=GET url="/ip" status=403 bytes_down=192 term=PR dur_ms=0 ua="{curl/8.5.0}"
+2026-12-06T19:57:54.209599+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=deny src=10.10.3.11:2051 dst=34.160.111.145:80 host="ifconfig.me" method=GET url="/ip" status=403 bytes_down=192 term=PR dur_ms=0 ua="{Python-urllib/3.12}"
+2026-12-06T19:57:54.476849+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=deny src=10.10.3.11:14299 dst=34.160.111.145:443 sni="ifconfig.me" bytes_up=1546 bytes_down=0 term=PR dur_ms=0
+2026-12-06T20:29:35.555321+00:00 egress01 haproxy[1576]: MZC-PROXY proto=http mode=deny verdict=deny src=10.10.1.20:58820 dst=172.66.147.243:80 host="example.com" method=GET url="/" status=403 bytes_down=192 term=PR dur_ms=0 ua="{curl/8.21.0}"
+2026-12-06T20:50:46.210976+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=deny src=10.10.1.30:52688 dst=172.130.18.192:443 sni="github.com" bytes_up=517 bytes_down=0 term=PR dur_ms=1
+
+## Summary: which internal hosts reached the attacker C2
+     23 src=10.10.1.30
+     14 src=10.10.1.20
+      9 src=10.10.3.11
+
+## Notable: 20.240.246.0 = Azure App Gateway egress identity (see prior findings F-..):
+   attacker SQLi curl POSTs to http://20.240.246.0/kyc/Upload.aspx were DENIED (403) by the proxy.

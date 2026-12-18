@@ -1,0 +1,113 @@
+ca01 | Microsoft-Windows-PowerShell%254Operational.evtx | 268439552 | CUS-777777,artex_esc1,Rubeus,mk.exe,job.ps1,svc_settle,adm.r.cruz,mzcadmin
+ca01 | Security.evtx | 260116480 | Rubeus,Certify.exe,mk.exe,job.ps1,pp.exe,10.10.1.30,svc_settle,adm.r.cruz,mzcadmin
+ca01 | Microsoft-Windows-Sysmon%254Operational.evtx | 61935616 | Rubeus,mk.exe,job.ps1,pp.exe,10.10.1.30,svc_settle,mzcadmin
+ca01 | Microsoft-Windows-Crypto-DPAPI%254Operational.evtx | 69632 | mzcadmin
+ca01 | Microsoft-WindowsAzure-Diagnostics%254GuestAgent.evtx | 1052672 | mzcadmin
+ca01 | Microsoft-WindowsAzure-Diagnostics%254Heartbeat.evtx | 1052672 | mzcadmin
+ca01 | Microsoft-Windows-NTLM%254Operational.evtx | 69632 | svc_settle,adm.r.cruz
+ca01 | Microsoft-Windows-CAPI2%254Operational.evtx | 134221824 | pp.exe
+ca01 | Microsoft-Windows-Windows Firewall With Advanced Security%254Firewall.evtx | 1052672 | pp.exe
+ca01 | OpenSSH%254Operational.evtx | 69632 | 10.10.1.30
+ca01 | Microsoft-Windows-RemoteDesktopServices-RdpCoreTS%254Operational.evtx | 69632 | 10.10.1.30
+ca01 | Windows PowerShell.evtx | 134221824 | CUS-777777,artex_esc1,Rubeus,mk.exe,job.ps1,svc_settle,adm.r.cruz,mzcadmin
+ca01 | Microsoft-Windows-SmbClient%254Security.evtx | 1118208 | svc_settle
+fs01 | Microsoft-Windows-PowerShell%254Operational.evtx | 268439552 | CUS-777777,MizanPay-Deploy,i267,svc_settle,adm.r.cruz,mzcadmin,helpdesk.temp
+fs01 | Microsoft-Windows-SMBServer%254Security.evtx | 1118208 | svc_settle,adm.r.cruz
+fs01 | Security.evtx | 377556992 | i267,pp.exe,10.10.1.30,svc_settle,adm.r.cruz,mzcadmin
+fs01 | Microsoft-Windows-AppLocker%254MSI and Script.evtx | 69632 | mzcadmin
+fs01 | Microsoft-Windows-TaskScheduler%254Operational.evtx | 3215360 | adm.r.cruz,mzcadmin
+fs01 | Microsoft-Windows-Sysmon%254Operational.evtx | 105975808 | i267,pp.exe,10.10.1.30,svc_settle,adm.r.cruz,mzcadmin
+fs01 | Microsoft-Windows-Crypto-DPAPI%254Operational.evtx | 1052672 | adm.r.cruz,mzcadmin
+fs01 | Microsoft-WindowsAzure-Diagnostics%254GuestAgent.evtx | 1052672 | mzcadmin
+fs01 | Microsoft-WindowsAzure-Diagnostics%254Heartbeat.evtx | 1052672 | mzcadmin
+fs01 | Microsoft-Windows-Known Folders API Service.evtx | 1052672 | adm.r.cruz,mzcadmin
+fs01 | Microsoft-Windows-NTLM%254Operational.evtx | 1118208 | svc_settle,adm.r.cruz,mzcadmin
+fs01 | Microsoft-Windows-CAPI2%254Operational.evtx | 134221824 | pp.exe
+fs01 | System.evtx | 2166784 | adm.r.cruz,mzcadmin
+fs01 | Microsoft-Windows-Bits-Client%254Operational.evtx | 69632 | 10.10.1.30,mzcadmin
+fs01 | Microsoft-Windows-Windows Firewall With Advanced Security%254Firewall.evtx | 1052672 | pp.exe
+fs01 | Microsoft-Windows-User Profile Service%254Operational.evtx | 69632 | adm.r.cruz,mzcadmin
+fs01 | OpenSSH%254Operational.evtx | 69632 | 10.10.1.30
+fs01 | Microsoft-Windows-RemoteDesktopServices-RdpCoreTS%254Operational.evtx | 1118208 | 10.10.1.30
+fs01 | Microsoft-Windows-GroupPolicy%254Operational.evtx | 1118208 | adm.r.cruz,mzcadmin
+fs01 | Microsoft-Windows-AppXDeployment%254Operational.evtx | 69632 | adm.r.cruz,mzcadmin
+fs01 | Windows PowerShell.evtx | 134221824 | CUS-777777,MizanPay-Deploy,i267,svc_settle,adm.r.cruz,mzcadmin,helpdesk.temp
+fs01 | Application.evtx | 1118208 | adm.r.cruz,mzcadmin
+fs01 | Microsoft-Windows-WMI-Activity%254Operational.evtx | 2101248 | adm.r.cruz,mzcadmin
+fs01 | Microsoft-Windows-TerminalServices-LocalSessionManager%254Operational.evtx | 1052672 | adm.r.cruz,mzcadmin
+fs01 | Microsoft-Windows-TerminalServices-RemoteConnectionManager%254Operational.evtx | 1052672 | mzcadmin
+web01 | Microsoft-Windows-Crypto-NCrypt%254KeyMgmt.evtx | 69632 | Certify.exe
+web01 | Microsoft-Windows-PowerShell%254Operational.evtx | 268439552 | CUS-777777,artex_stage,Certify.exe,mk.exe,artex.agenticir,37.27.52.19,10.10.1.30,svc_settle,adm.r.cruz,mzcadmin,svc_deploy
+web01 | Security.evtx | 371265536 | CUS-777777,artex_stage,Rubeus,Certify.exe,mk.exe,MizanPay-Deploy,i267,i230,pp.exe,pp.jpg,artex.agenticir,37.27.52.19,10.10.1.30,svc_settle,adm.r.cruz,mzcadmin,svc_deploy
+web01 | Microsoft-Windows-AppLocker%254MSI and Script.evtx | 1118208 | adm.r.cruz
+web01 | Microsoft-Windows-Crypto-NCrypt%254Operational.evtx | 1052672 | Certify.exe
+web01 | Microsoft-Windows-TaskScheduler%254Operational.evtx | 3215360 | adm.r.cruz
+web01 | Microsoft-Windows-Sysmon%254Operational.evtx | 94441472 | CUS-777777,artex_stage,Rubeus,Certify.exe,mk.exe,MizanPay-Deploy,i267,i230,pp.exe,pp.jpg,artex.agenticir,37.27.52.19,10.10.1.30,svc_settle,adm.r.cruz,mzcadmin,svc_deploy
+web01 | Microsoft-Windows-Crypto-DPAPI%254Operational.evtx | 1052672 | svc_settle,adm.r.cruz
+web01 | Microsoft-WindowsAzure-Diagnostics%254GuestAgent.evtx | 1052672 | mzcadmin
+web01 | Microsoft-WindowsAzure-Diagnostics%254Heartbeat.evtx | 1052672 | mzcadmin
+web01 | Microsoft-Windows-Known Folders API Service.evtx | 1052672 | adm.r.cruz
+web01 | Microsoft-Windows-NTLM%254Operational.evtx | 69632 | svc_settle,adm.r.cruz,svc_deploy
+web01 | Microsoft-Windows-CAPI2%254Operational.evtx | 134221824 | CUS-777777,mk.exe,pp.exe
+web01 | System.evtx | 2166784 | artex.agenticir,adm.r.cruz
+web01 | Microsoft-Windows-Bits-Client%254Operational.evtx | 69632 | 10.10.1.30
+web01 | Microsoft-Windows-Windows Firewall With Advanced Security%254Firewall.evtx | 1052672 | pp.exe
+web01 | Microsoft-Windows-User Profile Service%254Operational.evtx | 69632 | adm.r.cruz
+web01 | OpenSSH%254Operational.evtx | 69632 | 10.10.1.30
+web01 | Microsoft-Windows-RemoteDesktopServices-RdpCoreTS%254Operational.evtx | 1118208 | 10.10.1.30
+web01 | Microsoft-Windows-GroupPolicy%254Operational.evtx | 1118208 | adm.r.cruz
+web01 | Microsoft-Windows-AppXDeployment%254Operational.evtx | 69632 | adm.r.cruz
+web01 | Windows PowerShell.evtx | 134221824 | CUS-777777,artex_stage,Certify.exe,mk.exe,artex.agenticir,37.27.52.19,10.10.1.30,svc_settle,adm.r.cruz,mzcadmin,svc_deploy
+web01 | Application.evtx | 1118208 | CUS-777777,adm.r.cruz
+web01 | Microsoft-Windows-WMI-Activity%254Operational.evtx | 2101248 | adm.r.cruz
+web01 | Microsoft-Windows-TerminalServices-LocalSessionManager%254Operational.evtx | 69632 | adm.r.cruz
+web01 | Microsoft-Windows-TerminalServices-RemoteConnectionManager%254Operational.evtx | 1052672 | adm.r.cruz
+ws01 | Microsoft-Windows-PowerShell%254Operational.evtx | 268439552 | CUS-777777,pp.exe,pp.jpg,svc_settle,adm.r.cruz,mzcadmin,svc_deploy
+ws01 | Security.evtx | 418451456 | CUS-777777,Certify.exe,pp.exe,pp.jpg,10.10.1.30,adm.r.cruz,mzcadmin
+ws01 | Microsoft-Windows-Sysmon%254Operational.evtx | 139530240 | CUS-777777,Certify.exe,pp.exe,pp.jpg,10.10.1.30
+ws01 | Microsoft-WindowsAzure-Diagnostics%254GuestAgent.evtx | 1052672 | mzcadmin
+ws01 | Microsoft-WindowsAzure-Diagnostics%254Heartbeat.evtx | 1052672 | mzcadmin
+ws01 | Microsoft-Windows-AppLocker%254EXE and DLL.evtx | 3215360 | pp.exe
+ws01 | Microsoft-Windows-CAPI2%254Operational.evtx | 134221824 | pp.exe
+ws01 | System.evtx | 1118208 | adm.r.cruz
+ws01 | Microsoft-Windows-Bits-Client%254Operational.evtx | 1052672 | pp.exe
+ws01 | Microsoft-Windows-Windows Firewall With Advanced Security%254Firewall.evtx | 1052672 | pp.exe
+ws01 | Microsoft-Windows-RemoteDesktopServices-RdpCoreTS%254Operational.evtx | 69632 | 10.10.1.30
+ws01 | Windows PowerShell.evtx | 134221824 | CUS-777777,pp.exe,pp.jpg,adm.r.cruz,mzcadmin,svc_deploy
+ws01 | Microsoft-Windows-Windows Defender%254Operational.evtx | 1052672 | Certify.exe
+ws02 | Microsoft-Windows-PowerShell%254Operational.evtx | 268439552 | CUS-777777,mk.exe,i230,pp.exe,esentutl,adm.r.cruz,mzcadmin
+ws02 | Security.evtx | 459345920 | mk.exe,i230,pp.exe,esentutl,10.10.1.30,mzcadmin
+ws02 | Microsoft-Windows-Sysmon%254Operational.evtx | 138481664 | mk.exe,i230,pp.exe,esentutl,10.10.1.30
+ws02 | Microsoft-Windows-AppModel-Runtime%254Admin.evtx | 1052672 | pp.exe
+ws02 | Microsoft-Windows-CAPI2%254Operational.evtx | 134221824 | pp.exe
+ws02 | Microsoft-Windows-Windows Firewall With Advanced Security%254Firewall.evtx | 1052672 | pp.exe
+ws02 | Microsoft-Windows-RemoteDesktopServices-RdpCoreTS%254Operational.evtx | 69632 | 10.10.1.30
+ws02 | Windows PowerShell.evtx | 134221824 | CUS-777777,mk.exe,i230,pp.exe,esentutl,mzcadmin
+ws02 | Application.evtx | 2166784 | esentutl
+ws02 | Microsoft-Windows-Windows Defender%254Operational.evtx | 1052672 | esentutl
+ws03 | Microsoft-Windows-PowerShell%254Operational.evtx | 268439552 | CUS-777777,mk.exe,i230,pp.exe,adm.r.cruz,mzcadmin
+ws03 | Security.evtx | 376508416 | i230,pp.exe,10.10.1.30,mzcadmin
+ws03 | Microsoft-Windows-Sysmon%254Operational.evtx | 125898752 | mk.exe,i230,pp.exe,10.10.1.30
+ws03 | Microsoft-Windows-CAPI2%254Operational.evtx | 134221824 | pp.exe
+ws03 | Microsoft-Windows-Windows Firewall With Advanced Security%254Firewall.evtx | 1052672 | pp.exe
+ws03 | Microsoft-Windows-RemoteDesktopServices-RdpCoreTS%254Operational.evtx | 69632 | 10.10.1.30
+ws03 | Windows PowerShell.evtx | 134221824 | CUS-777777,mk.exe,i230,pp.exe,mzcadmin
+ws04 | Microsoft-Windows-PowerShell%254Operational.evtx | 268439552 | CUS-777777,pp.exe,svc_settle,adm.r.cruz,mzcadmin,svc_deploy
+ws04 | Security.evtx | 443617280 | pp.exe,10.10.1.30,svc_settle,adm.r.cruz,mzcadmin,svc_deploy
+ws04 | Microsoft-Windows-Sysmon%254Operational.evtx | 132190208 | pp.exe,svc_settle,adm.r.cruz,svc_deploy
+ws04 | Microsoft-Windows-NTLM%254Operational.evtx | 1118208 | svc_settle,adm.r.cruz
+ws04 | Microsoft-Windows-CAPI2%254Operational.evtx | 134221824 | pp.exe
+ws04 | Microsoft-Windows-Windows Firewall With Advanced Security%254Firewall.evtx | 1052672 | pp.exe
+ws04 | Windows PowerShell.evtx | 134221824 | CUS-777777,pp.exe,svc_settle,adm.r.cruz,mzcadmin,svc_deploy
+ws06 | Microsoft-Windows-PowerShell%254Operational.evtx | 268439552 | CUS-777777,adm.r.cruz,mzcadmin
+ws06 | Security.evtx | 172036096 | pp.exe,10.10.1.30,mzcadmin
+ws06 | Microsoft-Windows-Sysmon%254Operational.evtx | 61935616 | pp.exe
+ws06 | Microsoft-Windows-CAPI2%254Operational.evtx | 134221824 | pp.exe
+ws06 | Microsoft-Windows-Windows Firewall With Advanced Security%254Firewall.evtx | 1052672 | pp.exe
+ws06 | Windows PowerShell.evtx | 134221824 | CUS-777777,mzcadmin
+ws07 | Microsoft-Windows-PowerShell%254Operational.evtx | 235999232 | CUS-777777,10.10.1.30,adm.r.cruz,mzcadmin,helpdesk.temp,svc_deploy
+ws07 | Security.evtx | 173084672 | pp.exe,10.10.1.30,adm.r.cruz,mzcadmin
+ws07 | Microsoft-Windows-Sysmon%254Operational.evtx | 61935616 | pp.exe,adm.r.cruz
+ws07 | Microsoft-Windows-CAPI2%254Operational.evtx | 134221824 | pp.exe
+ws07 | Microsoft-Windows-Windows Firewall With Advanced Security%254Firewall.evtx | 1052672 | pp.exe
+ws07 | Windows PowerShell.evtx | 116461568 | CUS-777777,adm.r.cruz,mzcadmin

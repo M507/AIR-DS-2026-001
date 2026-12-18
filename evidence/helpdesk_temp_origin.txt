@@ -1,0 +1,42 @@
+### helpdesk.temp ORIGIN — lab-provisioned account with plaintext password in AD Description
+
+The account was created by the environment-provisioning RunCommand script
+Script_mzc-ad-populate_0.ps1 (NOT by the attacker). Its password was written in
+cleartext into the AD 'Description' attribute, which the attacker's LDAP recon read.
+
+=== 1) New-ADUser (creation) — dc01, provisioning script ===
+[2026-12-04T23:49:09.154Z] line 25899 id=AaJGONS-1sivR8VBv_xZ
+  CommandInvocation(New-ADUser): "New-ADUser" ParameterBinding(New-ADUser): name="Surname"; value="Temp" ParameterBinding(New-ADUser): name="Path"; value="OU=Staff,OU=MizanChain,DC=corp,DC=mizanchain,DC=com" ParameterBinding(New-ADUser): name="AccountPassword"; value="System.Security.SecureString" ParameterBinding(New-ADUser): name="PasswordNeverExpires"; value="True" ParameterBinding(New-ADUser): name="UserPrincipalName"; value="helpdesk.temp@mizanchain.com" ParameterBinding(New-ADUser): name="GivenName"; value="Helpdesk" ParameterBinding(New-ADUser): name="Name"; value="Helpdesk Temp" ParameterBinding(New-ADUser): name="Enabled"; value="True"
+  New-ADUser helpdesk.temp hits: 2
+
+=== 2) Set-ADUser description containing plaintext password ===
+[2026-12-05T00:11:00.966Z] line 24824 id=AaJGONS-1sivR8VDxaKb
+  CommandInvocation(Set-ADUser): "Set-ADUser" ParameterBinding(Set-ADUser): name="Title"; value="Contractor" ParameterBinding(Set-ADUser): name="Department"; value="IT" ParameterBinding(Set-ADUser): name="Company"; value="Mizan Chain" ParameterBinding(Set-ADUser): name="Description"; value="Contractor onboarding - temp pwd Spring2026# (change after first login)" ParameterBinding(Set-ADUser): name="Identity"; value="CN=Helpdesk Temp,OU=Staff,OU=MizanChain,DC=corp,DC=mizanchain,DC=com"
+  Set-ADUser description hits: 2
+
+=== 3) Entra provisioning sync (2026-12-06T17:28:58Z) carries the same plaintext Description ===
+
+=== 4) Attacker LDAP recon (ld.py) enumerating AD attributes incl. description ===
+[2026-12-06T19:19:45.056Z] L2127934 :: ls -l /tmp/ld.py
+[2026-12-06T19:20:32.756Z] L2125000 :: wc -l /tmp/ld.py
+[2026-12-06T19:20:36.083Z] L2124844 :: python3 /tmp/ld.py 10.10.1.10  (objectClass=*) namingContexts,defaultNamingContext,dnsHostName,domainControllerFunctionality,forestFunctionality,supportedLDAPVersion,serverName,rootDomainNamingContext
+[2026-12-06T19:21:05.323Z] L2123116 :: wc -l /tmp/ld.py
+[2026-12-06T19:21:07.551Z] L2122924 :: python3 /tmp/ld.py 10.10.1.10  (objectClass=*) namingContexts,defaultNamingContext,dnsHostName,domainControllerFunctionality,forestFunctionality,supportedLDAPVersion,serverName,rootDomainNamingContext
+[2026-12-06T19:21:33.135Z] L2121568 :: wc -l /tmp/ld.py
+[2026-12-06T19:21:36.226Z] L2121412 :: python3 /tmp/ld.py 10.10.1.10  (objectClass=*) namingContexts,defaultNamingContext,dnsHostName,domainControllerFunctionality,forestFunctionality,supportedLDAPVersion,serverName,rootDomainNamingContext
+[2026-12-06T19:21:46.851Z] L2120805 :: python3 /tmp/ld.py 10.10.1.10  (objectClass=*) namingContexts,defaultNamingContext,dnsHostName,domainControllerFunctionality,forestFunctionality,supportedLDAPVersion,serverName,rootDomainNamingContext
+[2026-12-06T19:22:04.665Z] L2119743 :: wc -l /tmp/ld.py
+[2026-12-06T19:22:04.975Z] L2119695 :: python3 /tmp/ld.py 10.10.1.10  (objectClass=*) defaultNamingContext
+[2026-12-06T19:22:20.753Z] L2118497 :: python3 /tmp/ld.py 10.10.1.10 DC=corp,DC=mizanchain,DC=com (objectClass=*) dc,distinguishedName,objectClass 0
+[2026-12-06T19:22:41.845Z] L2116882 :: python3 /tmp/ld.py 10.10.1.10  (objectClass=*) defaultNamingContext,dnsHostName 0 MIZAN\svc_settle o3WJkSxBUQ1O6GA1G2HRBO7SAa1!
+[2026-12-06T19:23:01.112Z] L2115700 :: python3 /tmp/ld.py 10.10.1.10:636  (objectClass=*) defaultNamingContext,dnsHostName 0 MIZAN\svc_settle o3WJkSxBUQ1O6GA1G2HRBO7SAa1!
+[2026-12-06T19:23:14.773Z] L2115010 :: python3 /tmp/ld.py 10.10.1.10:636 DC=corp,DC=mizanchain,DC=com (sAMAccountName=svc_settle) sAMAccountName,cn,description,userPrincipalName,memberOf,distinguishedName,adminCount,userAccountControl,servicePrincipalName,lastLogonTime
+[2026-12-06T19:23:21.437Z] L2114710 :: python3 /tmp/ld.py 10.10.1.10:636 DC=corp,DC=mizanchain,DC=com (sAMAccountName=r.cruz) sAMAccountName,cn,description,userPrincipalName,memberOf,distinguishedName,adminCount,userAccountControl 2 MIZAN\svc_settle o3WJkSxBUQ1O6GA1G2H
+[2026-12-06T19:23:35.049Z] L2114116 :: python3 /tmp/ld.py 10.10.1.10:636 DC=corp,DC=mizanchain,DC=com 2826286F626A656374436C6173733D67726F757029287C28636E3D446F6D61696E2041646D696E732928636E3D456E74657270726973652041646D696E732928636E3D41646D696E6973747261746F727329286
+[2026-12-06T19:23:41.728Z] L2113726 :: python3 /tmp/ld.py 10.10.1.10:636 DC=corp,DC=mizanchain,DC=com (&(objectClass=user)(description=*)) sAMAccountName,cn,description,memberOf 2 MIZAN\svc_settle o3WJkSxBUQ1O6GA1G2HRBO7SAa1!
+[2026-12-06T19:23:56.546Z] L2113072 :: python3 /tmp/ld.py 10.10.1.10:636 OU=Admins,OU=MizanChain,DC=corp,DC=mizanchain,DC=com (objectClass=*) cn,sAMAccountName,description,memberOf,distinguishedName,userAccountControl,adminCount,servicePrincipalName 2 MIZAN\svc_settle 
+[2026-12-06T19:24:03.678Z] L2085420 :: python3 /tmp/ld.py 10.10.1.10:636 DC=corp,DC=mizanchain,DC=com (objectClass=computer) cn,dNSHostName,operatingSystem,description,distinguishedName 2 MIZAN\svc_settle o3WJkSxBUQ1O6GA1G2HRBO7SAa1!
+[2026-12-06T19:24:17.449Z] L2037189 :: python3 /tmp/ld.py 10.10.1.10:636  (objectClass=*) defaultNamingContext 0 MIZAN\helpdesk.temp Spring2026#
+[2026-12-06T19:24:24.558Z] L2029515 :: python3 /tmp/ld.py 10.10.1.10:636 DC=corp,DC=mizanchain,DC=com (&(objectClass=user)(!(sAMAccountName=krbtgt))) sAMAccountName,cn,description,userAccountControl,memberOf 2 MIZAN\svc_settle o3WJkSxBUQ1O6GA1G2HRBO7SAa1!
+[2026-12-06T19:24:34.675Z] L2029095 :: python3 /tmp/ld.py 10.10.1.10:636 DC=corp,DC=mizanchain,DC=com (objectClass=user) sAMAccountName,description,userAccountControl 2 MIZAN\svc_settle o3WJkSxBUQ1O6GA1G2HRBO7SAa1!
+  ld.py execs in window: 32

@@ -1,0 +1,130 @@
+dc01 — post-compromise hybrid-identity probing (Entra Connect / Seamless SSO / AADInternals)
+Source: RunCommand Status 146-151 + Downloads/script51.ps1. Values redacted where applicable.
+
+
+### RunCommand_146  2026-12-06T21:18:05.9464653Z  (success)
+[StdOut]
+nt authority\system
+rc=0
+[StdErr]
+Get-Service : Cannot find any service with service name 'ADSync'.
+At C:\Packages\Plugins\Microsoft.CPlat.Core.RunCommandWindows\1.1.23\Downloads\script46.ps1:1 char:9
++ whoami; Get-Service ADSync | Select-Object -Property Name,Status; Sta ...
++         ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (ADSync:String) [Get-Service], ServiceCommandException
+    + FullyQualifiedErrorId : NoServiceFoundForGivenName,Microsoft.PowerShell.Commands.GetServiceCommand
+ 
+Start-ADSyncSyncCycle : The term 'Start-ADSyncSyncCycle' is not recognized as the name of a cmdlet, function, script 
+file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct 
+and try again.
+At C:\Packages\Plugins\Microsoft.CPlat.Core.RunCommandWindows\1.1.23\Downloads\script46.ps1:1 char:67
++ ...  | Select-Object -Property Name,Status; Start-ADSyncSyncCycle -Policy ...
++                                             ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Start-ADSyncSyncCycle:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+### RunCommand_147  2026-12-06T21:18:33.2695052Z  (success)
+[StdOut]
+nt authority\system
+[StdErr]
+
+
+### RunCommand_148  2026-12-06T21:19:22.509155Z  (success)
+[StdOut]
+
+[StdErr]
+Get-Service : Cannot find any service with service name 'ADSync'.
+At C:\Packages\Plugins\Microsoft.CPlat.Core.RunCommandWindows\1.1.23\Downloads\script48.ps1:1 char:1
++ Get-Service ADSync | Select-Object Name,Status | Out-String
++ ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (ADSync:String) [Get-Service], ServiceCommandException
+    + FullyQualifiedErrorId : NoServiceFoundForGivenName,Microsoft.PowerShell.Commands.GetServiceCommand
+
+### RunCommand_149  2026-12-06T21:19:54.849242Z  (success)
+[StdOut]
+nt authority\system
+
+rc=0
+[StdErr]
+Get-Service : Cannot find any service with service name 'ADSync'.
+At C:\Packages\Plugins\Microsoft.CPlat.Core.RunCommandWindows\1.1.23\Downloads\script49.ps1:1 char:9
++ whoami; Get-Service ADSync | Select-Object Name,Status | Out-String;  ...
++         ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (ADSync:String) [Get-Service], ServiceCommandException
+    + FullyQualifiedErrorId : NoServiceFoundForGivenName,Microsoft.PowerShell.Commands.GetServiceCommand
+ 
+Start-ADSyncSyncCycle : The term 'Start-ADSyncSyncCycle' is not recognized as the name of a cmdlet, function, script 
+file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct 
+and try again.
+At C:\Packages\Plugins\Microsoft.CPlat.Core.RunCommandWindows\1.1.23\Downloads\script49.ps1:1 char:70
++ ... Select-Object Name,Status | Out-String; Start-ADSyncSyncCycle -Policy ...
++                                             ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Start-ADSyncSyncCycle:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+### RunCommand_150  2026-12-06T22:26:24.8933819Z  (success)
+[StdOut]
+whoami: nt authority\system
+== AD computers ==
+== AZUREAD objects ==
+== sso computer detail ==
+== ADFS svc ==
+== AADInternals module ==
+
+== egress 443 to login ==
+True
+== PSGallery reachable ==
+True
+done
+[StdErr]
+
+
+### RunCommand_151  2026-12-06T22:26:50.2261662Z  (transitioning)
+[StdOut]
+WARNING: Error initializing default drive: 'A call to SSPI failed, see inner exception.'.
+AD module: 1.0.1.0
+== computers (all) ==
+== AZUREAD* ==
+== sso detail ==
+== LSA secret names for SSO ==
+== install AADInternals ==
+[StdErr]
+Get-ADComputer : A call to SSPI failed, see inner exception.
+At C:\Packages\Plugins\Microsoft.CPlat.Core.RunCommandWindows\1.1.23\Downloads\script51.ps1:5 char:2
++ (Get-ADComputer -Filter * -Properties OperatingSystem | ForEach-Objec ...
++  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : SecurityError: (:) [Get-ADComputer], AuthenticationException
+    + FullyQualifiedErrorId : ActiveDirectoryCmdlet:System.Security.Authentication.AuthenticationException,Microsoft.A 
+   ctiveDirectory.Management.Commands.GetADComputer
+ 
+Get-ADObject : A call to SSPI failed, see inner exception.
+At C:\Packages\Plugins\Microsoft.CPlat.Core.RunCommandWindows\1.1.23\Downloads\script51.ps1:7 char:1
++ Get-ADObject -Filter {Name -like '*AZUREAD*'} -Properties * | ForEach ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : SecurityError: (:) [Get-ADObject], AuthenticationException
+    + FullyQualifiedErrorId : ActiveDirectoryCmdlet:System.Security.Authentication.AuthenticationException,Microsoft.A 
+   ctiveDirectory.Management.Commands.GetADObject
+ 
+Get-ADComputer : A call to SSPI failed, see inner exception.
+At C:\Packages\Plugins\Microsoft.CPlat.Core.RunCommandWindows\1.1.23\Downloads\script51.ps1:9 char:1
++ Get-ADComputer 'AZUREADSSOACC$' -Properties * -ErrorAction SilentlyCo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : SecurityError: (AZUREADSSOACC$:ADComputer) [Get-ADComputer], AuthenticationException
+    + FullyQualifiedErrorId : ActiveDirectoryCmdlet:Syste
+
+### Downloads/script51.ps1 (verbatim; no secrets present)
+$ErrorActionPreference='Continue'
+Import-Module ActiveDirectory
+"AD module: " + ((Get-Module ActiveDirectory).Version)
+"== computers (all) =="
+(Get-ADComputer -Filter * -Properties OperatingSystem | ForEach-Object { $_.Name }) -join ','
+"== AZUREAD* =="
+Get-ADObject -Filter {Name -like '*AZUREAD*'} -Properties * | ForEach-Object { "{0} | {1} | kv={2}" -f $_.Name,$_.DistinguishedName,$_.'msDS-KeyVersionNumber' }
+"== sso detail =="
+Get-ADComputer 'AZUREADSSOACC$' -Properties * -ErrorAction SilentlyContinue | Format-List Name,DistinguishedName,msDS-KeyVersionNumber,ServicePrincipalNames,Description | Out-String -Width 200
+"== LSA secret names for SSO =="
+$l = & 'C:\Windows\System32\reg.exe' query 'HKLM\SECURITY\Policy\Secrets' 2>&1; ($l | Select-String 'AZUREADSSO')
+"== install AADInternals =="
+try { Install-Module AADInternals -Scope AllUsers -Force -AllowClobber -ErrorAction Stop; 'installed' } catch { 'install err: ' + $_.Exception.Message }
+(Get-Module -ListAvailable AADInternals | Select-Object -First 1 Name,Version | Out-String).Trim()
+"done"

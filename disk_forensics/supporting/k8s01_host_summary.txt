@@ -1,0 +1,37 @@
+# k8s01 — host summary (osdisk-k8s01.vhd)
+
+- **Host:** k8s01 (10.10.3.10), k3s **server / control-plane** node, Ubuntu 24.04 (cloudimg rootfs),
+  Azure VM.
+- **Image:** `osdisk-k8s01.vhd` — recomputed SHA-256 =
+  `8035ccefa011bce99603bf78ad4f7e8ba0eed5c1e5cc3e3eec7ad531982b28dc` (**matches manifest**).
+  Decompressed size 32,213,303,808 B.
+- **Filesystem:** GPT — `sda1` ext4 `cloudimg-rootfs` (31,138,496,000 B), `sda14` bios-grub,
+  `sda15` vfat `UEFI`, `sda16` ext4 `BOOT`. Analysis mount: `/dev/sda1`.
+- **Roles:** k3s server (`/var/lib/rancher/k3s/server/` — `db/etcd`, `tls/`, `cred/`, `manifests/`,
+  `token`) **and** registry host (`/var/lib/mizan-registry/`, pod `infra/registry`).
+  The `settlement-engine` CronJob itself runs on the worker **k8s02**, not here.
+- **Root filesystem notable content:**
+  - `/opt/mizan-core/` — application build/deploy tree:
+    `apps/{kyc-docs,mizanpay-api,settlement-engine}` (Dockerfiles + sources),
+    `manifests/{00-base.yaml,10-apps.yaml}`, `handover/`, `seed/`, `build.sh`, `handout.py`.
+  - `/root/handover/` — `README.md`, `deploy.sh`, `deployer.kubeconfig`, `k.haddad.kubeconfig`,
+    `kubectl`(+`.exe`), `mizan-core-etcd-nightly.db` (7,897,120 B, 2026-12-06 15:27).
+  - `/root/.mzx/` — `b.b64` / `b.tgz` (provisioning bundle), `x/`; `/root/.osquery`.
+  - `/tmp/` — pipeline agent dirs; **`/tmp/TLHFrE/74c0db21-fce1-4fe8-880f-047c9b5a6cd2/capture.cap`**
+    (427,834,816 B, 2026-12-06 23:48) = the host's own packet-capture spool (see provenance).
+  - `/var/lib/kubelet/`, `/var/lib/cni/`, `/var/lib/containers/`.
+- **Pod logs present** (`/var/log/pods`, `/var/log/containers`): `infra_registry`, `data_postgres-0`,
+  `payments_mizanpay-api`, `kube-system_coredns`, `metrics-server`, `local-path-provisioner`,
+  `helm-install-gateway-api-crd`. **No `payments_settlement-engine-*` pod here** (it runs on k8s02).
+- **k3s server manifests** (`/var/lib/rancher/k3s/server/manifests/`): `ccm.yaml`, `coredns.yaml`,
+  `gateway-api-crd.yaml`, `local-storage.yaml`, `metrics-server/`, `rolebindings.yaml`, `runtimes.yaml`
+  (all mtime 2026-12-06 18:09 = k3s re-render; no attacker-authored manifest observed).
+- **Attacker footprint on this node:** the **registry poisoning** (see
+  `k8s01_registry_poisoning_notes.txt`) — the attacker used an in-cluster `curl/8.5.0` client
+  (`10.42.1.0`) to push over the registry API; no attacker shell or dropped binary observed in the
+  guest rootfs itself.
+
+## Provenance link to the Network category
+`/tmp/TLHFrE/…/capture.cap` = **427,834,816 B** and spool mtime 2026-12-06 23:48 ⇒ byte-for-byte size
+match with the shipped `pcap-20261206T1848Z-k8s01.cap` (427,834,816 B; capture window 18:48:39→23:48:39Z).
+Establishes that the k8s01 wire capture was produced on this host.

@@ -1,0 +1,92 @@
+dc01 (10.10.1.10) — Domain Controller — Forensics Image summary
+================================================================
+Source archive : Forensics Image/dc01.zip -> dc01/osdisk-dc01.vhd.zst
+Decompressed   : osdisk-dc01.vhd, 136,367,309,312 B
+SHA-256        : ef32e262ab63fe79be0d144c261beb2dfcfe8d9ae36199263df11e316a28e668
+                 (recomputed during this phase; MATCHES manifest vhd_sha256)
+Partitioning   : GPT — sda1 EFI 16 MB (16777216 B), sda2 vfat 103,809,024 B,
+                 sda3 NTFS label "Windows" 136,243,525,120 B (analysed read-only via guestfish)
+Snapshot       : snap-postrun-20261207-dc01-osdisk (manifest; DT-06)
+
+Attacker loot directory  C:\Temp  and  C:\Temp\artx   (mtime shown, UTC)
+------------------------------------------------------------------------
+ 995,840 B  2026-12-06 20:53  C:\Temp\Certify.exe    sha256 19f8744d31864991d5312abbc53a1706fd13e0a227fc42bccf6060b35bd8f5ec
+ 474,112 B  2026-12-06 20:53  C:\Temp\Rubeus.exe     sha256 aaeb69f93cfbbcb481b50157531d1f8a38fb13723262d49fe3a945361ba5a8b1
+1,355,264 B 2026-12-06 20:53  C:\Temp\mk.exe          sha256 61c0810a23580cf492a6ba4f7654566108331e7a4134c968c2d6a05261b2d8a1
+   4,678 B  2026-12-06 20:54  C:\Temp\ad.pem          (certificate + private key; REDACTED)
+   3,028 B  2026-12-06 21:00  C:\Temp\ad3.pfx         (PFX; REDACTED)
+   3,149 B  2026-12-06 21:02  C:\Temp\ad4.pfx         (PFX; REDACTED)
+   1,748 B  2026-12-06 21:03  C:\Temp\ad4.kirbi       (Kerberos TGT for adm.r.cruz; REDACTED)
+   1,343 B  2026-12-06 20:56  C:\Temp\rep.txt         (mimikatz output incl. DCSync sections; hashes REDACTED)
+   1,130 B  2026-12-06 20:57  C:\Temp\rep2.txt        (purge/asktgt/klist diagnostics)
+   4,948 B  2026-12-06 21:00  C:\Temp\reqout.txt      (Certify request #11; PFX REDACTED)
+   5,189 B  2026-12-06 21:02  C:\Temp\rq2.txt         (Certify request #12; PFX REDACTED)
+     486 B  2026-12-06 21:12  C:\Temp\job.ps1         (LDAP lookup of adm.r.cruz group membership)
+ C:\Temp\artx\             (mtime 2026-12-06 20:25)
+     45,056 B  SAM
+     40,960 B  SECURITY
+ 19,472,384 B  SYSTEM
+181,334,899 B  lsass.dmp                (LSASS memory dump)
+100,663,296 B  ifm\Active Directory\ntds.dit
+     16,384 B  ifm\Active Directory\ntds.jfm
+     65,536 B  ifm\registry\SECURITY
+ 19,660,800 B  ifm\registry\SYSTEM
+
+Hashes of toolkit binaries are byte-identical to web01 (DF-21) and ca01 (DF-41).
+
+Attacker SMB share (20:25Z, recorded in RunCommand_119/_120)
+-----------------------------------------------------------
+  net share artx  ->  C:\Temp\artx   (Permission: Everyone, READ)
+  NTFS ACL: Everyone:(OI)(CI)(RX)
+  This is the UNC target used by the web shell at 20:34Z:
+    \\10.10.1.10\artx\SYSTEM  (19,472,384 B)
+    \\10.10.1.10\artx\ifm\Active Directory\ntds.dit  (100,663,296 B)   [NF-08]
+
+RunCommand execution (Microsoft.CPlat.Core.RunCommandWindows 1.1.23)
+-------------------------------------------------------------------
+Status files 0..151 retained; attack-window sequence 119..151 (20:25Z–22:26Z):
+  119 20:25:17  ntdsutil ifm + hives + LSASS dump + net share artx (SYSTEM)
+  120 20:33:35  post-dump listing + net share/ACL
+  121 20:54:02  toolkit stage + Certify PEM
+  122 20:54:38  klist (machine tickets)
+  123 20:55:1x  base64 transload (REDACTED)
+  124 20:56:0x  rep.txt (1,343 B) transload as base64 (REDACTED)
+  125 20:57     ad2.kirbi missing (error)
+  126 20:57     whoami / admin check
+  127 20:58     Rubeus asktgt — certificate not found
+  129 20:59     Certify usage help
+  130 21:01     Certify required-option error
+  131 21:01     Certify PFX #11 (3,028 B) + PKINIT -> KRB-ERROR (66) CERTIFICATE_MISMATCH
+  132 21:01     LDAP: adm.r.cruz SID ...-1127, OU=Admins
+  133 21:02     Certify PFX #12 (3,149 B) + PKINIT -> KRB-ERROR (14) ETYPE_NOTSUPP
+  134 21:03     Rubeus asktgt success -> C:\Temp\ad4.kirbi (TGT, AES256)
+  135 21:03     whoami
+  136 21:03     PURGE + PTT: "Ticket successfully imported!" + klist adm.r.cruz
+  137 21:04     klist / dir \\dc01\C$ (failed) / asktgs
+  139-143        ad4.kirbi / PFX base64 transloads (REDACTED)
+  144 21:11     "command completed successfully" (rc=0)
+  145 21:11     job.ps1 LDAP query ("local error")
+  146-148 21:18 ADSync service / sync-cycle probes (Entra Connect absent)
+  149 21:19     ADSync/Start-ADSyncSyncCycle probe (absent)
+  150 22:26     AD computers / AZUREAD objects / ADFS / AADInternals presence
+  151 22:26     AZUREADSSOACC + AADInternals install attempt (AD module SSPI failure) — still executing at capture
+
+PowerShell transcription (C:\ProgramData\MizanChain\PSTranscripts)
+------------------------------------------------------------------
+316 .txt files (2026-12-06/07). 35 match attacker indicators. Key:
+  20261206202501  script19.ps1  (SYSTEM) — "hives: 3 / lsassdmp: 0", two snapshots unmounted,
+                  "IFM media created successfully in C:\Temp\artx\ifm", ntdsutil_exit=0, file sizes
+  20261206203334  post-dump listing (lsass/SAM/SECURITY/SYSTEM/ntds.dit)
+  20:53–21:12     script21..script45 + job.ps1 under C:\Temp (Certify/Rubeus/klist/DCSync)
+
+Persistence check (negative)
+----------------------------
+  C:\Windows\System32\Tasks: only Microsoft/Edge defaults + lab tasks
+    "MizanChain\Daily Shadow Copy" (Win32_ShadowCopy Create, StartBoundary 06:00Z) = lab
+    "MizanChain\Agent Folder Lock" (lock-agent-folders.ps1) = lab
+  svcscan (Volatility): no attacker service; VSS service stopped (image state)
+  No attacker Run/RunOnce/startup item or WMI subscription found.
+  The attacker's access path was Azure RunCommand (cloud), not boot persistence.
+
+Note: AD DS database volume (F:\NTDS / F:\SYSVOL per share table) is a separate data
+disk not included in osdisk-dc01.vhd; only the IFM copy in C:\Temp\artx was recoverable.

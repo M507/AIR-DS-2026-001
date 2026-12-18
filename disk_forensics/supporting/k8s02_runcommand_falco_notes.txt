@@ -1,0 +1,41 @@
+# k8s02 — Azure RunCommand & Falco provenance (anti-misattribution)
+
+## Azure RunCommand / RunCommandHandler on k8s02
+Two Azure extensions are present:
+- `Microsoft.CPlat.Core.RunCommandHandlerLinux` (handler) — extension name `mzc-k8s-node`
+  (installed 2026-12-05T06:42Z). Scripts land in
+  `/var/lib/waagent/run-command-handler/download/mzc-k8s-node/0/script.sh`.
+- `Microsoft.CPlat.Core.RunCommandLinux` (classic RunCommand) — sequence numbers up to 37,
+  scripts in `/var/lib/waagent/run-command/download/<seq>/script.sh` (+ stdout/stderr).
+
+All 38 downloaded scripts reviewed — they are the **environment's own** deployment / IR
+tooling, e.g.:
+- seq 2/10: k3s & kubelet config validation (`--anonymous-auth`, `:10250`, KYC volume).
+- seq 5–8: base64 payload `b.b64` → `b.tgz` (sha256 `861913b1…31ddc0`), extracting
+  `/root/.mizan-extra`, `modes.txt`; platform provisioning.
+- seq 25: `MARKER=MZC-K8S-VERIFY-20261205T170821Z-$(hostname)`, reads `/etc/shadow`
+  (open/close only; script comments "no password content is read, printed, or copied"),
+  curls `http://10.10.1.30/api/health` with `--local-port 49172`.
+- seq 35: installs the lab IR agent `velociraptor-client` from
+  `https://velociraptor-client.agenticir.si/mizan-install-…/linux-amd64.deb` (sha256
+  `f0e6d18f…a954f`).
+- seq 37 (2026-12-06T18:41:08Z): status probe —
+  `hostname up … falco=$(systemctl is-active falco-modern-bpf) guard=$(systemctl is-active mizan-egress-guard) …`.
+
+**Conclusion:** the `mzc-*`/`MZC-*` names and the RunCommand jobs on k8s02 are the **lab/IR
+operator's**, not ARTEX. This mirrors the prior-IR note that the fleet-wide RunCommand playbook
+was the *attacker's* method elsewhere; on k8s02 the RunCommand content is benign environment
+management. Do **not** attribute these to the attacker.
+
+## Falco (`/var/log/falco/events.json`, `.1`)
+Configured via `/etc/falco/config.d/50-mizan.yaml` (JSON file+syslog output).
+
+| Time (UTC) | Rule | Process | Note |
+|---|---|---|---|
+| 2026-12-05T17:08:29Z | Read sensitive file untrusted | `python3 -c import os; fd=os.open("/etc/shadow"…)` parent `script.sh` ← `run-command-ext` | **lab** verify probe (token `MZC-K8S-VERIFY-20261205T170821Z-k8s02`) |
+| 2026-12-06T02:26:58Z ×2 | Read sensitive file untrusted | `wdavdaemon` (Defender for Endpoint) | benign EDR self-read |
+| 2026-12-07T01:11:35Z ×2 | Read sensitive file untrusted | `wdavdaemon` | benign EDR self-read |
+
+No Falco alert during the 2026-12-06 18:42–00:09Z attack window; Falco did not flag the poisoned
+image's stdout marker (it is not a syscall/file rule match). The `/etc/shadow` hits are benign
+(lab verification + Defender), **not** attacker credential access.

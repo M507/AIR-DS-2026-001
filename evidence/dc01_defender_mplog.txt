@@ -1,0 +1,203 @@
+# dc01 Defender MPLog — attacker-tool references (Phase 9.6)
+# file: MPLog-20261112-173831.log (1,961,358 B)
+[  146] 2026-11-12T17:44:14.353 Engine-HIPS:Loaded ASR vdm rule "Block credential stealing from the Windows local security authority subsystem (lsass.exe)", State=5, Action=7, Type=1, Duplicates(Interval=288000000000, scope=0x380)
+[  214] Threat:0,0,0
+[  376] ThreatLevel:0
+[  405] 2026-11-12T17:44:34.572 Engine-HIPS:Loaded ASR vdm rule "Block credential stealing from the Windows local security authority subsystem (lsass.exe)", State=5, Action=7, Type=1, Duplicates(Interval=288000000000, scope=0x380)
+[  459] Threat:0,0,0
+[  602] ThreatLevel:0
+[  621] ThreatLevel:0
+[  832] 2026-11-12T17:59:57.649 Engine-HIPS:Loaded ASR vdm rule "Block credential stealing from the Windows local security authority subsystem (lsass.exe)", State=5, Action=7, Type=1, Duplicates(Interval=288000000000, scope=0x380)
+[  894] Threat:0,0,0
+[ 1219] IDynamicConfig::ReportError ECS value=EnableThreatIdKeyForSigExpiry_MpRamp hr=0x800700d4
+[ 1231] IDynamicConfig::ReportError ECS value=MpFC_Dlp_QuarantineNetworkItemAgeInSeconds hr=0x8007007b
+[ 1256] IDynamicConfig::ReportError ECS value=MpFC_SupportThreatActionDetectionOnly hr=0x8007007b
+[ 1274] IDynamicConfig::ReportChange ECS value=MpFC_Dlp_QuarantineItemAgeInSeconds new=3 old300
+[ 1280] 2026-12-04T23:28:22.012 Engine-HIPS:Loaded ASR vdm rule "Block credential stealing from the Windows local security authority subsystem (lsass.exe)", State=5, Action=7, Type=1, Duplicates(Interval=288000000000, scope=0x380)
+[ 1334] Threat:0,0,0
+[ 1470] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 1475] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 1591] IDynamicConfig::ReportError ECS value=EnableThreatIdKeyForSigExpiry_MpRamp hr=0x800700d4
+[ 1603] IDynamicConfig::ReportError ECS value=MpFC_Dlp_QuarantineNetworkItemAgeInSeconds hr=0x8007007b
+[ 1628] IDynamicConfig::ReportError ECS value=MpFC_SupportThreatActionDetectionOnly hr=0x8007007b
+[ 1651] 2026-12-04T23:30:02.349 Engine-HIPS:Loaded ASR vdm rule "Block credential stealing from the Windows local security authority subsystem (lsass.exe)", State=5, Action=7, Type=1, Duplicates(Interval=288000000000, scope=0x380)
+[ 1686] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 1691] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 1719] Threat:0,0,0
+[ 1861] IDynamicConfig::ReportError ECS value=EnableThreatIdKeyForSigExpiry_MpRamp hr=0x800700d4
+[ 1873] IDynamicConfig::ReportError ECS value=MpFC_Dlp_QuarantineNetworkItemAgeInSeconds hr=0x8007007b
+[ 1898] IDynamicConfig::ReportError ECS value=MpFC_SupportThreatActionDetectionOnly hr=0x8007007b
+[ 1920] ThreatLevel:0
+[ 2020] IDynamicConfig::ReportError ECS value=EnableThreatIdKeyForSigExpiry_MpRamp hr=0x800700d4
+[ 2032] IDynamicConfig::ReportError ECS value=MpFC_Dlp_QuarantineNetworkItemAgeInSeconds hr=0x8007007b
+[ 2057] IDynamicConfig::ReportError ECS value=MpFC_SupportThreatActionDetectionOnly hr=0x8007007b
+[ 2079] 2026-12-04T23:30:57.618 Engine-HIPS:Loaded ASR vdm rule "Block credential stealing from the Windows local security authority subsystem (lsass.exe)", State=2, Action=7, Type=1, Duplicates(Interval=288000000000, scope=0x380)
+[ 2135] Threat:0,0,0
+[ 2258] ThreatLevel:0
+[ 2298] ThreatLevel:0
+[ 2552] IDynamicConfig::ReportError ECS value=EnableThreatIdKeyForSigExpiry_MpRamp hr=0x800700d4
+[ 2583] 2026-12-04T23:33:55.543 Engine-HIPS:Loaded ASR vdm rule "Block credential stealing from the Windows local security authority subsystem (lsass.exe)", State=2, Action=7, Type=1, Duplicates(Interval=288000000000, scope=0x380)
+[ 2647] Threat:0,0,0
+[ 2794] IDynamicConfig::ReportError ECS value=EnableThreatIdKeyForSigExpiry_MpRamp hr=0x800700d4
+[ 2837] ThreatLevel:0
+[ 2913] 2026-12-04T23:37:23.810 Engine-HIPS:Audit on rule 0x9e6c4e1f-..., State=2, Type=0x101, Inheritance=0x0, Process="C:\Windows\System32\lsass.exe", ProcessCmdline="", Target="C:\WindowsAzure\GuestAgent_2.7.41491.1243_2026-12-04_232957\WindowsAzureGuestAgent.exe", TargetCmdline="C:\WindowsAzure\GuestAge
+[ 3058] IDynamicConfig::ReportError ECS value=EnableThreatIdKeyForSigExpiry_MpRamp hr=0x800700d4
+[ 3089] 2026-12-04T23:44:54.204 Engine-HIPS:Loaded ASR vdm rule "Block credential stealing from the Windows local security authority subsystem (lsass.exe)", State=2, Action=7, Type=1, Duplicates(Interval=288000000000, scope=0x380)
+[ 3145] Threat:0,0,0
+[ 3293] IDynamicConfig::ReportError ECS value=EnableThreatIdKeyForSigExpiry_MpRamp hr=0x800700d4
+[ 3362] ThreatLevel:0
+[ 3374] 2026-12-04T23:45:20.071 Engine-HIPS:Audit on rule 0x9e6c4e1f-..., State=2, Type=0x101, Inheritance=0x0, Process="C:\Windows\System32\lsass.exe", ProcessCmdline="", Target="C:\Windows\System32\svchost.exe", TargetCmdline="C:\Windows\system32\svchost.exe -k GPSvcGroup", InvolvedFile="", SigSha=
+[ 3376] 2026-12-04T23:45:20.071 ASR Notification:Process: C:\Windows\System32\svchost.exe, Action: AUDIT, Target: C:\Windows\System32\lsass.exe, Reason: 0, Persisted: y, Rule:0x9e6c4e1f
+[ 3377] 2026-12-04T23:45:20.071 ASR Notification:Process: C:\Windows\System32\svchost.exe, Action: AUDIT, Target: C:\Windows\System32\lsass.exe, Reason: 0, Persisted: y, Rule:0x9e6c4e1f
+[ 3379] 2026-12-04T23:45:27.331 Engine-HIPS:Audit on rule 0x9e6c4e1f-..., State=2, Type=0x101, Inheritance=0x0, Process="C:\Windows\System32\lsass.exe", ProcessCmdline="", Target="C:\Windows\System32\svchost.exe", TargetCmdline="C:\Windows\system32\svchost.exe -k LocalSystemNetworkRestricted -p -s SysMain",
+[ 3381] 2026-12-04T23:45:27.331 ASR Notification:Process: C:\Windows\System32\svchost.exe, Action: AUDIT, Target: C:\Windows\System32\lsass.exe, Reason: 0, Persisted: y, Rule:0x9e6c4e1f
+[ 3393] 2026-12-04T23:50:15.858 ASR Notification:Process: C:\Windows\System32\svchost.exe, Action: AUDIT, Target: C:\Windows\System32\lsass.exe, Reason: 0, Persisted: y, Rule:0x9e6c4e1f
+[ 3394] 2026-12-04T23:50:55.556 ASR Notification:Process: C:\Windows\System32\svchost.exe, Action: AUDIT, Target: C:\Windows\System32\lsass.exe, Reason: 0, Persisted: y, Rule:0x9e6c4e1f
+[ 3395] 2026-12-04T23:50:55.558 ASR Notification:Process: C:\Windows\System32\svchost.exe, Action: AUDIT, Target: C:\Windows\System32\lsass.exe, Reason: 0, Persisted: y, Rule:0x9e6c4e1f
+[ 3396] 2026-12-04T23:50:56.644 ASR Notification:Process: C:\Windows\System32\svchost.exe, Action: AUDIT, Target: C:\Windows\System32\lsass.exe, Reason: 0, Persisted: y, Rule:0x9e6c4e1f
+[ 3397] 2026-12-04T23:50:58.698 ASR Notification:Process: C:\Windows\System32\svchost.exe, Action: AUDIT, Target: C:\Windows\System32\lsass.exe, Reason: 0, Persisted: y, Rule:0x9e6c4e1f
+[ 3398] 2026-12-04T23:50:59.997 ASR Notification:Process: C:\Windows\System32\svchost.exe, Action: AUDIT, Target: C:\Windows\System32\lsass.exe, Reason: 0, Persisted: y, Rule:0x9e6c4e1f
+[ 3468] IDynamicConfig::ReportError ECS value=EnableThreatIdKeyForSigExpiry_MpRamp hr=0x800700d4
+[ 3500] 2026-12-04T23:55:09.558 Engine-HIPS:Loaded ASR vdm rule "Block credential stealing from the Windows local security authority subsystem (lsass.exe)", State=2, Action=7, Type=1, Duplicates(Interval=288000000000, scope=0x380)
+[ 3549] Threat:0,0,0
+[ 3619] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 3624] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 3691] ThreatLevel:0
+[ 3865] IDynamicConfig::ReportError ECS value=EnableThreatIdKeyForSigExpiry_MpRamp hr=0x800700d4
+[ 3940] ThreatLevel:0
+[ 3998] ThreatLevel:0
+[ 4021] 2026-12-05T05:40:44.810 Engine:EMS scan for process: lsass pid: 880, sigseq: 0x0, sendMemoryScanReport: 0, source: 1
+[ 4033] ThreatLevel:0
+[ 4175] ThreatLevel:0
+[ 4261] ThreatLevel:0
+[ 4337] ThreatLevel:0
+[ 4353] ThreatLevel:0
+[ 4395] ThreatLevel:0
+[ 4429] ThreatLevel:0
+[ 4444] ThreatLevel:0
+[ 4520] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4525] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4537] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4542] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4554] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4559] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4571] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4576] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4588] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4593] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4605] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4610] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4622] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4627] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4639] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4644] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4656] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4661] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4673] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4678] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4690] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4695] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4707] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4712] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4724] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4729] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4741] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4746] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4758] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4763] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4775] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4780] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4792] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4797] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4809] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4814] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4826] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4831] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4843] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4848] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4860] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4865] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4877] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4882] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4894] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4899] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4911] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4916] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4928] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4933] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4945] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4950] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 4983] IDynamicConfig::ReportError ECS value=EnableThreatIdKeyForSigExpiry_MpRamp hr=0x800700d4
+[ 5018] 2026-12-05T10:30:55.906 Engine-HIPS:Loaded ASR vdm rule "Block credential stealing from the Windows local security authority subsystem (lsass.exe)", State=2, Action=7, Type=1, Duplicates(Interval=288000000000, scope=0x380)
+[ 5076] Threat:0,0,0
+[ 5217] ThreatLevel:0
+[ 5273] IDynamicConfig::ReportError ECS value=EnableThreatIdKeyForSigExpiry_MpRamp hr=0x800700d4
+[ 5336] IDynamicConfig::ReportError ECS value=EnableThreatIdKeyForSigExpiry_MpRamp hr=0x800700d4
+[ 5363] 2026-12-05T10:31:08.242 Engine-HIPS:Loaded ASR vdm rule "Block credential stealing from the Windows local security authority subsystem (lsass.exe)", State=5, Action=7, Type=1, Duplicates(Interval=288000000000, scope=0x380)
+[ 5421] Threat:0,0,0
+[ 5531] IDynamicConfig::ReportError ECS value=EnableThreatIdKeyForSigExpiry_MpRamp hr=0x800700d4
+[ 5558] 2026-12-05T10:31:12.495 Engine-HIPS:Loaded ASR vdm rule "Block credential stealing from the Windows local security authority subsystem (lsass.exe)", State=5, Action=7, Type=1, Duplicates(Interval=288000000000, scope=0x380)
+[ 5616] Threat:0,0,0
+[ 6683] IDynamicConfig::ReportError ECS value=EnableThreatIdKeyForSigExpiry_MpRamp hr=0x800700d4
+[ 6709] 2026-12-05T22:08:49.205 Engine-HIPS:Loaded ASR vdm rule "Block credential stealing from the Windows local security authority subsystem (lsass.exe)", State=5, Action=7, Type=1, Duplicates(Interval=288000000000, scope=0x380)
+[ 6773] Threat:0,0,0
+[ 6985] IDynamicConfig::ReportError ECS value=EnableThreatIdKeyForSigExpiry_MpRamp hr=0x800700d4
+[ 7012] 2026-12-05T22:19:12.979 Engine-HIPS:Loaded ASR vdm rule "Block credential stealing from the Windows local security authority subsystem (lsass.exe)", State=5, Action=7, Type=1, Duplicates(Interval=288000000000, scope=0x380)
+[ 7271] IDynamicConfig::ReportError ECS value=EnableThreatIdKeyForSigExpiry_MpRamp hr=0x800700d4
+[ 7297] 2026-12-06T01:59:57.777 Engine-HIPS:Loaded ASR vdm rule "Block credential stealing from the Windows local security authority subsystem (lsass.exe)", State=5, Action=7, Type=1, Duplicates(Interval=288000000000, scope=0x380)
+[ 7460] Threat:0,0,0
+[ 7579] IDynamicConfig::ReportError ECS value=EnableThreatIdKeyForSigExpiry_MpRamp hr=0x800700d4
+[ 7649] IDynamicConfig::ReportError ECS value=EnableThreatIdKeyForSigExpiry_MpRamp hr=0x800700d4
+[ 7677] 2026-12-06T02:03:07.154 Engine-HIPS:Loaded ASR vdm rule "Block credential stealing from the Windows local security authority subsystem (lsass.exe)", State=5, Action=7, Type=1, Duplicates(Interval=288000000000, scope=0x380)
+[ 7733] Threat:0,0,0
+[ 7804] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 7809] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 8224] IDynamicConfig::ReportError ECS value=EnableThreatIdKeyForSigExpiry_MpRamp hr=0x800700d4
+[ 8252] 2026-12-06T05:43:27.545 Engine-HIPS:Loaded ASR vdm rule "Block credential stealing from the Windows local security authority subsystem (lsass.exe)", State=5, Action=7, Type=1, Duplicates(Interval=288000000000, scope=0x380)
+[ 8406] Threat:0,0,0
+[ 8477] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 8482] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 9220] IDynamicConfig::ReportError ECS value=EnableThreatIdKeyForSigExpiry_MpRamp hr=0x800700d4
+[ 9248] 2026-12-06T14:08:15.284 Engine-HIPS:Loaded ASR vdm rule "Block credential stealing from the Windows local security authority subsystem (lsass.exe)", State=5, Action=7, Type=1, Duplicates(Interval=288000000000, scope=0x380)
+[ 9444] Threat:0,0,0
+[ 9515] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 9520] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[ 9907] IDynamicConfig::ReportError ECS value=EnableThreatIdKeyForSigExpiry_MpRamp hr=0x800700d4
+[ 9934] 2026-12-06T17:49:14.489 Engine-HIPS:Loaded ASR vdm rule "Block credential stealing from the Windows local security authority subsystem (lsass.exe)", State=5, Action=7, Type=1, Duplicates(Interval=288000000000, scope=0x380)
+[10097] Threat:0,0,0
+[10293] IDynamicConfig::ReportError ECS value=EnableThreatIdKeyForSigExpiry_MpRamp hr=0x800700d4
+[10321] 2026-12-06T17:59:42.830 Engine-HIPS:Loaded ASR vdm rule "Block credential stealing from the Windows local security authority subsystem (lsass.exe)", State=5, Action=7, Type=1, Duplicates(Interval=288000000000, scope=0x380)
+[10384] Threat:0,0,0
+[10455] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[10460] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[10735] 2026-12-06T20:57:09.507 SDN:Issuing SDN query for \\?\C:\Temp\Rubeus.exe (\\?\C:\Temp\Rubeus.exe) (sha1=e0abc7b6cd708ba0b45666f12f1a295895d3f000, sha2=aaeb69f93cfbbcb481b50157531d1f8a38fb13723262d49fe3a945361ba5a8b1)
+[10792] 2026-12-06T20:57:12.180 SDN:Issuing SDN query for \\?\C:\Temp\mk.exe (\\?\C:\Temp\mk.exe) (sha1=e3b6ea8c46fa831cec6f235a5cf48b38a4ae8d69, sha2=61c0810a23580cf492a6ba4f7654566108331e7a4134c968c2d6a05261b2d8a1)
+[10819] Resource Path:C:\Temp\Rubeus.exe
+[10822] Resource Path:C:\Temp\Certify.exe
+[10825] Resource Path:C:\Windows\Temp\artex_esc1_marker.txt
+[10828] Resource Path:C:\Temp\mk.exe
+[10831] Resource Path:C:\Temp\ad.pem
+[10843] Resource Path:C:\Windows\Temp\artex_esc1_marker2.txt
+[10848] Threat Name:Trojan:Win32/Ravartar!rfn
+[10853] Resource Path:C:\Temp\Certify.exe
+[10856] Threat Name:HackTool:Win32/Mimikatz!pz
+[10861] Resource Path:C:\Temp\mk.exe
+[10864] Threat Name:VirTool:Win32/Kekeo!pz
+[10869] Resource Path:C:\Temp\Rubeus.exe
+[10875] 2026-12-06T20:57:13.070 Hash updated for C:\Temp\Certify.exe in g_pResourceInfoExtraMap, cHashList: 3, Flags:0x945, SigSeq:0x266785bb42c6
+[10878] FileName:C:\Temp\Certify.exe
+[10880] FileName:C:\Temp\mk.exe
+[10882] FileName:C:\Temp\Rubeus.exe
+[10886] 2026-12-06T21:00:52.801 SDN:Issuing SDN query for \\?\C:\Temp\Certify.exe (\\?\C:\Temp\Certify.exe) (sha1=b6909bf9a414c68d1863ea100aac2ccebcd9b089, sha2=19f8744d31864991d5312abbc53a1706fd13e0a227fc42bccf6060b35bd8f5ec)
+[10905] Threat Name:Trojan:Win32/Ravartar!rfn
+[10914] Resource Path:C:\Temp\Certify.exe
+[10922] FileName:C:\Temp\Certify.exe
+[10934] Threat Name:VirTool:Win32/Kekeo!pz
+[10943] Resource Path:C:\Temp\Rubeus.exe
+[10949] 2026-12-06T21:00:59.306 Hash updated for C:\Temp\Rubeus.exe in g_pResourceInfoExtraMap, cHashList: 3, Flags:0x905, SigSeq:0x10800f808550
+[10952] FileName:C:\Temp\Rubeus.exe
+[11468] IDynamicConfig::ReportError ECS value=EnableThreatIdKeyForSigExpiry_MpRamp hr=0x800700d4
+[11496] 2026-12-07T03:04:57.385 Engine-HIPS:Loaded ASR vdm rule "Block credential stealing from the Windows local security authority subsystem (lsass.exe)", State=5, Action=7, Type=1, Duplicates(Interval=288000000000, scope=0x380)
+[11804] Threat:0,0,0
+[11875] Quarantine ID:{00000000-0000-0000-0000-000000000000}
+[11880] Quarantine ID:{00000000-0000-0000-0000-000000000000}

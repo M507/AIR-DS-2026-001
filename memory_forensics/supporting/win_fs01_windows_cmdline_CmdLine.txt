@@ -1,0 +1,152 @@
+
+PID	Process	Args
+
+4	System	-
+68	Secure System	-
+104	Registry	-
+552	smss.exe	\SystemRoot\System32\smss.exe
+700	csrss.exe	%SystemRoot%\system32\csrss.exe ObjectDirectory=\Windows SharedSection=1024,20480,768 Windows=On SubSystemType=Windows ServerDll=basesrv,1 ServerDll=winsrv:UserServerDllInitialization,3 ServerDll=sxssrv,4 ProfileControl=Off MaxRequestThreads=16
+772	wininit.exe	wininit.exe
+780	csrss.exe	%SystemRoot%\system32\csrss.exe ObjectDirectory=\Windows SharedSection=1024,20480,768 Windows=On SubSystemType=Windows ServerDll=basesrv,1 ServerDll=winsrv:UserServerDllInitialization,3 ServerDll=sxssrv,4 ProfileControl=Off MaxRequestThreads=16
+844	winlogon.exe	winlogon.exe
+912	services.exe	C:\Windows\system32\services.exe
+920	LsaIso.exe	\??\C:\Windows\system32\lsaiso.exe -CredGuard -KeyGuard
+940	lsass.exe	C:\Windows\system32\lsass.exe
+644	svchost.exe	C:\Windows\system32\svchost.exe -k DcomLaunch -p
+768	fontdrvhost.ex	"fontdrvhost.exe"
+764	fontdrvhost.ex	"fontdrvhost.exe"
+660	svchost.exe	C:\Windows\system32\svchost.exe -k RPCSS -p
+1088	svchost.exe	C:\Windows\system32\svchost.exe -k DcomLaunch -p -s LSM
+1140	svchost.exe	C:\Windows\system32\svchost.exe -k NetworkService -p
+1164	LogonUI.exe	"LogonUI.exe" /flags:0x2 /state0:0xa3bd9055 /state1:0x41c64e6d
+1208	dwm.exe	"dwm.exe"
+1252	svchost.exe	C:\Windows\system32\svchost.exe -k LocalServiceNetworkRestricted -p -s AppIDSvc
+1352	svchost.exe	C:\Windows\System32\svchost.exe -k LocalServiceNetworkRestricted -p -s lmhosts
+1360	svchost.exe	C:\Windows\system32\svchost.exe -k LocalServiceNoNetwork -p
+1368	svchost.exe	C:\Windows\System32\svchost.exe -k termsvcs -s TermService
+1380	svchost.exe	C:\Windows\system32\svchost.exe -k LocalService -p -s nsi
+1400	svchost.exe	C:\Windows\system32\svchost.exe -k LocalService -s W32Time
+1484	svchost.exe	C:\Windows\system32\svchost.exe -k LocalServiceNetworkRestricted -p -s Dhcp
+1500	svchost.exe	C:\Windows\System32\svchost.exe -k LocalSystemNetworkRestricted -p -s NcbService
+1524	svchost.exe	C:\Windows\system32\svchost.exe -k LocalServiceNetworkRestricted -p -s TimeBrokerSvc
+1576	svchost.exe	C:\Windows\system32\svchost.exe -k NetworkService -p
+1692	svchost.exe	C:\Windows\System32\svchost.exe -k netprofm -p -s netprofm
+1764	svchost.exe	C:\Windows\system32\svchost.exe -k LocalServiceNoNetworkFirewall -p
+1792	svchost.exe	C:\Windows\system32\svchost.exe -k LocalService -p -s DispBrokerDesktopSvc
+1896	svchost.exe	C:\Windows\system32\svchost.exe -k LocalSystemNetworkRestrictedRedirectionGuard -p -s vmickvpexchange
+1920	svchost.exe	C:\Windows\system32\svchost.exe -k ICService -p -s vmicheartbeat
+1932	svchost.exe	C:\Windows\System32\svchost.exe -k LocalSystemNetworkRestricted -p -s UmRdpService
+1988	svchost.exe	C:\Windows\system32\svchost.exe -k LocalSystemNetworkRestrictedRedirectionGuard -p -s vmicshutdown
+2024	svchost.exe	C:\Windows\system32\svchost.exe -k LocalServiceNetworkRestricted -p -s vmictimesync
+2240	svchost.exe	C:\Windows\system32\svchost.exe -k LocalServiceHttp -p
+2256	svchost.exe	C:\Windows\System32\svchost.exe -k LocalServiceNetworkRestricted -p -s EventLog
+2328	svchost.exe	C:\Windows\system32\svchost.exe -k GPSvcGroup
+2416	svchost.exe	C:\Windows\system32\svchost.exe -k UserProfileService -p -s ProfSvc
+2440	svchost.exe	C:\Windows\system32\svchost.exe -k LocalService -p -s EventSystem
+2460	svchost.exe	C:\Windows\System32\svchost.exe -k netsvcs -p -s Themes
+2600	svchost.exe	C:\Windows\system32\svchost.exe -k netsvcs -s CertPropSvc
+2628	svchost.exe	C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule
+2696	svchost.exe	C:\Windows\system32\svchost.exe -k netsvcsRedirectionGuard -p -s SENS
+2748	svchost.exe	C:\Windows\System32\svchost.exe -k LocalSystemNetworkRestricted -p -s AudioEndpointBuilder
+2756	svchost.exe	C:\Windows\system32\svchost.exe -k LocalService -p -s FontCache
+2792	svchost.exe	C:\Windows\System32\svchost.exe -k NetworkService -p -s LanmanWorkstation
+2960	svchost.exe	C:\Windows\System32\svchost.exe -k SessionEnvSvc -p -s SessionEnv
+2980	svchost.exe	C:\Windows\System32\svchost.exe -k LocalServiceNetworkRestricted -p
+2408	svchost.exe	C:\Windows\System32\svchost.exe -k LocalSystemNetworkRestricted -p -s TextInputManagementService
+1848	svchost.exe	C:\Windows\System32\svchost.exe -k NetSvcs -p -s iphlpsvc
+3156	svchost.exe	C:\Windows\system32\svchost.exe -k LocalServiceNetworkRestricted -p -s Wcmsvc
+3208	svchost.exe	C:\Windows\System32\svchost.exe -k netsvcs -p -s ShellHWDetection
+3220	svchost.exe	C:\Windows\system32\svchost.exe -k netsvcs -p -s UserManager
+3392	spoolsv.exe	C:\Windows\System32\spoolsv.exe
+3464	svchost.exe	C:\Windows\system32\svchost.exe -k appmodel -p -s StateRepository
+3480	svchost.exe	C:\Windows\System32\svchost.exe -k utcsvc -p
+3520	NetworkWatcher	"C:\Packages\Plugins\Microsoft.Azure.NetworkWatcher.NetworkWatcherAgentWindows\1.4.4064.1\NetworkWatcherAgent\NetworkWatcherAgent.exe" /service
+3572	svchost.exe	C:\Windows\System32\svchost.exe -k smbsvcs -s LanmanServer
+3580	elastic-agent.	"C:\Program Files\Elastic\Agent\elastic-agent.exe"
+3596	Microsoft.ECMA	"C:\Program Files\Microsoft ECMA2Host\Service\Microsoft.ECMA2Host.Service.exe"
+3608	MpDefenderCore	"C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\MpDefenderCoreService.exe"
+3648	svchost.exe	C:\Windows\System32\svchost.exe -k netsvcs -p -s sacsvr
+3692	svchost.exe	C:\Windows\system32\svchost.exe -k LocalSystemNetworkRestricted -p -s SysMain
+3700	WaAppAgent.exe	C:\WindowsAzure\GuestAgent_2.7.41491.1243_2026-12-04_232952\WaAppAgent.exe
+3708	sshd.exe	C:\Windows\System32\OpenSSH\sshd.exe
+3756	svchost.exe	C:\Windows\System32\svchost.exe -k LocalSystemNetworkRestricted -p -s TrkWks
+3788	svchost.exe	C:\Windows\system32\svchost.exe -k netsvcs -p -s Winmgmt
+3804	svchost.exe	C:\Windows\System32\svchost.exe -k NetworkService -p -s WinRM
+3820	svchost.exe	C:\Windows\system32\svchost.exe -k netsvcs -p -s WpnService
+3832	Sysmon64.exe	C:\Windows\Sysmon64.exe
+3852	svchost.exe	C:\Windows\system32\svchost.exe -k WSAIFabricSvcGroup -p -s WSAIFabricSvc
+3864	WindowsAzureGu	C:\WindowsAzure\GuestAgent_2.7.41491.1243_2026-12-04_232952\WindowsAzureGuestAgent.exe
+3904	MsMpEng.exe	"C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\MsMpEng.exe"
+3960	MsSense.exe	"C:\ProgramData\Microsoft\Windows Defender Advanced Threat Protection\Platform\Versions\10.8845.26090.1016-0\MsSense.exe"
+4624	unsecapp.exe	C:\Windows\system32\wbem\unsecapp.exe -Embedding
+5116	svchost.exe	C:\Windows\System32\svchost.exe -k LocalServiceNetworkRestricted -s RmSvc
+5368	svchost.exe	C:\Windows\System32\svchost.exe -k LocalSystemNetworkRestricted -p
+5900	AggregatorHost	AggregatorHost.exe
+5944	DefenderAiPlat	"C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\DefenderAiPlatformHost.exe" "SOFTWARE\Microsoft\Windows Defender\DsRoot\4.18.26100.4"
+5404	elastic-otel-c	"C:\Program Files\Elastic\Agent\data\elastic-agent-9.3.8-6fa41f\components\elastic-otel-collector.exe" filebeat -E setup.ilm.enabled=false -E setup.template.enabled=false -E management.enabled=true -E management.restart_on_output_change=true -E logging.level=info -E logging.to_stderr=true -E gc_percent=${FILEBEAT_GOGC:100} -E filebeat.config.modules.enabled=false -E logging.event_data.to_stderr=true -E logging.event_data.to_files=false -E http.enabled=true -E http.host=npipe:///PGwsYWcynGUYZEjD872Gs-npqbv-30jS.sock -E "path.data=C:\Program Files\Elastic\Agent\data\elastic-agent-9.3.8-6fa41f\run\log-default"
+5412	elastic-otel-c	"C:\Program Files\Elastic\Agent\data\elastic-agent-9.3.8-6fa41f\components\elastic-otel-collector.exe" filebeat -E setup.ilm.enabled=false -E setup.template.enabled=false -E management.enabled=true -E management.restart_on_output_change=true -E logging.level=info -E logging.to_stderr=true -E gc_percent=${FILEBEAT_GOGC:100} -E filebeat.config.modules.enabled=false -E logging.event_data.to_stderr=true -E logging.event_data.to_files=false -E http.enabled=true -E http.host=npipe:///ebvJ72JkKcLim6zl2Go79BFvDy6QqDTt.sock -E "path.data=C:\Program Files\Elastic\Agent\data\elastic-agent-9.3.8-6fa41f\run\winlog-default"
+6044	SenseTVM.exe	-
+3768	SenseNDR.exe	"C:\ProgramData\Microsoft\Windows Defender Advanced Threat Protection\Platform\Versions\10.8845.26090.1016-0\containment\SenseNdr.exe" -
+4312	conhost.exe	\??\C:\Windows\system32\conhost.exe 0x4
+4300	conhost.exe	\??\C:\Windows\system32\conhost.exe 0x4
+6460	elastic-otel-c	"C:\Program Files\Elastic\Agent\data\elastic-agent-9.3.8-6fa41f\components\elastic-otel-collector.exe" --supervised --supervised.monitoring.url=npipe:///ZaV_0OLb1vdHHFhzn0256b16Lra5CAQJ.sock --feature-gates=telemetry.newPipelineTelemetry --supervised.logging.level=info
+6468	conhost.exe	\??\C:\Windows\system32\conhost.exe 0x4
+6732	taskhostw.exe	taskhostw.exe GAEvents|$(Arg0)
+4304	svchost.exe	C:\Windows\System32\svchost.exe -k LocalServiceNoNetwork -p -s pla
+6636	AMAExtHealthMo	AMAExtHealthMonitor.exe Global\AMA-HealthMonitor-ShutdownEvent AzureMonitorAgent-ResetEvent enable
+6716	conhost.exe	\??\C:\Windows\system32\conhost.exe 0x4
+484	MetricsExtensi	Monitoring\Agent\Extensions\MetricsExtension\MetricsExtension.Native.exe -stopEvent AMA-MetricsExtension-ShutdownEvent -diagnosticsProvider 66470605-f1a0-11f1-9a8e-e4fade45b45c -EnableDcrManagedSources -ExecutionPriorityLevel 0 -OperationEnvironment AMA-Windows/1.47.1.0 -ManagedIdentity sai -Input etw -OtlpGrpcHost 127.0.0.1 -ConfigOverrides {\"enableInternalMetricsGigQosTarget\":false} 
+4364	conhost.exe	\??\C:\Windows\system32\conhost.exe 0x4
+7072	MonAgentLaunch	Monitoring\Agent\MonAgentLauncher.exe -useenv -ShutDownEvent AzureMonitorAgentExtension-ShutdownEventName -TotalShutDownEvent AzureMonitorAgentExtension-TotalShutdownEventName -StartEvent AzureMonitorAgentExtension-StartAgentEventName -StopEvent AzureMonitorAgentExtension-StopAgentEventName
+3672	MonAgentHost.e	 -LocalPath "C:\WindowsAzure\Resources\AMADataStore.fs01" -parent 7072 -mcsmode  -ShutDownEvent AzureMonitorAgentExtension-ShutdownEventName -TotalShutDownEvent AzureMonitorAgentExtension-TotalShutdownEventName -InitializedEvent AzureMonitorAgentExtension-StartAgentEventName
+4472	MonAgentManage	-serviceShutdown MonAgentShutdownEvent.3672 -parent 3672 -deploymentdir "C:\Packages\Plugins\Microsoft.Azure.Monitor.AzureMonitorWindowsAgent\1.47.1.0\Monitoring\Agent" -LocalPath "C:\WindowsAzure\Resources\AMADataStore.fs01" "-mcsmode" "-ShutDownEvent" "AzureMonitorAgentExtension-ShutdownEventName" "-TotalShutDownEvent" "AzureMonitorAgentExtension-TotalShutdownEventName" "-InitializedEvent" "AzureMonitorAgentExtension-StartAgentEventName" -LogPath "C:\WindowsAzure\Resources\AMADataStore.fs01\Configuration\MonAgentHost.3.log"
+2316	fluent-bit.exe	 --config="C:\WindowsAzure\Resources\AMADataStore.fs01\mcs/fluentbit/td-agent.conf"
+4232	MonAgentCore.e	  -deploymentdir "C:\Packages\Plugins\Microsoft.Azure.Monitor.AzureMonitorWindowsAgent\1.47.1.0\Monitoring\Agent" -LocalPath "C:\WindowsAzure\Resources\AMADataStore.fs01"  -mcsmode    -InitializedEvent "AzureMonitorAgentExtension-StartAgentEventName"  -managerver 1  -parent 4472 -ShutDownEvent AzureMonitorAgentExtension-ShutdownEventName3672 -TotalShutDownEvent AzureMonitorAgentExtension-TotalShutdownEventName3672 -ConfigFile "C:\WindowsAzure\Resources\AMADataStore.fs01\mcs\mcsconfig.latest.xml" 
+3288	svchost.exe	C:\Windows\system32\svchost.exe -k netsvcs -p -s TokenBroker
+4000	AzureADConnect	"C:\Program Files\Microsoft Azure AD Connect Agent Updater\AzureADConnectAgentUpdater.exe"
+3296	svchost.exe	C:\Windows\system32\svchost.exe -k LocalService -p -s CDPSvc
+5624	svchost.exe	C:\Windows\System32\svchost.exe -k LocalServiceNoNetwork -p -s DPS
+2572	msdtc.exe	C:\Windows\System32\msdtc.exe
+2088	svchost.exe	C:\Windows\system32\svchost.exe -k LocalSystemNetworkRestricted -p -s PcaSvc
+1948	svchost.exe	C:\Windows\system32\svchost.exe -k LocalSystemNetworkRestricted -p -s UALSVC
+2616	svchost.exe	C:\Windows\system32\svchost.exe -k netsvcs -p -s UsoSvc
+4436	Velociraptor.e	"C:\Program Files\Velociraptor\Velociraptor.exe"  --config "C:\Program Files\Velociraptor\/client.config.yaml" service run 
+1052	svchost.exe	C:\Windows\system32\svchost.exe -k netsvcsRedirectionGuard -p -s lfsvc
+4772	svchost.exe	C:\Windows\System32\svchost.exe -k LocalSystemNetworkRestricted -p -s DsSvc
+3248	ngentask.exe	-
+2772	ngentask.exe	-
+1412	ngentask.exe	-
+5612	ngentask.exe	-
+1864	svchost.exe	C:\Windows\System32\svchost.exe -k netsvcs -p
+6800	csrss.exe	%SystemRoot%\system32\csrss.exe ObjectDirectory=\Windows SharedSection=1024,20480,768 Windows=On SubSystemType=Windows ServerDll=basesrv,1 ServerDll=winsrv:UserServerDllInitialization,3 ServerDll=sxssrv,4 ProfileControl=Off MaxRequestThreads=16
+6380	winlogon.exe	winlogon.exe {F4201105-B40D-481F-B2CA-724908650000}
+7124	fontdrvhost.ex	"fontdrvhost.exe"
+6696	dwm.exe	"dwm.exe"
+5096	DefenderSessio	"C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\DefenderSessionHelper.exe"
+5604	rdpclip.exe	rdpclip
+5000	sihost.exe	sihost.exe
+3564	svchost.exe	C:\Windows\system32\svchost.exe -k UnistackSvcGroup -s CDPUserSvc
+7208	svchost.exe	C:\Windows\system32\svchost.exe -k UnistackSvcGroup -s WpnUserService
+7300	svchost.exe	C:\Windows\system32\svchost.exe -k osprivacy -p -s camsvc
+7388	taskhostw.exe	taskhostw.exe {222A245B-E637-4AE9-A93F-A59CA119A75E}
+7464	userinit.exe	-
+8164	explorer.exe	C:\Windows\Explorer.EXE
+7656	ShellHost.exe	"C:\Windows\System32\ShellHost.exe"
+8556	svchost.exe	C:\Windows\system32\svchost.exe -k netsvcs -p -s Appinfo
+8924	SearchHost.exe	"C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SearchHost.exe" -ServerName:CortanaUI.AppXstmwaab17q5s3y22tp6apqz7a45vwv65.mca
+8932	StartMenuExper	"C:\Windows\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\StartMenuExperienceHost.exe" -ServerName:FullTrustApp.AppXykjsye98af63ez2annt9djke8trg8stn.mca
+9072	RuntimeBroker.	C:\Windows\System32\RuntimeBroker.exe -Embedding
+9148	svchost.exe	C:\Windows\system32\svchost.exe -k UdkSvcGroup -s UdkUserSvc
+6300	ServerManager.	"C:\Windows\system32\ServerManager.exe" 
+9288	AzureArcSysTra	"C:\Windows\AzureArcSetup\Systray\AzureArcSysTray.exe" 
+9480	SecurityHealth	C:\Windows\system32\SecurityHealthService.exe
+9928	MicrosoftEdgeU	"C:\Program Files (x86)\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe" /c
+9600	svchost.exe	C:\Windows\system32\svchost.exe -k UnistackSvcGroup
+9612	svchost.exe	C:\Windows\system32\svchost.exe -k ClipboardSvcGroup -p -s cbdhsvc
+9508	LogonUI.exe	"LogonUI.exe" /flags:0x0 /state0:0xa3f42855 /state1:0x41c64e6d
+9976	svchost.exe	C:\Windows\System32\svchost.exe -k LocalService -p -s WdiServiceHost
+7740	svchost.exe	C:\Windows\System32\svchost.exe -k LocalService -p -s LicenseManager
+9984	AADConnectProv	"C:\Program Files\Microsoft Azure AD Connect Provisioning Agent\AADConnectProvisioningAgent.exe"
+3136	WaSecAgentProv	"C:\WindowsAzure\SecAgent\WaSecAgentProv.exe" -startPoll C:\WindowsAzure\Logs\ 168.63.129.16 5248000 3600000 21600000
+5172	conhost.exe	\??\C:\Windows\system32\conhost.exe 0x4
+4812	SenseIR.exe	"C:\ProgramData\Microsoft\Windows Defender Advanced Threat Protection\Platform\Versions\10.8845.26090.1016-0\SenseIR.exe" "OfflineSenseIR" "4544" "eyJDb21tYW5kSWQiOiIiLCJEb3dubG9hZEZpbGVBY3Rpb25Db25maWciOm51bGwsIkRvd25sb2FkVHJ1c3RlZENlcnRpZmljYXRlc0NoYWlucyI6bnVsbCwiRW5hYmxlU2xlZXBTdXNwZW5zaW9uIjowLCJNYXhXYWl0Rm9yTmV3QWN0aW9uc0luTXMiOjEyNjAwMDAsIk9yZ0lkIjoiIiwiUnVuUHNTY3JpcHRBY3Rpb25Db25maWciOnsiZW5hYmxlIjp0cnVlfSwiYWNjZXB0U2ltdWxhdG9yU2lnbmluZyI6MCwib2ZmbGluZUlyUGlwZUhhbmRsZSI6MzEwMH0="

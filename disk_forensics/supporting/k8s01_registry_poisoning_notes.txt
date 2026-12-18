@@ -1,0 +1,92 @@
+# k8s01 — registry image-poisoning evidence (osdisk-k8s01.vhd)
+
+Host: **k8s01** (10.10.3.10) — k3s **server / control-plane** node (Ubuntu 24.04 cloud image).
+It hosts the in-cluster Docker registry (`infra/registry` pod, v2.8.3, NodePort `30500`).
+Registry storage analysed: `/var/lib/mizan-registry/docker/registry/v2/`
+Registry access log: `/var/log/pods/infra_registry-*/registry/3.log` (+ `2.log`).
+
+## 1. Registry access log — the poisoning push (directly observed)
+
+Two clients appear in the log:
+- `10.42.1.0` — in-cluster client, UA **`curl/8.5.0`** → the attacker's toolkit (same curl UA as lnx01 `/tmp` scripts)
+- `10.42.0.1` — node's containerd, UA **`containerd/v2.3.7-k3s1`** → pull by the node
+
+Attacker `curl` interaction sequence (UTC, 2026-12-06), repository `mizan/settlement-engine`:
+
+| Time | Method URI | Result | Meaning |
+|---|---|---|---|
+| 19:16:30 | `GET /v2/`, `GET /v2/_catalog` | 200 | registry recon |
+| 19:18:35 | `GET /v2/mizan/mizanpay-api/manifests/2.3.1` | 404* | manifest enumeration (accept-header mismatch) |
+| 19:18:38 | `GET .../mizanpay-api/manifests/2.3.1` then blobs | 200 | image enumeration |
+| 19:21:25 | `GET .../settlement-engine/manifests/1.4.0` | 200 (1844) | pull clean manifest |
+| 19:21:29 | `GET .../settlement-engine/blobs/sha256:9d58a28b…`(1550) `…fac5df3b…`(7171) | 200 | pull clean config + settle.py layer |
+| 19:24–19:25 | `GET .../settlement-engine/manifests/1.4.0` + blobs `b8572dca`(15,478,432) `d3fac407`(31,858,760) | 200 | pull remaining clean layers |
+| 22:46–22:48 | tags/list + manifest + config re-reads | 200 | re-recon |
+| 23:01:22 | `GET .../settlement-engine/tags/list` | 200 | pre-push check |
+| **23:01:47** | `POST .../settlement-engine/blobs/uploads/` | 202 | **upload session #1 started** |
+| **23:02:30** | `POST .../blobs/uploads/` + `PUT` blob(bb6f8afa) | 202/… | upload session #2 |
+| 23:02:30 | `PUT .../settlement-engine/manifests/1.4.0` | **400** | rejected (OCI accept-header mismatch) |
+| **23:02:37** | `PUT` blob(90064830) then `PUT .../manifests/1.4.0` | **201** | **first poison accepted → revision `691d9673`** |
+| 23:29:33/23:31:31/23:31:50 | `GET` manifest + blob `46d26dd0` | 200 | attacker re-reads |
+| 23:32:22–23:35:19 | containerd `HEAD`/`GET` manifest `691d9673` + blob | 200 | **node pulls poison v1** |
+| **23:35:41** | `PUT` blob(8b21fe11) + `PUT .../manifests/1.4.0` | **201** | **revision `882258ca`** |
+| 23:35:50 | containerd `GET` `882258ca` + blobs | 200 | node pulls again |
+| **23:37:06-07** | `PUT` blobs(faf7ab9d, a4f35828) + `PUT .../manifests/1.4.0` | **201** | **revision `70c5ae13`** |
+| 23:37:14 | containerd `GET` `70c5ae13` + blobs | 200 | node pulls again |
+| **23:37:49** | `PUT` blob(5271be94) + `PUT` config(f76e3c3e) + `PUT .../manifests/1.4.0` | **201** | **final poison → revision `fb50e716`** |
+| 23:37:55 | containerd `GET` manifest `fb50e716` + config `f76e3c3e` + blob `ba890ce3` | 200 | **node pulls FINAL poison (HIJACK-MARKER-v2)** |
+| 23:38:45/56 | attacker `curl` re-reads manifest + blob `ba890ce3` | 200 | verification |
+
+*The 404 at 19:18:35 is the registry's OCI-vs-Docker accept-header behaviour, not an error of substance.
+`host=` alternates `10.10.3.11:30500` / `10.10.3.10:30500` (NodePort on both nodes) and
+`registry.corp.mizanchain.com:30500`.
+
+**Conclusion:** the tag `mizan/settlement-engine:1.4.0` was **overwritten four times** within the attack
+window (23:02 → 23:37Z); the cluster node pulled **every** revision, ending on the poisoned final one at
+23:37:55Z. No deletes were used — the poisoning is pure tag re-pointing.
+
+## 2. Registry storage — manifest/layer history (directly observed)
+
+Registry layout `repositories/mizan/settlement-engine/_manifests/revisions/sha256/` retains **5 revisions**:
+
+| Revision digest | Manifest size | Layers | Config | Note |
+|---|---|---|---|---|
+| `b86f828a2f409cf3f92bfed94fb19bf2f1c3189f905e39d7b3b3de629d3db8e7` | 1844 | 6 | `fac5df3b` (15-history, **no hijack**) | original **clean** image |
+| `691d9673446ccd9706c8ad8688bfa69fd309fe562d74e881764c9eca04303b97` | 1405 | 7 | `fac5df3b` | clean config + **bolted-on** layer `46d26dd0` (v1) |
+| `882258caf1399777163b80a02b462533e7fae62627107b4d4c6bb9080b714be1` | 1346 | 7 | `fac5df3b` | intermediate |
+| `70c5ae13a8e177aea6bb209da75419a7a49ab177c05f94fb3d964590d8945a06` | 1346 | 7 | `fac5df3b` | intermediate |
+| **`fb50e716b88a80b6f2eea7b3b35e9a3c1c5d6045fa9fa16631efb43e1b8740da`** | 1346 | 7 | **`f76e3c3e` (16-history, hijack entry)** | **current tag `1.4.0` → final poison (v2)** |
+
+`_manifests/tags/1.4.0/current/link` → `sha256:fb50e716…` (v2).
+Incomplete upload sessions retained: `_uploads/7d0d2ed8-…` (startedat `2026-12-06T23:01:47Z`) and
+`_uploads/bb6f8afa-…` (`2026-12-06T23:02:30Z`).
+
+### Config `f76e3c3e` (final poison) history — last entry is attacker
+```
+… 15  /bin/sh -c #(nop) CMD ["python", "/app/settle.py"]      empty_layer=True
+16  COPY app/settle.py # hijack v2 (marker+keys, 0644)        empty_layer None   <-- ATTACKER
+```
+Config `fac5df3b` (clean + intermediate revisions) has **no** entry 16 (15 history entries).
+
+### The injected layers (the payload)
+- **`46d26dd0…` (358 B)** — v1: `app/settle.py` = `HIJACK-MARKER-v1` script
+  (`print("HIJACK-MARKER-v1")`; dumps `/keys/*` base64, SA token, `dict(os.environ)`).
+- **`ba890ce3…` (426 B)** — v2: `app/settle.py` = `HIJACK-MARKER-v2` script
+  (`print("HIJACK-MARKER-v2")`; dumps `/keys/*` base64, `ENV` base64(`repr(os.environ)`),
+  SA-token base64, `DONE`). File mtime in layer: 2026-12-06 23:02, tar level 2026-12-06 23:37.
+- **Clean layer `9d58a28b…` (1550 B)** — original `app/settle.py` (2940 B); docstring describes the
+  Mizan Pay settlement engine (CronJob payments/settlement-engine; writes to
+  `\\fs01\Treasury\Settlements` as `MIZAN\svc_settle`; mounts `/keys/bank_sftp_ed25519`,
+  `/keys/payment_signing.pem`).
+
+The clean source is mirrored at `/opt/mizan-core/apps/settlement-engine/settle.py` (2940 B, 2026-12-05)
+with `Dockerfile` (`FROM python:3.12-slim`, `COPY settle.py /app/settle.py`, `USER 10001`).
+The CronJob descriptor `/opt/mizan-core/manifests/10-apps.yaml` sets `schedule: "15 * * * *"`
+(hourly at :15) and `image: registry.corp.mizanchain.com:30500/mizan/settlement-engine:1.4.0`
+→ matches the k8s02 pod logs (04:15/05:15/06:15Z) in `k8s02_settlement_hijack_redacted.txt`.
+
+## 3. Redaction
+No secret **values** are reproduced here. The config blobs contain only public base-image ENV
+(`GPG_KEY`, `PYTHON_SHA256`); the hijacked `settle.py` prints secrets at runtime (handled/redacted in
+the k8s02 write-up). `/root/handover/` holds `deployer.kubeconfig` and `k.haddad.kubeconfig`
+(identities only; **contents not reproduced**).

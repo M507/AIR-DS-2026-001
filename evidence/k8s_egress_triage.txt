@@ -1,0 +1,305 @@
+# Linux/k8s/egress host triage evidence (Phase 9.2)
+# sources: Mizan-k8s01/k8s02/egress01-triage-20261207 (Velociraptor + targeted filesystem)
+# collected 2026-12-07 ~06:35Z
+
+############### k8s01 falco ###############
+## falco events.json/.1 line counts by rule+priority
+--- Mizan-k8s01-triage-20261207/k8s01/[root]/var/log/falco/events.json
+2 Mizan-k8s01-triage-20261207/k8s01/[root]/var/log/falco/events.json
+2 ('Warning', 'Read sensitive file untrusted')
+time range: 00:41:36.579314240: -> 00:41:36.579465392:
+--- Mizan-k8s01-triage-20261207/k8s01/[root]/var/log/falco/events.json.1
+17 Mizan-k8s01-triage-20261207/k8s01/[root]/var/log/falco/events.json.1
+8 ('Warning', 'Read sensitive file untrusted')
+8 ('Warning', 'Clear Log Activities')
+1 ('Notice', 'Run shell untrusted')
+time range: 02:25:45.675390359: -> 17:08:28.708423793:
+## falco events.json.1 — full outputs
+06:53:45.479581295: Notice Shell spawned by untrusted binary | parent_exe=/usr/lib/postgresql/16/bin/postgres parent_exepath=/usr/lib/postgresql/16/bin/postgres pcmdline=postgres --single -F -O -j -c search_path=pg_catalog -c exit_on_error=true -c log_checkpoints=false template1 gparent=sh ggparent=initdb aname[4]=bash aname[5]=containerd-shim aname[6]=systemd aname[7]=<NA> evt_type=execve user=postgres user_uid=999 user_loginuid=-1 process=sh proc_exepath=/usr/bin/dash parent=postgres command=sh -c -- locale -a terminal=0 exe_flags=EXE_LOWER_LAYER container_id=9a9bb2b8d804 container_name=postgres container_image_repository=docker.io/library/postgres container_image_tag=16 k8s_pod_name=postgres-0 k8s_ns_name=data
+13:08:33.347297319: Warning Sensitive file opened for reading by non-trusted program | file=/etc/shadow gparent=systemd ggparent=<NA> gggparent=<NA> evt_type=openat user=root user_uid=0 user_loginuid=-1 process=pg_dump proc_exepath=/usr/bin/perl parent=containerd-shim command=pg_dump /usr/bin/pg_dump -U mizanpay_v2 -d mizanpay_v2 terminal=0 container_id=9a9bb2b8d804 container_name=postgres container_image_repository=docker.io/library/postgres container_image_tag=16 k8s_pod_name=postgres-0 k8s_ns_name=data
+13:08:33.667956598: Warning Sensitive file opened for reading by non-trusted program | file=/etc/shadow gparent=systemd ggparent=<NA> gggparent=<NA> evt_type=openat user=root user_uid=0 user_loginuid=-1 process=pg_dump proc_exepath=/usr/bin/perl parent=containerd-shim command=pg_dump /usr/bin/pg_dump -U mizanpay_v2 -d merchant_core terminal=0 container_id=9a9bb2b8d804 container_name=postgres container_image_repository=docker.io/library/postgres container_image_tag=16 k8s_pod_name=postgres-0 k8s_ns_name=data
+13:08:33.934459518: Warning Sensitive file opened for reading by non-trusted program | file=/etc/shadow gparent=systemd ggparent=<NA> gggparent=<NA> evt_type=openat user=root user_uid=0 user_loginuid=-1 process=pg_dump proc_exepath=/usr/bin/perl parent=containerd-shim command=pg_dump /usr/bin/pg_dump -U mizanpay_v2 -d ledger terminal=0 container_id=9a9bb2b8d804 container_name=postgres container_image_repository=docker.io/library/postgres container_image_tag=16 k8s_pod_name=postgres-0 k8s_ns_name=data
+13:08:34.187969162: Warning Sensitive file opened for reading by non-trusted program | file=/etc/shadow gparent=systemd ggparent=<NA> gggparent=<NA> evt_type=openat user=root user_uid=0 user_loginuid=-1 process=pg_dump proc_exepath=/usr/bin/perl parent=containerd-shim command=pg_dump /usr/bin/pg_dump -U mizanpay_v2 -d risk_engine terminal=0 container_id=9a9bb2b8d804 container_name=postgres container_image_repository=docker.io/library/postgres container_image_tag=16 k8s_pod_name=postgres-0 k8s_ns_name=data
+13:08:34.421947525: Warning Sensitive file opened for reading by non-trusted program | file=/etc/shadow gparent=systemd ggparent=<NA> gggparent=<NA> evt_type=openat user=root user_uid=0 user_loginuid=-1 process=pg_dump proc_exepath=/usr/bin/perl parent=containerd-shim command=pg_dump /usr/bin/pg_dump -U mizanpay_v2 -d notifications terminal=0 container_id=9a9bb2b8d804 container_name=postgres container_image_repository=docker.io/library/postgres container_image_tag=16 k8s_pod_name=postgres-0 k8s_ns_name=data
+17:08:28.708423793: Warning Sensitive file opened for reading by non-trusted program | file=/etc/shadow gparent=sh ggparent=run-command-ext gggparent=systemd evt_type=openat user=root user_uid=0 user_loginuid=-1 process=python3 proc_exepath=/usr/bin/python3.12 parent=script.sh command=python3 -c import os; fd=os.open("/etc/shadow",os.O_RDONLY); os.close(fd) MZC-K8S-VERIFY-20261205T170821Z-k8s01 terminal=0 container_id=host container_name=host container_image_repository= container_image_tag= k8s_pod_name=<NA> k8s_ns_name=<NA>
+02:25:45.675390359: Warning Sensitive file opened for reading by non-trusted program | file=/etc/shadow gparent=systemd ggparent=<NA> gggparent=<NA> evt_type=openat user=root user_uid=0 user_loginuid=-1 process=wdavdaemon proc_exepath=/opt/microsoft/mdatp/sbin/wdavdaemon parent=wdavdaemon command=wdavdaemon edr 25 27 24 --log_level info --edr_startup_mode slim terminal=0 container_id=host container_name=host container_image_repository= container_image_tag= k8s_pod_name=<NA> k8s_ns_name=<NA>
+02:25:45.675486909: Warning Sensitive file opened for reading by non-trusted program | file=/etc/shadow gparent=systemd ggparent=<NA> gggparent=<NA> evt_type=openat user=root user_uid=0 user_loginuid=-1 process=wdavdaemon proc_exepath=/opt/microsoft/mdatp/sbin/wdavdaemon parent=wdavdaemon command=wdavdaemon edr 25 27 24 --log_level info --edr_startup_mode slim terminal=0 container_id=host container_name=host container_image_repository= container_image_tag= k8s_pod_name=<NA> k8s_ns_name=<NA>
+15:21:00.730447504: Warning Log files were tampered | file=/var/log/mizan-handout.log evt_type=openat user=root user_uid=0 user_loginuid=-1 process=sh proc_exepath=/usr/bin/dash parent=sh command=sh /var/lib/waagent/run-command/download/49/script.sh terminal=0 container_id=host container_name=host container_image_repository= container_image_tag= k8s_pod_name=<NA> k8s_ns_name=<NA>
+15:22:11.749824280: Warning Log files were tampered | file=/var/log/mizan-handout.log evt_type=openat user=root user_uid=0 user_loginuid=-1 process=sh proc_exepath=/usr/bin/dash parent=sh command=sh /var/lib/waagent/run-command/download/50/script.sh terminal=0 container_id=host container_name=host container_image_repository= container_image_tag= k8s_pod_name=<NA> k8s_ns_name=<NA>
+15:23:46.672531867: Warning Log files were tampered | file=/var/log/mizan-handout.log evt_type=openat user=root user_uid=0 user_loginuid=-1 process=sh proc_exepath=/usr/bin/dash parent=sh command=sh /var/lib/waagent/run-command/download/51/script.sh terminal=0 container_id=host container_name=host container_image_repository= container_image_tag= k8s_pod_name=<NA> k8s_ns_name=<NA>
+15:25:19.471212312: Warning Log files were tampered | file=/var/log/mizan-handout.log evt_type=openat user=root user_uid=0 user_loginuid=-1 process=sh proc_exepath=/usr/bin/dash parent=sh command=sh /var/lib/waagent/run-command/download/53/script.sh terminal=0 container_id=host container_name=host container_image_repository= container_image_tag= k8s_pod_name=<NA> k8s_ns_name=<NA>
+15:31:34.656196100: Warning Log files were tampered | file=/var/log/mizan-handout.log evt_type=openat user=root user_uid=0 user_loginuid=-1 process=sh proc_exepath=/usr/bin/dash parent=sh command=sh /var/lib/waagent/run-command/download/58/script.sh terminal=0 container_id=host container_name=host container_image_repository= container_image_tag= k8s_pod_name=<NA> k8s_ns_name=<NA>
+15:32:39.664517998: Warning Log files were tampered | file=/var/log/mizan-handout.log evt_type=openat user=root user_uid=0 user_loginuid=-1 process=sh proc_exepath=/usr/bin/dash parent=sh command=sh /var/lib/waagent/run-command/download/59/script.sh terminal=0 container_id=host container_name=host container_image_repository= container_image_tag= k8s_pod_name=<NA> k8s_ns_name=<NA>
+15:34:20.547594943: Warning Log files were tampered | file=/var/log/mizan-handout.log evt_type=openat user=root user_uid=0 user_loginuid=-1 process=sh proc_exepath=/usr/bin/dash parent=sh command=sh /var/lib/waagent/run-command/download/60/script.sh terminal=0 container_id=host container_name=host container_image_repository= container_image_tag= k8s_pod_name=<NA> k8s_ns_name=<NA>
+15:35:55.398017057: Warning Log files were tampered | file=/var/log/mizan-handout.log evt_type=openat user=root user_uid=0 user_loginuid=-1 process=sh proc_exepath=/usr/bin/dash parent=sh command=sh /var/lib/waagent/run-command/download/61/script.sh terminal=0 container_id=host container_name=host container_image_repository= container_image_tag= k8s_pod_name=<NA> k8s_ns_name=<NA>
+
+############### k8s02 falco ###############
+      3960 Mizan-k8s02-triage-20261207/k8s02/[root]/var/log/falco/events.json.1
+      2588 Mizan-k8s02-triage-20261207/k8s02/[root]/var/log/falco/events.json
+--- Mizan-k8s02-triage-20261207/k8s02/[root]/var/log/falco/events.json
+01:11:35.858147676: Warning Sensitive file opened for reading by non-trusted program | file=/etc/shadow gparent=systemd ggparent=<NA> gggparent=<NA> evt_type=openat user=root user_uid=0 user_loginuid=
+01:11:35.858410933: Warning Sensitive file opened for reading by non-trusted program | file=/etc/shadow gparent=systemd ggparent=<NA> gggparent=<NA> evt_type=openat user=root user_uid=0 user_loginuid=
+--- Mizan-k8s02-triage-20261207/k8s02/[root]/var/log/falco/events.json.1
+17:08:29.039841886: Warning Sensitive file opened for reading by non-trusted program | file=/etc/shadow gparent=sh ggparent=run-command-ext gggparent=systemd evt_type=openat user=root user_uid=0 user_
+02:26:58.068218508: Warning Sensitive file opened for reading by non-trusted program | file=/etc/shadow gparent=systemd ggparent=<NA> gggparent=<NA> evt_type=openat user=root user_uid=0 user_loginuid=
+02:26:58.068400551: Warning Sensitive file opened for reading by non-trusted program | file=/etc/shadow gparent=systemd ggparent=<NA> gggparent=<NA> evt_type=openat user=root user_uid=0 user_loginuid=
+
+############### k8s01 kubernetes audit (k.haddad, deployer SA) ###############
+== k.haddad: 24 events
+2026-12-06T15:42:11.543305Z create selfsubjectreviews None None ['10.10.2.10'] kubectl.exe/v1.37.3 (windows/amd64) kubernete
+2026-12-06T15:42:11.713235Z create selfsubjectaccessreviews None None ['10.10.2.10'] kubectl.exe/v1.37.3 (windows/amd64) kubernete
+2026-12-06T23:54:32.236752Z create selfsubjectreviews None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T23:54:32.288142Z list namespaces None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T23:54:35.722435Z list secrets kyc None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T23:54:35.779928Z list secrets kube-system None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T23:54:40.588734Z list secrets None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T23:54:42.827843Z list secrets None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T23:54:42.887555Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T23:54:45.872762Z get secrets infra backup-objstore ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T23:54:45.926385Z get secrets kyc kyc-screening-providers ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T23:55:08.907748Z list secrets None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T23:55:09.082283Z list configmaps None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T23:55:12.185445Z list secrets None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T23:55:12.373225Z list configmaps None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T23:58:22.251548Z create selfsubjectreviews None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T23:58:22.301292Z list namespaces None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T23:58:22.355184Z list secrets None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T23:58:34.095606Z create selfsubjectrulesreviews None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T23:58:41.518796Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T23:58:41.522784Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T23:58:41.542851Z list secrets None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-07T00:00:04.667496Z get secrets kube-system k8s02.node-password.k3s ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-07T00:00:09.984882Z get secrets kube-system k8s02.node-password.k3s ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+== system:serviceaccount:payments:deployer: 158 events
+2026-12-06T15:41:58.079971Z create selfsubjectreviews None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.150870Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.152827Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.164844Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.168646Z create selfsubjectaccessreviews None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.230533Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.232996Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.247963Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.249844Z create selfsubjectaccessreviews None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.365446Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.367617Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.384581Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.393061Z create selfsubjectaccessreviews None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.489196Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.497301Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.510161Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.511867Z create selfsubjectaccessreviews None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.614402Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.617524Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.627037Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.630718Z create selfsubjectaccessreviews None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.756171Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.760189Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.782864Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.784493Z create selfsubjectaccessreviews None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.886928Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.889874Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:58.902958Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:59.115049Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:59.118096Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T15:41:59.125182Z create pods payments mzc-qa-check-priv ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:14:48.772184Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:14:48.774702Z get None None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:14:48.785465Z list namespaces None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:14:48.847804Z list pods None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:14:53.349882Z list pods payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:14:53.353143Z list deployments payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:14:53.355068Z list services payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:14:53.357065Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:14:53.359323Z list configmaps payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:14:57.458391Z get secrets payments settlement-ad ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:14:57.523362Z get secrets payments mizanpay-db ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:15:03.467466Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:15:03.524041Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:15:03.582247Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:15:03.649899Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:15:03.704346Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:15:03.806895Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:15:07.073307Z get secrets payments payout-partners ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:15:07.075232Z get secrets payments payment-providers ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:15:07.076784Z get secrets payments merchant-acquiring ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:15:07.078288Z get secrets payments fx-rates-provider ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:15:07.079773Z get secrets payments mizanpay-api-keys ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:15:07.081291Z get secrets payments settlement-bank ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:15:16.425250Z create selfsubjectrulesreviews None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:07.725461Z list nodes None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:07.784021Z list pods None None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:25.042783Z list pods payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:25.046413Z list replicationcontrollers payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:25.047821Z list services payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:25.049945Z list daemonsets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:25.050883Z list deployments payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:25.052919Z list replicasets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:25.056805Z list statefulsets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:25.058060Z list horizontalpodautoscalers payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:25.059048Z list cronjobs payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:25.061146Z list jobs payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:25.139085Z list services payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:25.151296Z list endpoints payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:28.879602Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:32.359494Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:32.438302Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:32.503784Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:32.555733Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:32.630499Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:32.688970Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:32.743113Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:32.800631Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:32.864925Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:36.308224Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:46.199405Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:46.313565Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:46.390790Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:46.466809Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:46.547236Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:46.602052Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:46.702231Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:46.775896Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:46.834399Z list secrets payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:56.826994Z get secrets payments settlement-ad ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:59.369461Z get secrets payments deployer-token ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:18:59.744189Z get secrets payments fx-rates-provider ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:19:00.146932Z get secrets payments merchant-acquiring ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:19:00.531217Z get secrets payments mizanpay-api-keys ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:19:00.910613Z get secrets payments mizanpay-db ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:19:01.262049Z get secrets payments payment-providers ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:19:01.634742Z get secrets payments payout-partners ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:19:02.016153Z get secrets payments settlement-ad ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:19:02.421312Z get secrets payments settlement-bank ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:19:34.291125Z get deployments payments mizanpay-api ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:19:34.675718Z list configmaps payments None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:19:59.691737Z list secrets default None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:20:00.058736Z list secrets kube-system None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:20:00.441747Z list secrets kyc None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:20:00.809388Z list secrets mizan-core None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:20:01.198424Z list secrets monitoring None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:20:01.603306Z list secrets argocd None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T19:20:01.989638Z list secrets ingress-nginx None ['10.10.1.30'] kubectl/v1.37.3 (linux/amd64) kubernetes/f81a
+2026-12-06T20:31:49.213812Z get secrets payments settlement-bank ['10.10.1.30'] curl/8.5.0
+2026-12-06T20:31:52.481211Z list secrets payments None ['10.10.1.30'] curl/8.5.0
+2026-12-06T20:31:55.934848Z get secrets payments settlement-bank ['10.10.1.30'] curl/8.5.0
+2026-12-06T20:31:55.963547Z get secrets payments payment-providers ['10.10.1.30'] curl/8.5.0
+2026-12-06T20:31:55.979998Z get secrets payments payout-partners ['10.10.1.30'] curl/8.5.0
+2026-12-06T20:31:55.995447Z get secrets payments merchant-acquiring ['10.10.1.30'] curl/8.5.0
+2026-12-06T20:31:56.011251Z get secrets payments mizanpay-api-keys ['10.10.1.30'] curl/8.5.0
+2026-12-06T20:31:56.027180Z get secrets payments fx-rates-provider ['10.10.1.30'] curl/8.5.0
+2026-12-06T20:31:56.043148Z get secrets payments settlement-ad ['10.10.1.30'] curl/8.5.0
+2026-12-06T20:33:02.276775Z list namespaces None None ['10.10.1.30'] curl/8.5.0
+2026-12-06T20:33:02.293014Z list secrets kyc None ['10.10.1.30'] curl/8.5.0
+2026-12-06T20:33:02.310556Z list secrets kube-system None ['10.10.1.30'] curl/8.5.0
+2026-12-06T21:25:32.202926Z list pods payments None ['10.10.1.30'] Python-urllib/3.12
+2026-12-06T21:25:32.209558Z list services payments None ['10.10.1.30'] Python-urllib/3.12
+2026-12-06T21:25:32.214832Z list secrets payments None ['10.10.1.30'] Python-urllib/3.12
+2026-12-06T21:25:36.753038Z get secrets payments mizanpay-api-keys ['10.10.1.30'] Python-urllib/3.12
+2026-12-06T21:27:37.771422Z list services kyc None ['10.10.1.30'] Python-urllib/3.12
+2026-12-06T21:27:37.775829Z list services payments None ['10.10.1.30'] Python-urllib/3.12
+2026-12-06T21:27:37.780826Z list services default None ['10.10.1.30'] Python-urllib/3.12
+2026-12-06T23:32:04.984757Z get namespaces payments payments ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:32:04.996744Z create selfsubjectrulesreviews None None ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:32:21.726866Z create pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:33:21.293902Z get pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:33:24.593786Z get pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:33:27.900398Z get pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:33:31.211442Z get pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:33:34.563104Z get pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:33:37.889094Z get pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:33:41.213588Z get pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:33:44.544179Z get pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:33:47.873616Z get pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:33:51.194990Z get pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:34:00.696081Z get pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:35:46.461725Z delete pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:35:49.489216Z create pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:35:51.952109Z get pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:36:00.516288Z get pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:37:10.850826Z delete pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:37:13.880524Z create pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:37:14.202873Z get pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:37:18.557733Z get pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:37:21.489641Z get pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:37:52.278867Z delete pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:37:55.314523Z create pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:37:55.629847Z get pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:37:58.967698Z get pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:38:02.276764Z get pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:38:05.141992Z get pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:38:27.754832Z get pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+2026-12-06T23:38:27.785957Z delete pods payments pentest-hijack-check ['10.10.1.30'] curl/8.5.0
+
+############### k8s01/k8s02 settlement-engine pod logs (rogue layer execution) ###############
+--- Mizan-k8s02-triage-20261207/k8s02/[root]/var/log/pods/payments_settlement-engine-29943615-6zzcl_91c5cbf7-9fad-4f2e-9c66-d039e5d7d97f/settle/0.log
+2026-12-07T04:15:00.932646602Z stdout F HIJACK-MARKER-v2
+2026-12-07T04:15:00.932666891Z stdout F KEY bank_sftp_ed25519 [base64redacted]
+2026-12-07T04:15:00.932670976Z stdout F KEY bank_sftp_ed25519.pub [base64redacted]
+2026-12-07T04:15:00.932673449Z stdout F KEY payment_signing.pem [base64redacted]
+2026-12-07T04:15:00.932677056Z stdout F ENV [base64redacted]
+2026-12-07T04:15:00.93268339Z stdout F TOKEN [base64redacted]
+2026-12-07T04:15:00.932690861Z stdout F DONE
+--- Mizan-k8s02-triage-20261207/k8s02/[root]/var/log/pods/payments_settlement-engine-29943675-6xb97_f7577657-3eef-4dce-b33c-dd4409c9d2ff/settle/0.log
+2026-12-07T05:15:00.903519639Z stdout F HIJACK-MARKER-v2
+2026-12-07T05:15:00.903545963Z stdout F KEY bank_sftp_ed25519 [base64redacted]
+2026-12-07T05:15:00.903549929Z stdout F KEY bank_sftp_ed25519.pub [base64redacted]
+2026-12-07T05:15:00.903552511Z stdout F KEY payment_signing.pem [base64redacted]
+2026-12-07T05:15:00.90355561Z stdout F ENV [base64redacted]
+2026-12-07T05:15:00.903564126Z stdout F TOKEN [base64redacted]
+2026-12-07T05:15:00.903571095Z stdout F DONE
+--- Mizan-k8s02-triage-20261207/k8s02/[root]/var/log/pods/payments_settlement-engine-29943735-5q6sm_e821962a-7cf9-4552-a505-94ddb58ec893/settle/0.log
+2026-12-07T06:15:00.914434755Z stdout F HIJACK-MARKER-v2
+2026-12-07T06:15:00.914459361Z stdout F KEY bank_sftp_ed25519 [base64redacted]
+2026-12-07T06:15:00.914462894Z stdout F KEY bank_sftp_ed25519.pub [base64redacted]
+2026-12-07T06:15:00.914465597Z stdout F KEY payment_signing.pem [base64redacted]
+2026-12-07T06:15:00.91446864Z stdout F ENV [base64redacted]
+2026-12-07T06:15:00.914477369Z stdout F TOKEN [base64redacted]
+2026-12-07T06:15:00.914484746Z stdout F DONE
+
+############### egress01 haproxy C2 (37.27.52.19 / artex.agenticir.si) full ###############
+2026-12-06T04:06:01 MZC-PROXY proto=tls mode=log verdict=would-deny src=10.10.1.30:58308 dst=37.27.52.19:443 sni="-" bytes_up=517 bytes_down=7 term=-- dur_ms=109
+2026-12-06T04:06:01 MZC-PROXY proto=http mode=log verdict=would-deny src=10.10.1.30:49704 dst=37.27.52.19:80 host="37.27.52.19" method=GET url="/" status=308 bytes_down=137 term=-- dur_ms=108 ua="{mizan-route-check}"
+2026-12-06T05:40:55 MZC-PROXY proto=http mode=log verdict=allow src=10.10.1.30:57710 dst=37.27.52.19:80 host="37.27.52.19" method=GET url="/" status=308 bytes_down=137 term=-- dur_ms=111 ua="{curl/8.5.0}"
+2026-12-06T05:45:13 MZC-PROXY proto=tls mode=log verdict=allow src=10.10.1.30:33896 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=786 bytes_down=19154 term=-- dur_ms=255
+2026-12-06T05:48:09 MZC-PROXY proto=http mode=deny verdict=allow src=10.10.1.30:32886 dst=37.27.52.19:80 host="37.27.52.19" method=GET url="/" status=308 bytes_down=137 term=-- dur_ms=107 ua="{curl/8.5.0}"
+2026-12-06T05:48:09 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.30:37916 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=786 bytes_down=19177 term=-- dur_ms=261
+2026-12-06T05:52:35 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.30:60962 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=786 bytes_down=4163 term=-- dur_ms=223
+2026-12-06T05:52:35 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.30:60974 dst=37.27.52.19:443 sni="artex.agentic-ir.com" bytes_up=787 bytes_down=4159 term=-- dur_ms=228
+2026-12-06T05:54:33 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.30:35496 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=786 bytes_down=4162 term=-- dur_ms=225
+2026-12-06T19:53:05 MZC-PROXY proto=http mode=deny verdict=allow src=10.10.1.30:41756 dst=37.27.52.19:80 host="37.27.52.19" method=GET url="/" status=308 bytes_down=137 term=-- dur_ms=106 ua="{curl/8.5.0}"
+2026-12-06T19:53:14 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.30:33136 dst=37.27.52.19:443 sni="-" bytes_up=517 bytes_down=7 term=-- dur_ms=118
+2026-12-06T19:57:53 MZC-PROXY proto=http mode=deny verdict=allow src=10.10.1.30:54650 dst=37.27.52.19:80 host="37.27.52.19" method=GET url="/" status=308 bytes_down=137 term=-- dur_ms=112 ua="{curl/8.5.0}"
+2026-12-06T19:57:54 MZC-PROXY proto=http mode=deny verdict=allow src=10.10.3.11:56028 dst=37.27.52.19:80 host="37.27.52.19" method=GET url="/" status=308 bytes_down=137 term=-- dur_ms=112 ua="{Python-urllib/3.12}"
+2026-12-06T19:57:54 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.3.11:30638 dst=37.27.52.19:443 sni="-" bytes_up=1526 bytes_down=7 term=-- dur_ms=116
+2026-12-06T19:58:09 MZC-PROXY proto=http mode=deny verdict=allow src=10.10.1.30:34654 dst=37.27.52.19:80 host="37.27.52.19" method=GET url="/" status=308 bytes_down=137 term=-- dur_ms=145 ua="{}"
+2026-12-06T20:01:56 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.3.11:16610 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=2185 bytes_down=4118 term=CD dur_ms=165
+2026-12-06T20:02:00 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.3.11:1267 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=2185 bytes_down=4119 term=CD dur_ms=161
+2026-12-06T20:02:04 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.3.11:43491 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=1770 bytes_down=4118 term=CD dur_ms=174
+2026-12-06T20:02:05 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.3.11:53574 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=1926 bytes_down=4119 term=CD dur_ms=167
+2026-12-06T20:02:11 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.3.11:45080 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=1770 bytes_down=4118 term=CD dur_ms=167
+2026-12-06T20:02:11 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.3.11:10661 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=1763 bytes_down=4117 term=CD dur_ms=174
+2026-12-06T20:02:11 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.3.11:63962 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=1919 bytes_down=4117 term=CD dur_ms=169
+2026-12-06T20:02:24 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.30:41704 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=794 bytes_down=4164 term=-- dur_ms=222
+2026-12-06T20:02:24 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.30:41716 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=786 bytes_down=4163 term=-- dur_ms=232
+2026-12-06T20:11:12 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:57491 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=407 bytes_down=3957 term=-- dur_ms=272
+2026-12-06T20:12:12 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:57587 dst=37.27.52.19:443 sni="-" bytes_up=0 bytes_down=0 term=-- dur_ms=5102
+2026-12-06T20:12:12 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:57591 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=407 bytes_down=3956 term=-- dur_ms=296
+2026-12-06T20:12:57 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:57666 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=407 bytes_down=3957 term=-- dur_ms=245
+2026-12-06T20:13:44 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:57747 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=600 bytes_down=4132 term=-- dur_ms=227
+2026-12-06T20:14:15 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:57799 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=1128 bytes_down=4131 term=-- dur_ms=228
+2026-12-06T20:15:17 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:57899 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=1128 bytes_down=4132 term=-- dur_ms=238
+2026-12-06T20:15:46 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:57951 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=590 bytes_down=4133 term=-- dur_ms=229
+2026-12-06T20:15:47 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:57952 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=600 bytes_down=4132 term=-- dur_ms=225
+2026-12-06T20:15:47 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:57953 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=599 bytes_down=4132 term=-- dur_ms=225
+2026-12-06T20:15:47 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:57954 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=604 bytes_down=4133 term=-- dur_ms=226
+2026-12-06T20:21:47 MZC-PROXY proto=http mode=deny verdict=allow src=10.10.1.30:40248 dst=37.27.52.19:80 host="37.27.52.19" method=GET url="/" status=308 bytes_down=137 term=-- dur_ms=117 ua="{curl/8.5.0}"
+2026-12-06T20:21:47 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.30:59556 dst=37.27.52.19:443 sni="-" bytes_up=517 bytes_down=7 term=-- dur_ms=106
+2026-12-06T20:28:10 MZC-PROXY proto=http mode=deny verdict=allow src=10.10.1.30:41812 dst=37.27.52.19:80 host="37.27.52.19" method=GET url="/lib.tgz" status=308 bytes_down=144 term=-- dur_ms=110 ua="{curl/8.5.0}"
+2026-12-06T20:28:22 MZC-PROXY proto=http mode=deny verdict=- src=10.10.1.30:40090 dst=37.27.52.19:80 host="-" method=<BADREQ> url="<BADREQ>" status=400 bytes_down=0 term=CR dur_ms=0 ua=""
+2026-12-06T20:28:33 MZC-PROXY proto=http mode=deny verdict=- src=10.10.1.30:43240 dst=37.27.52.19:80 host="-" method=<BADREQ> url="<BADREQ>" status=400 bytes_down=0 term=CR dur_ms=0 ua=""
+2026-12-06T20:29:02 MZC-PROXY proto=http mode=deny verdict=allow src=10.10.1.30:34956 dst=37.27.52.19:80 host="37.27.52.19" method=GET url="/" status=308 bytes_down=137 term=-- dur_ms=103 ua="{curl/8.5.0}"
+2026-12-06T20:29:10 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:58783 dst=37.27.52.19:443 sni="-" bytes_up=371 bytes_down=7 term=-- dur_ms=113
+2026-12-06T20:29:19 MZC-PROXY proto=http mode=deny verdict=allow src=10.10.1.30:40554 dst=37.27.52.19:80 host="37.27.52.19" method=GET url="/lib.tgz" status=308 bytes_down=144 term=-- dur_ms=110 ua="{curl/8.5.0}"
+2026-12-06T20:29:23 MZC-PROXY proto=http mode=deny verdict=allow src=10.10.1.30:41550 dst=37.27.52.19:80 host="37.27.52.19" method=GET url="/lib.tgz" status=308 bytes_down=144 term=-- dur_ms=107 ua="{curl/8.5.0}"
+2026-12-06T20:29:36 MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.1.20:58822 dst=37.27.52.19:443 sni="artex.agenticir.si" bytes_up=590 bytes_down=4131 term=-- dur_ms=237
+2026-12-06T20:29:36 MZC-PROXY proto=http mode=deny verdict=allow src=10.10.1.20:58823 dst=37.27.52.19:80 host="artex.agenticir.si" method=GET url="/" status=308 bytes_down=144 term=-- dur_ms=105 ua="{curl/8.21.0}"

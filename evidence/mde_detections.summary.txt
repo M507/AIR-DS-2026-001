@@ -1,0 +1,124 @@
+MDE unique detections in window 2026-12-06T18:00..2026-12-07T04:00: 239
+(scanned 322818 MDE docs)
+
+== by host ==
+    127 lnx01
+     48 web01.corp.mizanchain.com
+     30 dc01.corp.mizanchain.com
+     18 ws02.corp.mizanchain.com
+      8 ca01.corp.mizanchain.com
+      7 ws03.corp.mizanchain.com
+      1 ws04.corp.mizanchain.com
+
+== by message ==
+     45 Suspicious decoding of encoded content into script
+     22 Malicious credential theft tool execution detected
+     18 Suspicious script launched
+     12 Suspicious file dropped and launched
+     11 Suspicious shell command execution
+     10 Suspicious process collected data from local system
+      5 Remote exfiltration activity
+      5 Mimikatz credential theft tool
+      5 Suspicious behavior by cmd.exe was observed
+      5 Sensitive information theft activity via Security Account Manager
+      4 Executable permission added to file or directory
+      4 Suspicious file or content ingress
+      4 Active Directory Certificate Services attack tool activity
+      4 Possible theft of passwords and other sensitive web browser information
+      3 Suspicious Python command-line execution
+      3 Suspicious shell execution from database service
+      3 Potential human-operated malicious activity
+      3 Azure RunScript used to deploy malicious code
+      3 Suspicious access to LSASS service
+      3 Suspicious RunCommandExtension.exe behavior detected
+      3 An active 'Kekeo' malware was detected
+      3 Possible use of the Rubeus kerberoasting tool
+      3 'Kekeo' malware was detected and was active
+      2 Suspicious process executed by a network service
+      2 Suspicious file or information obfuscation detected
+      2 Obfuscation or deobfuscation activity
+      2 Process memory dump
+      2 A remote resource was accessed suspiciously
+      2 Suspicious credential dump from NTDS.dit
+      2 An active 'Kekeo' malware process was detected while executing
+      2 'Ravartar' malware was detected and was active
+      2 Pass-the-ticket attack
+      2 Reading files from volume shadow copies
+      1 Process launched in the background
+      1 Suspicious piped command launched
+      1 Suspicious communication with a remote target
+      1 Suspicious process launched by service
+      1 Enumeration of files with sensitive data
+      1 Suspicious access of sensitive files
+      1 Possible ongoing hands-on-keyboard activity (Cobalt Strike)
+      1 Suspicious IIS worker process behavior
+      1 Suspicious behavior by Web server process
+      1 Possible web shell file and post-exploitation activity
+      1 Possible web server post-exploitation activity
+      1 An active 'JuicyPotato' hacktool was detected
+      1 An active 'GodPotato' malware was detected
+      1 An active 'Godpotato' malware was detected
+      1 Known attack framework activity was observed
+      1 An active 'SpoofPrnt' hacktool was detected
+      1 An active 'EfsPotato' exploit malware was detected
+      1 An active 'GodPotato' malware process was detected while executing
+      1 An active 'Godpotato' malware process was detected while executing
+      1 An active 'JuicyPotato' hacktool process was detected while executing
+      1 'EfsPotato' exploit malware was detected and was active
+      1 An active 'SpoofPrnt' hacktool process was detected while executing
+      1 An active 'EfsPotato' exploit malware process was detected while executing
+      1 Sensitive data was extracted from registry
+      1 Sensitive information lookup
+      1 Ntdsutil collecting Active Directory information
+      1 Suspicious ADCS hack tool
+      1 Sensitive credential memory read
+      1 Suspicious LDAP query
+      1 AD reconnaissance activities
+      1 'Ravartar' malware was detected on a domain controller
+      1 'Mimikatz' malware was detected on a domain controller
+      1 An active 'Ravartar' malware was detected
+      1 An active 'Ravartar' malware process was detected while executing
+      1 A suspicious file was observed
+      1 Defender detection bypass
+      1 Indication of local security authority secrets theft
+      1 Credential Dumping Via Esentutl
+
+== by detectionStatus / entityType ==
+    152 ('Detected', 'Process')
+     44 ('Detected', 'File')
+     40 (None, 'User')
+      1 (None, 'Ip')
+      1 (None, 'Url')
+      1 (None, 'Process')
+
+== by MITRE ==
+     41 ('T1027',)
+     22 ('T1059', 'T1059.004', 'T1078', 'T1078.002', 'T1204')
+     22 ('T1003',)
+     20 ('Malware',)
+     10 ('T1078', 'T1078.001', 'T1078.003', 'T1105', 'T1204', 'T1204.002')
+      9 ('T1059', 'T1059.006', 'T1078', 'T1078.002', 'T1204')
+      7 ('T1005', 'T1083', 'T1119')
+      7 ('CredentialAccess',)
+      5 ('T1005', 'T1020', 'T1041', 'T1048', 'T1071', 'T1071.001', 'T1204.001', 'T1567', 'T1570')
+      5 ('T1059.003', 'T1218.014')
+      4 ('T1027', 'T1222', 'T1222.002')
+      4 ('T1222', 'T1222.002')
+      4 ('T1003.001', 'T1550.002')
+      4 ('T1003', 'T1005', 'T1119', 'T1217', 'T1539', 'T1550.004', 'T1552.001', 'T1555.003', 'T1555.004')
+      3 ('T1059', 'T1059.004', 'T1078', 'T1078.002', 'T1190', 'T1204', 'T1505')
+      3 ('T1005', 'T1083', 'T1119', 'T1559')
+      3 ('T1036.005',)
+      3 ('T1021', 'T1059.001')
+      3 ('Exploit',)
+      3 ('T1087', 'T1087.002')
+      3 ('T1558.003',)
+      3 ('T1003', 'T1003.002', 'T1003.005')
+      3 ('T1055', 'T1071', 'T1071.001', 'T1105', 'T1204.001', 'T1562.001')
+      2 ('T1059', 'T1059.004', 'T1078', 'T1078.002', 'T1190', 'T1204', 'T1505', 'T1505.003')
+      2 ('T1027', 'T1027.010', 'T1140')
+      2 ('T1027', 'T1027.009', 'T1078', 'T1078.001', 'T1078.003', 'T1105', 'T1204', 'T1204.002')
+      2 ('T1003', 'T1555')
+      2 ('T1049', 'T1080', 'T1135')
+      2 ('SuspiciousActivity',)
+      2 ('T1003.003',)

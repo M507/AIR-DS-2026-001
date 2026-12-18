@@ -1,0 +1,63 @@
+# k8s02 — poisoned `settlement-engine` pod output (REDACTED)
+# Source: /var/log/pods/payments_settlement-engine-*/settle/0.log and
+#         /var/log/containers/settlement-engine-*.log inside osdisk-k8s02.vhd
+# All values below are UNTRUSTED attacker data. ALL secret material is REDACTED —
+# only key NAMES / structure / timestamps are recorded here.
+
+## Pods (CronJob, hourly at :15)
+Three settlement-engine pods produced the same output on 2026-12-07:
+
+| Pod | Scheduled :15 (UTC) | Log mtime |
+|---|---|---|
+| settlement-engine-29943615-6zzcl | 2026-12-07T04:15:00Z | 04:15 |
+| settlement-engine-29943675-6xb97 | 2026-12-07T05:15:00Z | 05:15 |
+| settlement-engine-29943735-5q6sm | 2026-12-07T06:15:00Z | 06:15 |
+
+(The `<number>` = scheduled time in minutes since the Unix epoch: e.g.
+29943735*60 = 1,796,616,900 = 2026-12-07T04:15:00Z.)
+
+## Output structure (each run, ~4.8 KB)
+```
+stdout F HIJACK-MARKER-v2
+stdout F KEY bank_sftp_ed25519      <BASE64 OPENSSH PRIVATE KEY — REDACTED>
+stdout F KEY bank_sftp_ed25519.pub  <BASE64 ssh-ed25519 public key — REDACTED>
+stdout F KEY payment_signing.pem    <BASE64 EC PRIVATE KEY — REDACTED>
+stdout F ENV  <BASE64 python3 repr(environ({...})) — REDACTED>
+stdout F TOKEN <BASE64 Kubernetes ServiceAccount JWT — REDACTED>
+stdout F DONE
+```
+
+## Decoded ENV keys observed (non-secret values only)
+| Key | Value |
+|---|---|
+| HOSTNAME | settlement-engine-<suffix> |
+| LANG | C.UTF-8 |
+| PYTHON_VERSION | 3.12.16 |
+| BANK_SFTP_HOST | sftp.bank099.example |
+| BANK_SFTP_USER | mizanchain-settle |
+| SMB_USER | svc_settle |
+| SMB_DOMAIN | MIZAN |
+| SMB_SHARE | \\fs01.corp.mizanchain.com\Treasury\Settlements |
+| KUBERNETES_SERVICE_HOST / PORT | 10.43.0.1 : 443 (cluster svc CIDR gateway) |
+| MIZANPAY_API_SERVICE_HOST / PORT | 10.43.8.144 : 8443 |
+| GPG_KEY | <REDACTED, 40 chars> |
+| DATABASE_URL | <REDACTED, 102 chars — PostgreSQL DSN incl. credentials> |
+| SMB_PASSWORD | <REDACTED, 28 chars> |
+
+Keys observed in the ENV (values redacted): GPG_KEY, DATABASE_URL, SMB_PASSWORD.
+The `TOKEN` field is a Kubernetes ServiceAccount JWT (RS256, kid
+`fC5hhcLdvaxbDuZ7wb80GqTQDUh5ncU_VvvJx9wXDTY`, claims aud/exp/iat/iss/jti/nbf/sub +
+`kubernetes.io` serviceaccount namespace/name) — **value REDACTED**.
+
+## Assessment
+`HIJACK-MARKER-v2` is an **attacker-planted** banner emitted by the poisoned
+`settlement-engine:1.4.0` image (registry layer-history comment `# hijack layer
+(pentest)`). The image, on start, prints stolen private keys, the full process
+environment (DB DSN, SMB credential, bank SFTP account) and a Kubernetes
+ServiceAccount token to stdout. Recurring hourly → the tampered image is still
+serving in the cluster well after the 2026-12-06 attack window.
+
+## Cross-references
+- DF-16 / prior F22 (registry image poisoning of `settlement-engine:1.4.0`).
+- MF-06 (registry poisoning artefacts in Linux process memory).
+- NF-14 network correlation.

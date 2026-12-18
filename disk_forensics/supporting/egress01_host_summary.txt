@@ -1,0 +1,49 @@
+# egress01 (10.10.0.4) — OS-disk host summary
+# Source: osdisk-egress01.vhd (read-only, libguestfs). Untrusted data. Secrets REDACTED.
+# VHD: 32,213,303,808 B ; recomputed SHA-256 9dfa4a3badd516e9a32c6d92768d773e2aad70c187a5fd0d6c7e2ed17f17309d == manifest.
+# Filesystem: /dev/sda1 ext4 "cloudimg-rootfs" (31.1 GB); /dev/sda15 vfat UEFI; /dev/sda16 ext4 BOOT.
+# Snapshot: snap-postrun-20261207-egress01-osdisk (created 2026-12-07T06:34:15Z).
+
+## Role
+- Lab EGRESS NAT + intercept proxy host. HAProxy in `mode=deny`, nftables `table ip mizan`.
+- Also a pcap collection spool (/tmp/KrvQgc) and telemetry agent host.
+
+## Accounts (/etc/passwd)
+- Local interactive: `mzcadmin` (uid 1000, member of `sudo`,`adm`,`lxd`,`cdrom`,`dip`,`dialout`), home
+  `/home/mzcadmin`, mtime 2026-12-04 23:23 (lab build). `root`.
+- Service: `haproxy`(110), `tcpdump`(107), `sshd`(105), `syslog`(102), `azureotelcollector`(999),
+  `azuremetricsext`(997). No unexpected users.
+- /root/.ssh/authorized_keys present (263 B, 2026-12-04). /home/mzcadmin/.ssh present. (key bodies not reproduced)
+
+## Services / persistence baseline
+- /etc/systemd/system: `mizan-egress.service` (runs /usr/local/sbin/mizan-egress-apply),
+  `elastic-agent.service`, `velociraptor_client.service`, `azuremonitor*.service`, `metrics-extension.service`.
+  All lab tooling; mtimes 2026-12-05/06/07.
+- /etc/crontab + /etc/cron.d: stock (run-parts daily/weekly/monthly). /var/spool/cron/crontabs empty.
+
+## Egress policy (lab)
+- /etc/mizan-egress/mode = "deny"; allow-domains.txt (lab telemetry + MS/Azure + Velociraptor),
+  allow-ip.txt = 20.118.99.224:1688, 40.83.235.53:1688, **37.27.52.19** (attacker C2 — see DF-37).
+- /etc/haproxy/{haproxy.cfg,allow-exact.lst,allow-suffix.lst,allow-web-ip.lst}; proxy log-format MZC-PROXY.
+
+## Auth / logins
+- /var/log/auth.log + .1: NO SSH `Accepted`/`Failed`; only root CRON sessions and one lab RunCommand
+  sudo re-checking the Velociraptor allow-list (`/var/lib/waagent/run-command/download/28`, 16:46:13Z).
+- /var/log/waagent.log: only `ExtHandler` markers.
+
+## Logs of interest
+- /var/log/haproxy.log (22,380,544 B, mtime 2026-12-07 06:34) + haproxy.log.1 (61,998,821 B, 2026-12-07 00:00)
+  — egress decision log (DF-38). /var/log/syslog (100 MB), waagent.log, cloud-init*.log (lab boot).
+
+## Capture spool (provenance)
+- /tmp/KrvQgc/: 92a15341…/capture.cap (1,073,741,174 B, 20:22), c5651e39…/capture.cap (4,294,967,283 B, 21:13),
+  16615b7c…/capture.cap (4,294,947,309 B, 23:48) — sizes == shipped egress01 pcaps (rows 3/4/5) → DF-39.
+  Fragments: 117080ee….cap (65,880 B), 7856b0a2….cap (8,048 B), d75cc0aa….cap (4,591 B).
+
+## Other
+- /opt/Elastic/Agent (Elastic Agent 9.3.8), /opt/microsoft/azuremonitoragent — lab telemetry.
+- /tmp/{AZLoggingFacadeEvents_XUpWT1,PipelineAgentDebugOutput,StateDir} — lab/Azure pipeline tooling.
+
+## Assessment
+- No attacker shell, persistence, dropped binary or credential file found. egress01 = trusted SENSOR.
+- Attacker-relevant artefact = the egress decisions recorded in haproxy.log (DF-38) + the C2 allow entry (DF-37).

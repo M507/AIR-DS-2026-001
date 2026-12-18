@@ -1,0 +1,38 @@
+# Azure Logs - DNS + Traffic Analytics (Objective 10 exfil corroboration)
+# Sources: law-mizan-soc/DNSQueryLogs.jsonl ; ASimDnsActivityLogs.jsonl ; NTANetAnalytics.jsonl
+
+## DNSQueryLogs top 20 query names (attack window)
+  37713   global.prod.microsoftmetrics.com.
+  36854   appgwt.prod.microsoftmetrics.com.
+  10760   gsm2916791929eh.servicebus.windows.net.
+  10596   es.agentic-ir.com.
+  10017   gsm3324126937eh.servicebus.windows.net.
+  5245    gsm2916791929xt.blob.core.windows.net.
+  5178    gsm3324126937xt.blob.core.windows.net.
+  4919    gsm3383730996xt.blob.core.windows.net.
+  3336    gsm3383730996eh.servicebus.windows.net.
+  3302    swedencentral-hakeem.trafficmanager.net.
+  3213    md-prd-simcon-ip8.uaecentral.cloudapp.azure.com.
+  2826    sec-oi-ods.trafficmanager.net.
+  2820    e0169fcf-80cf-4e40-9669-84379db9dcc0.ods.opinsights.azure.com.
+  2516    appgwt-red.prod.microsoftmetrics.com.
+  2451    ipv4-sec-oi-ods-cses-c.swedencentral.cloudapp.azure.com.
+  2364    ipv4-sec-oi-ods-cses-b.swedencentral.cloudapp.azure.com.
+  2319    ipv4-sec-oi-ods-cses-d.swedencentral.cloudapp.azure.com.
+  2037    sfmc-amcs-prod-sec-0-handler.swedencentral.cloudapp.azure.com.
+  1850    www-www.bing.com.trafficmanager.net.
+  1373    appgwt-black.prod.microsoftmetrics.com.
+
+## NTANetAnalytics top 12 destination IPs by bytes src->dest (attack window)
+                   344557580625
+  10.10.3.11       461856848
+  10.10.1.20       332632039
+  10.10.1.10       253491223
+  10.10.4.4        37180644
+  10.10.3.10       21174031
+  10.10.4.5        19118667
+  10.10.1.30       18709198
+  10.10.1.15       16255760
+  10.10.1.25       364237
+  10.10.2.14       96652
+  10.10.2.11       69872

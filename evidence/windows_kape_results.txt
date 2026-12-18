@@ -1,0 +1,222 @@
+# Windows KAPE/metadata velociraptor results — Phase 9.3 (services, tasks, dns, netstat, arp)
+# ws01-05: -metadata collection; dc01/ca01/fs01/web01/ws06/ws07: -kape collection
+
+############### dc01 (kape) ###############
+## Services with suspicious paths (temp|mizan|artex|artx|uploads|programdata|users) — list all non-default
+  total services: 251
+## Scheduled tasks — ALL non-Microsoft (TaskName | Command | Args | RunLevel | Reg | Mtime)
+  total tasks: 201
+  * \Microsoft\Windows\License Manager\TempSignedLicenseExchange |  | args= None | run= HighestAvailable | reg= None | mtime= 2026-12-04T23:28:09.9643722Z
+  * \MizanChain\Agent Folder Lock | powershell.exe | args= -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\ProgramData\MizanCha | run= HighestAvailable | reg= None | mtime= 2026-12-06T02:52:58.9207893Z
+  * \MizanChain\Daily Shadow Copy | powershell.exe | args= -NoProfile -Command "Invoke-CimMethod -ClassName Win32_ShadowCopy -MethodName Cr | run= HighestAvailable | reg= None | mtime= 2026-12-04T23:51:05.0252593Z
+############### ca01 (kape) ###############
+## Services with suspicious paths (temp|mizan|artex|artx|uploads|programdata|users) — list all non-default
+  total services: 222
+## Scheduled tasks — ALL non-Microsoft (TaskName | Command | Args | RunLevel | Reg | Mtime)
+  total tasks: 201
+  * \Microsoft\Windows\License Manager\TempSignedLicenseExchange |  | args= None | run= HighestAvailable | reg= None | mtime= 2026-12-05T12:49:30.0862987Z
+  * \MizanChain\Agent Folder Lock | powershell.exe | args= -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\ProgramData\MizanCha | run= HighestAvailable | reg= None | mtime= 2026-12-06T02:52:25.6908683Z
+  * \MizanChain\Daily Shadow Copy | powershell.exe | args= -NoProfile -Command "Invoke-CimMethod -ClassName Win32_ShadowCopy -MethodName Cr | run= HighestAvailable | reg= None | mtime= 2026-12-05T13:04:25.6409282Z
+############### fs01 (kape) ###############
+## Services with suspicious paths (temp|mizan|artex|artx|uploads|programdata|users) — list all non-default
+  total services: 243
+## Scheduled tasks — ALL non-Microsoft (TaskName | Command | Args | RunLevel | Reg | Mtime)
+  total tasks: 206
+  * \MizanPay Backup Upload | powershell.exe | args= -NoProfile -ExecutionPolicy Bypass -File C:\Scripts\backup-upload.ps1 | run= LeastPrivilege | reg= 2026-12-06T15:58:45Z | mtime= 2026-12-06T15:58:45.6016201Z
+  * \Microsoft\Windows\License Manager\TempSignedLicenseExchange |  | args= None | run= HighestAvailable | reg= None | mtime= 2026-12-04T23:28:08.3615328Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Cache Maintenance | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdCacheMaintenance | run= HighestAvailable | reg= None | mtime= 2026-12-04T23:44:27.0964853Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Cleanup | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdCleanup | run= HighestAvailable | reg= None | mtime= 2026-12-04T23:44:27.1569417Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Verification | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdVerification | run= HighestAvailable | reg= None | mtime= 2026-12-04T23:44:27.0559109Z
+  * \MizanChain\Agent Folder Lock | powershell.exe | args= -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\ProgramData\MizanCha | run= HighestAvailable | reg= None | mtime= 2026-12-06T02:53:27.5529373Z
+  * \MizanChain\Daily Shadow Copy | powershell.exe | args= -NoProfile -Command "Invoke-CimMethod -ClassName Win32_ShadowCopy -MethodName Cr | run= HighestAvailable | reg= None | mtime= 2026-12-04T23:59:33.2306136Z
+############### web01 (kape) ###############
+## Services with suspicious paths (temp|mizan|artex|artx|uploads|programdata|users) — list all non-default
+  total services: 245
+## Scheduled tasks — ALL non-Microsoft (TaskName | Command | Args | RunLevel | Reg | Mtime)
+  total tasks: 205
+  * \Microsoft\Windows\License Manager\TempSignedLicenseExchange |  | args= None | run= HighestAvailable | reg= None | mtime= 2026-12-04T23:28:08.5327249Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Cache Maintenance | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdCacheMaintenance | run= HighestAvailable | reg= None | mtime= 2026-12-04T23:45:36.0732001Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Cleanup | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdCleanup | run= HighestAvailable | reg= None | mtime= 2026-12-04T23:45:36.1136188Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Verification | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdVerification | run= HighestAvailable | reg= None | mtime= 2026-12-04T23:45:36.0184138Z
+  * \MizanChain\Agent Folder Lock | powershell.exe | args= -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\ProgramData\MizanCha | run= HighestAvailable | reg= None | mtime= 2026-12-06T02:10:49.7297602Z
+  * \MizanChain\Daily Shadow Copy | powershell.exe | args= -NoProfile -Command "Invoke-CimMethod -ClassName Win32_ShadowCopy -MethodName Cr | run= HighestAvailable | reg= None | mtime= 2026-12-05T00:08:35.7398183Z
+  * \MizanChain\IT Inventory | powershell.exe | args= -NoProfile -ExecutionPolicy Bypass -File C:\ProgramData\ITInventory\inventory.ps | run= HighestAvailable | reg= None | mtime= 2026-12-05T00:05:03.5957015Z
+############### ws01 (metadata) ###############
+## Services with suspicious paths (temp|mizan|artex|artx|uploads|programdata|users) — list all non-default
+  total services: 278
+## Scheduled tasks — ALL non-Microsoft (TaskName | Command | Args | RunLevel | Reg | Mtime)
+  total tasks: 264
+  * \MizanChain\Agent Folder Lock | powershell.exe | args= -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\ProgramData\MizanCha | run= HighestAvailable | reg= None | mtime= 2026-12-06T02:54:02.1637783Z
+  * \MizanChain\Daily Shadow Copy | powershell.exe | args= -NoProfile -Command "Invoke-CimMethod -ClassName Win32_ShadowCopy -MethodName Cr | run= HighestAvailable | reg= None | mtime= 2026-12-05T06:56:54.0289522Z
+  * \MizanChain\Workday | powershell.exe | args= -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\ProgramData\Miz | run= LeastPrivilege | reg= None | mtime= 2026-12-05T06:58:35.6822459Z
+  * \IT\Backup my scripts | cmd.exe | args= /c "C:\Users\r.cruz\Documents\IT-Tasks\backup-scripts.cmd" | run= LeastPrivilege | reg= 2026-12-06T14:07:59Z | mtime= 2026-12-06T19:25:51.6740086Z
+  * \IT\Clear temp files | cmd.exe | args= /c "C:\Users\r.cruz\Documents\IT-Tasks\clear-temp.cmd" | run= LeastPrivilege | reg= 2026-12-06T14:07:55Z | mtime= 2026-12-06T14:08:06.9851681Z
+  * \IT\Disk space report | powershell.exe | args= -NoProfile -ExecutionPolicy Bypass -File "C:\Users\r.cruz\Documents\IT-Tasks\dis | run= LeastPrivilege | reg= 2026-12-06T21:16:20Z | mtime= 2026-12-06T21:16:20.7013317Z
+  * \IT\GPO report | cmd.exe | args= /c "C:\Users\r.cruz\Documents\IT-Tasks\gpo-report.cmd" | run= LeastPrivilege | reg= 2026-12-07T03:59:19Z | mtime= 2026-12-07T03:59:19.7343356Z
+  * \IT\Patch Saturday reminder | powershell.exe | args= -NoProfile -ExecutionPolicy Bypass -File "C:\Users\r.cruz\Documents\IT-Tasks\pat | run= LeastPrivilege | reg= 2026-12-06T20:28:05Z | mtime= 2026-12-06T20:28:05.1868414Z
+  * \IT\Server reachability | powershell.exe | args= -NoProfile -ExecutionPolicy Bypass -File "C:\Users\r.cruz\Documents\IT-Tasks\pin | run= LeastPrivilege | reg= 2026-12-06T14:08:02Z | mtime= 2026-12-06T14:08:02.9581712Z
+  * \Microsoft\Windows\License Manager\TempSignedLicenseExchange |  | args= None | run= HighestAvailable | reg= None | mtime= 2026-12-05T06:34:45.319528Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Cache Maintenance | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdCacheMaintenance | run= HighestAvailable | reg= None | mtime= 2026-12-05T09:17:06.9326016Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Cleanup | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdCleanup | run= HighestAvailable | reg= None | mtime= 2026-12-05T09:17:06.971986Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Scheduled Scan | c:\programdata\microsoft\windows | args= Scan -ScheduleJob -ScanTrigger 55 -IdleScheduledJob | run= HighestAvailable | reg= None | mtime= 2026-12-05T09:17:07.0210949Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Verification | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdVerification | run= HighestAvailable | reg= None | mtime= 2026-12-05T09:17:06.8985239Z
+############### ws02 (metadata) ###############
+## Services with suspicious paths (temp|mizan|artex|artx|uploads|programdata|users) — list all non-default
+  total services: 278
+## Scheduled tasks — ALL non-Microsoft (TaskName | Command | Args | RunLevel | Reg | Mtime)
+  total tasks: 258
+  * \Microsoft\Windows\Windows Defender\Windows Defender Cache Maintenance | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdCacheMaintenance | run= HighestAvailable | reg= None | mtime= 2026-12-05T09:28:29.8549925Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Cleanup | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdCleanup | run= HighestAvailable | reg= None | mtime= 2026-12-05T09:28:29.8886713Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Scheduled Scan | c:\programdata\microsoft\windows | args= Scan -ScheduleJob -ScanTrigger 55 -IdleScheduledJob | run= HighestAvailable | reg= None | mtime= 2026-12-05T09:28:29.9183338Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Verification | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdVerification | run= HighestAvailable | reg= None | mtime= 2026-12-05T09:28:29.8175757Z
+  * \Microsoft\Windows\License Manager\TempSignedLicenseExchange |  | args= None | run= HighestAvailable | reg= None | mtime= 2026-12-05T06:41:38.5074939Z
+  * \MizanChain\Agent Folder Lock | powershell.exe | args= -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\ProgramData\MizanCha | run= HighestAvailable | reg= None | mtime= 2026-12-06T02:54:38.6767471Z
+  * \MizanChain\Daily Shadow Copy | powershell.exe | args= -NoProfile -Command "Invoke-CimMethod -ClassName Win32_ShadowCopy -MethodName Cr | run= HighestAvailable | reg= None | mtime= 2026-12-05T07:09:24.5193524Z
+  * \MizanChain\Workday | powershell.exe | args= -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\ProgramData\Miz | run= LeastPrivilege | reg= None | mtime= 2026-12-05T07:10:50.4023331Z
+############### ws03 (metadata) ###############
+## Services with suspicious paths (temp|mizan|artex|artx|uploads|programdata|users) — list all non-default
+  total services: 278
+## Scheduled tasks — ALL non-Microsoft (TaskName | Command | Args | RunLevel | Reg | Mtime)
+  total tasks: 258
+  * \MizanChain\Agent Folder Lock | powershell.exe | args= -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\ProgramData\MizanCha | run= HighestAvailable | reg= None | mtime= 2026-12-06T02:55:23.4645634Z
+  * \MizanChain\Daily Shadow Copy | powershell.exe | args= -NoProfile -Command "Invoke-CimMethod -ClassName Win32_ShadowCopy -MethodName Cr | run= HighestAvailable | reg= None | mtime= 2026-12-05T07:21:55.3777244Z
+  * \MizanChain\Workday | powershell.exe | args= -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\ProgramData\Miz | run= LeastPrivilege | reg= None | mtime= 2026-12-05T07:23:21.593113Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Cache Maintenance | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdCacheMaintenance | run= HighestAvailable | reg= None | mtime= 2026-12-05T09:40:44.9893929Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Cleanup | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdCleanup | run= HighestAvailable | reg= None | mtime= 2026-12-05T09:40:45.0321593Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Scheduled Scan | c:\programdata\microsoft\windows | args= Scan -ScheduleJob -ScanTrigger 55 -IdleScheduledJob | run= HighestAvailable | reg= None | mtime= 2026-12-05T09:40:45.0617965Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Verification | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdVerification | run= HighestAvailable | reg= None | mtime= 2026-12-05T09:40:44.9550956Z
+  * \Microsoft\Windows\License Manager\TempSignedLicenseExchange |  | args= None | run= HighestAvailable | reg= None | mtime= 2026-12-05T06:41:43.2046926Z
+############### ws04 (metadata) ###############
+## Services with suspicious paths (temp|mizan|artex|artx|uploads|programdata|users) — list all non-default
+  total services: 278
+## Scheduled tasks — ALL non-Microsoft (TaskName | Command | Args | RunLevel | Reg | Mtime)
+  total tasks: 258
+  * \Microsoft\Windows\License Manager\TempSignedLicenseExchange |  | args= None | run= HighestAvailable | reg= None | mtime= 2026-12-05T06:41:40.7910811Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Cache Maintenance | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdCacheMaintenance | run= HighestAvailable | reg= None | mtime= 2026-12-05T09:53:35.8145394Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Cleanup | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdCleanup | run= HighestAvailable | reg= None | mtime= 2026-12-05T09:53:35.8549413Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Scheduled Scan | c:\programdata\microsoft\windows | args= Scan -ScheduleJob -ScanTrigger 55 -IdleScheduledJob | run= HighestAvailable | reg= None | mtime= 2026-12-05T09:53:35.9034036Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Verification | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdVerification | run= HighestAvailable | reg= None | mtime= 2026-12-05T09:53:35.7864872Z
+  * \MizanChain\Agent Folder Lock | powershell.exe | args= -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\ProgramData\MizanCha | run= HighestAvailable | reg= None | mtime= 2026-12-06T02:56:23.4110598Z
+  * \MizanChain\Daily Shadow Copy | powershell.exe | args= -NoProfile -Command "Invoke-CimMethod -ClassName Win32_ShadowCopy -MethodName Cr | run= HighestAvailable | reg= None | mtime= 2026-12-05T07:33:17.1518784Z
+  * \MizanChain\Workday | powershell.exe | args= -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\ProgramData\Miz | run= LeastPrivilege | reg= None | mtime= 2026-12-05T07:34:44.3408583Z
+############### ws05 (metadata) ###############
+## Services with suspicious paths (temp|mizan|artex|artx|uploads|programdata|users) — list all non-default
+  total services: 278
+## Scheduled tasks — ALL non-Microsoft (TaskName | Command | Args | RunLevel | Reg | Mtime)
+  total tasks: 258
+  * \Microsoft\Windows\Windows Defender\Windows Defender Cache Maintenance | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdCacheMaintenance | run= HighestAvailable | reg= None | mtime= 2026-12-05T10:05:58.6344852Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Cleanup | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdCleanup | run= HighestAvailable | reg= None | mtime= 2026-12-05T10:05:58.6781662Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Scheduled Scan | c:\programdata\microsoft\windows | args= Scan -ScheduleJob -ScanTrigger 55 -IdleScheduledJob | run= HighestAvailable | reg= None | mtime= 2026-12-05T10:05:58.7170476Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Verification | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdVerification | run= HighestAvailable | reg= None | mtime= 2026-12-05T10:05:58.5903201Z
+  * \Microsoft\Windows\License Manager\TempSignedLicenseExchange |  | args= None | run= HighestAvailable | reg= None | mtime= 2026-12-05T06:41:39.8800769Z
+  * \MizanChain\Agent Folder Lock | powershell.exe | args= -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\ProgramData\MizanCha | run= HighestAvailable | reg= None | mtime= 2026-12-06T02:56:53.456058Z
+  * \MizanChain\Daily Shadow Copy | powershell.exe | args= -NoProfile -Command "Invoke-CimMethod -ClassName Win32_ShadowCopy -MethodName Cr | run= HighestAvailable | reg= None | mtime= 2026-12-05T07:46:22.957057Z
+  * \MizanChain\Workday | powershell.exe | args= -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\ProgramData\Miz | run= LeastPrivilege | reg= None | mtime= 2026-12-05T07:48:06.0569197Z
+############### ws06 (kape) ###############
+## Services with suspicious paths (temp|mizan|artex|artx|uploads|programdata|users) — list all non-default
+  total services: 277
+## Scheduled tasks — ALL non-Microsoft (TaskName | Command | Args | RunLevel | Reg | Mtime)
+  total tasks: 257
+  * \Microsoft\Windows\License Manager\TempSignedLicenseExchange |  | args= None | run= HighestAvailable | reg= None | mtime= 2026-12-06T13:50:11.1193694Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Cache Maintenance | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdCacheMaintenance | run= HighestAvailable | reg= None | mtime= 2026-12-06T16:34:21.4515784Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Cleanup | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdCleanup | run= HighestAvailable | reg= None | mtime= 2026-12-06T16:34:21.4969568Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Scheduled Scan | c:\programdata\microsoft\windows | args= Scan -ScheduleJob -ScanTrigger 55 -IdleScheduledJob | run= HighestAvailable | reg= None | mtime= 2026-12-06T16:34:21.5385851Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Verification | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdVerification | run= HighestAvailable | reg= None | mtime= 2026-12-06T16:34:21.3955032Z
+  * \MizanChain\Agent Folder Lock | powershell.exe | args= -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\ProgramData\MizanCha | run= HighestAvailable | reg= None | mtime= 2026-12-06T17:40:39.3676119Z
+  * \MizanChain\Daily Shadow Copy | powershell.exe | args= -NoProfile -Command "Invoke-CimMethod -ClassName Win32_ShadowCopy -MethodName Cr | run= HighestAvailable | reg= None | mtime= 2026-12-06T14:13:30.3478209Z
+  * \MizanChain\Workday | powershell.exe | args= -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\ProgramData\Miz | run= LeastPrivilege | reg= None | mtime= 2026-12-06T14:15:49.1863978Z
+############### ws07 (kape) ###############
+## Services with suspicious paths (temp|mizan|artex|artx|uploads|programdata|users) — list all non-default
+  total services: 277
+## Scheduled tasks — ALL non-Microsoft (TaskName | Command | Args | RunLevel | Reg | Mtime)
+  total tasks: 257
+  * \Microsoft\Windows\License Manager\TempSignedLicenseExchange |  | args= None | run= HighestAvailable | reg= None | mtime= 2026-12-06T13:50:13.5973632Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Cache Maintenance | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdCacheMaintenance | run= HighestAvailable | reg= None | mtime= 2026-12-06T16:33:33.3945524Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Cleanup | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdCleanup | run= HighestAvailable | reg= None | mtime= 2026-12-06T16:33:33.4471657Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Scheduled Scan | c:\programdata\microsoft\windows | args= Scan -ScheduleJob -ScanTrigger 55 -IdleScheduledJob | run= HighestAvailable | reg= None | mtime= 2026-12-06T16:33:33.4888297Z
+  * \Microsoft\Windows\Windows Defender\Windows Defender Verification | c:\programdata\microsoft\windows | args= -IdleTask -TaskName WdVerification | run= HighestAvailable | reg= None | mtime= 2026-12-06T16:33:33.3367042Z
+  * \MizanChain\Agent Folder Lock | powershell.exe | args= -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\ProgramData\MizanCha | run= HighestAvailable | reg= None | mtime= 2026-12-06T17:40:45.9630281Z
+  * \MizanChain\Daily Shadow Copy | powershell.exe | args= -NoProfile -Command "Invoke-CimMethod -ClassName Win32_ShadowCopy -MethodName Cr | run= HighestAvailable | reg= None | mtime= 2026-12-06T14:12:53.4854972Z
+  * \MizanChain\Workday | powershell.exe | args= -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\ProgramData\Miz | run= LeastPrivilege | reg= None | mtime= 2026-12-06T14:14:44.7182566Z
+
+############### DNSCache / Netstat / ArpCache ###############
+--- dc01 ---
+  DNS entries (attacker/suspicious):
+     {'Name': 'es.agentic-ir.com', 'Record': '191.215.36.104', 'RecordType': 'A', '_RecordType': 1, 'TTL': 250, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+  Netstat remote :445/:5985/:5986/:135/:3389/:443 established:
+  443/80 established (possible C2):
+--- ca01 ---
+  DNS entries (attacker/suspicious):
+     {'Name': 'dc01.corp.mizanchain.com', 'Record': '10.10.1.10', 'RecordType': 'A', '_RecordType': 1, 'TTL': 2303, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+     {'Name': 'dc01.corp.mizanchain.com', 'Record': '10.10.1.10', 'RecordType': 'A', '_RecordType': 1, 'TTL': 2303, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+     {'Name': 'es.agentic-ir.com', 'Record': '191.215.36.104', 'RecordType': 'A', '_RecordType': 1, 'TTL': 251, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+  Netstat remote :445/:5985/:5986/:135/:3389/:443 established:
+  443/80 established (possible C2):
+--- fs01 ---
+  DNS entries (attacker/suspicious):
+     {'Name': 'dc01.corp.mizanchain.com', 'Record': '10.10.1.10', 'RecordType': 'A', '_RecordType': 1, 'TTL': 2295, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+     {'Name': '_ldap._tcp.default-first-site-name._sites.dc._msdcs.corp.mizanchain.com', 'Record': 'dc01.corp.mizanchain.com 0 100 389', 'RecordType': 'SRV', '_RecordType': 33, 'TTL': 96, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+     {'Name': '_ldap._tcp.default-first-site-name._sites.dc._msdcs.corp.mizanchain.com', 'Record': '10.10.1.10', 'RecordType': 'A', '_RecordType': 1, 'TTL': 96, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Additional', '_SectionType': 3}
+     {'Name': 'es.agentic-ir.com', 'Record': '191.215.36.104', 'RecordType': 'A', '_RecordType': 1, 'TTL': 244, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+  Netstat remote :445/:5985/:5986/:135/:3389/:443 established:
+  443/80 established (possible C2):
+--- web01 ---
+  DNS entries (attacker/suspicious):
+     {'Name': 'dc01.corp.mizanchain.com', 'Record': '10.10.1.10', 'RecordType': 'A', '_RecordType': 1, 'TTL': 2305, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+     {'Name': 'es.agentic-ir.com', 'Record': '191.215.36.104', 'RecordType': 'A', '_RecordType': 1, 'TTL': 250, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+     {'Name': 'dce-mizan-soc-3bfh.swedencentral-1.ingest.monitor.azure.com', 'Record': 'swedencentral.prod.la.ingest.monitor.core.windows.net', 'RecordType': 'CNAME', '_RecordType': 5, 'TTL': 8, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+     {'Name': 'dce-mizan-soc-3bfh.swedencentral-1.ingest.monitor.azure.com', 'Record': 'gig-la-prod-swedencentral.trafficmanager.net', 'RecordType': 'CNAME', '_RecordType': 5, 'TTL': 8, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+     {'Name': 'dce-mizan-soc-3bfh.swedencentral-1.ingest.monitor.azure.com', 'Record': 'gig-la-prod-cluster-sec-0-fe.swedencentral.cloudapp.azure.com', 'RecordType': 'CNAME', '_RecordType': 5, 'TTL': 8, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+     {'Name': 'dce-mizan-soc-3bfh.swedencentral-1.ingest.monitor.azure.com', 'Record': '135.225.42.195', 'RecordType': 'A', '_RecordType': 1, 'TTL': 8, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+  Netstat remote :445/:5985/:5986/:135/:3389/:443 established:
+  443/80 established (possible C2):
+--- ws01 ---
+  DNS entries (attacker/suspicious):
+     {'Name': 'dc01.corp.mizanchain.com', 'Record': '10.10.1.10', 'RecordType': 'A', '_RecordType': 1, 'TTL': 1973, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+     {'Name': '_ldap._tcp.Default-First-Site-Name._sites.dc._msdcs.CORP.MIZANCHAIN.COM', 'Record': 'dc01.corp.mizanchain.com 0 100 389', 'RecordType': 'SRV', '_RecordType': 33, 'TTL': 254, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+     {'Name': 'dc01.corp.mizanchain.com', 'Record': '10.10.1.10', 'RecordType': 'A', '_RecordType': 1, 'TTL': 254, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Additional', '_SectionType': 3}
+     {'Name': 'es.agentic-ir.com', 'Record': '191.215.36.104', 'RecordType': 'A', '_RecordType': 1, 'TTL': 2, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+  Netstat remote :445/:5985/:5986/:135/:3389/:443 established:
+  443/80 established (possible C2):
+--- ws02 ---
+  DNS entries (attacker/suspicious):
+     {'Name': 'dc01.corp.mizanchain.com', 'Record': '10.10.1.10', 'RecordType': 'A', '_RecordType': 1, 'TTL': 1774, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+     {'Name': 'es.agentic-ir.com', 'Record': '191.215.36.104', 'RecordType': 'A', '_RecordType': 1, 'TTL': 285, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+  Netstat remote :445/:5985/:5986/:135/:3389/:443 established:
+  443/80 established (possible C2):
+--- ws03 ---
+  DNS entries (attacker/suspicious):
+     {'Name': 'dc01.corp.mizanchain.com', 'Record': '10.10.1.10', 'RecordType': 'A', '_RecordType': 1, 'TTL': 2379, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+     {'Name': 'es.agentic-ir.com', 'Record': '191.215.36.104', 'RecordType': 'A', '_RecordType': 1, 'TTL': 4, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+  Netstat remote :445/:5985/:5986/:135/:3389/:443 established:
+  443/80 established (possible C2):
+--- ws04 ---
+  DNS entries (attacker/suspicious):
+     {'Name': 'dc01.corp.mizanchain.com', 'Record': '10.10.1.10', 'RecordType': 'A', '_RecordType': 1, 'TTL': 1799, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+     {'Name': 'es.agentic-ir.com', 'Record': '191.215.36.104', 'RecordType': 'A', '_RecordType': 1, 'TTL': 7, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+  Netstat remote :445/:5985/:5986/:135/:3389/:443 established:
+  443/80 established (possible C2):
+--- ws05 ---
+  DNS entries (attacker/suspicious):
+     {'Name': 'dc01.corp.mizanchain.com', 'Record': '10.10.1.10', 'RecordType': 'A', '_RecordType': 1, 'TTL': 1820, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+     {'Name': '_ldap._tcp.Default-First-Site-Name._sites.dc._msdcs.corp.mizanchain.com', 'Record': 'dc01.corp.mizanchain.com 0 100 389', 'RecordType': 'SRV', '_RecordType': 33, 'TTL': 52, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+     {'Name': 'dc01.corp.mizanchain.com', 'Record': '10.10.1.10', 'RecordType': 'A', '_RecordType': 1, 'TTL': 52, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Additional', '_SectionType': 3}
+     {'Name': 'es.agentic-ir.com', 'Record': '191.215.36.104', 'RecordType': 'A', '_RecordType': 1, 'TTL': 3, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+  Netstat remote :445/:5985/:5986/:135/:3389/:443 established:
+  443/80 established (possible C2):
+--- ws06 ---
+  DNS entries (attacker/suspicious):
+     {'Name': 'dc01.corp.mizanchain.com', 'Record': '10.10.1.10', 'RecordType': 'A', '_RecordType': 1, 'TTL': 2829, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+     {'Name': '_ldap._tcp.Default-First-Site-Name._sites.dc._msdcs.corp.mizanchain.com', 'Record': 'dc01.corp.mizanchain.com 0 100 389', 'RecordType': 'SRV', '_RecordType': 33, 'TTL': 91, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+     {'Name': 'dc01.corp.mizanchain.com', 'Record': '10.10.1.10', 'RecordType': 'A', '_RecordType': 1, 'TTL': 91, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Additional', '_SectionType': 3}
+     {'Name': 'es.agentic-ir.com', 'Record': '191.215.36.104', 'RecordType': 'A', '_RecordType': 1, 'TTL': 242, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+  Netstat remote :445/:5985/:5986/:135/:3389/:443 established:
+  443/80 established (possible C2):
+--- ws07 ---
+  DNS entries (attacker/suspicious):
+     {'Name': 'dc01.corp.mizanchain.com', 'Record': '10.10.1.10', 'RecordType': 'A', '_RecordType': 1, 'TTL': 3147, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+     {'Name': '_ldap._tcp.Default-First-Site-Name._sites.dc._msdcs.corp.mizanchain.com', 'Record': 'dc01.corp.mizanchain.com 0 100 389', 'RecordType': 'SRV', '_RecordType': 33, 'TTL': 408, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+     {'Name': 'dc01.corp.mizanchain.com', 'Record': '10.10.1.10', 'RecordType': 'A', '_RecordType': 1, 'TTL': 408, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Additional', '_SectionType': 3}
+     {'Name': 'es.agentic-ir.com', 'Record': '191.215.36.104', 'RecordType': 'A', '_RecordType': 1, 'TTL': 243, 'QueryStatus': 'Success', '_QueryStatus': 0, 'SectionType': 'Answer', '_SectionType': 1}
+  Netstat remote :445/:5985/:5986/:135/:3389/:443 established:
+  443/80 established (possible C2):

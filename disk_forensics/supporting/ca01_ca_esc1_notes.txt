@@ -1,0 +1,46 @@
+# ca01 — ADCS CA database (ESC1 issuance) notes
+# Source: osdisk-ca01.vhd, NTFS /dev/sda3, read-only via guestfish.
+#   C:\Windows\System32\CertLog\MizanChain-Root-CA.edb  (1,048,576 B, mtime 2026-12-06 18:09)
+#   C:\Windows\System32\CertLog\edb.log                 (1,048,576 B, mtime 2026-12-06 21:02)
+# The .edb is the Jet/ESE database for the enterprise CA "MizanChain-Root-CA" (CA host ca01).
+# Only non-secret structural/identifier strings are reproduced below (no keys, no credentials).
+
+## SHA-256 (computed, this phase)
+7b0016b6e1c1170927ec4e08452e987be3ff12cdc03c77c4bccd4797604859a8  MizanChain-Root-CA.edb
+e963a4b37245dd928cf00f894265a9464e1c8037e072790b16339572235a2a13  edb.log
+
+## CA identity (structural)
+- CA common name:            MizanChain-Root-CA
+- CA DNS name:               ca01.corp.mizanchain.com
+- CA host:                   ca01.corp.mizanchain.com (10.10.1.25)
+- CRL/AIA CDP + AIA LDAP objects under CN=Services,CN=Configuration,DC=corp,DC=mizanchain,DC=com
+- Table/index schema present: TemplateTable, RequestTable, $CertificateTemplate,
+  $CertificateTemplateIndex, $SerialNumber, $DistinguishedName, $SubjectKeyIdentifier,
+  NotBefore/NotAfter, $CertificateSerialNumberIndex2
+
+## Issuance record bearing the ESC1 UPN (strings of .edb + edb.log)
+- The string `adm.r.cruz@corp.mizanchain.com` appears in the request table region:
+    * MizanChain-Root-CA.edb : 3 occurrences
+    * edb.log                : 4 occurrences
+  Each occurrence sits adjacent to the CA's CDP/AIA LDAP references and to
+  `$DistinguishedName` / `$CertificateTemplate` schema strings — i.e. it is part of an issued
+  **certificate request row**, not an incidental filename.
+- Companion tool-side evidence (elsewhere in this investigation) shows the request was made with the
+  enrollee-supplied **UPN** via the `MizanVPNUser` template:
+    * web01 (DF-21 / NF-07): `Certify.exe … --template MizanVPNUser --upn adm.r.cruz@corp.mizanchain.com`
+    * dc01 memory (MF-16): `ARTEX-ESC1-DA`, `-PKINIT`, `-PKINIT-PROOF` markers
+- Scripts invoked on ca01 via Azure RunCommand open the CA context and reference
+  `\\dc01\C$\Windows\Temp\artex_esc1_ca.txt` (attacker-named marker file), e.g. RunCommand_24
+  (21:09:11Z) and the `job.ps1` wrapper — see `ca01_runcommand_playbook_redacted.txt`.
+
+## Interpretation (confidence: corroborated)
+The enterprise CA on ca01 **issued** the ESC1 certificate that lets the holder authenticate as
+`adm.r.cruz@corp.mizanchain.com`. The CA-side request-table rows (this file) **corroborate** the
+**tool-side** request recorded on web01 and the **ticket-side** use recorded on dc01/ca01.
+Column-level semantics (which exact ESE column holds the UPN vs. the requester DN) are **inference**;
+the UPN string's co-location with the request-table schema is **directly observed** in the raw bytes.
+
+## Not reproduced
+- No certificate private keys, no PKCS#12/PFX, no Kerberos key material, no credentials are reproduced.
+  `adm.r.cruz@corp.mizanchain.com` is a **username/UPN identifier** (already public in the domain), not a
+  secret.

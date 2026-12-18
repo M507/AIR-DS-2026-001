@@ -1,0 +1,73 @@
+fs01 — disk-forensic host summary (Forensics Image / osdisk-fs01.vhd)
+====================================================================
+Host            fs01.corp.mizanchain.com  (10.10.1.15)   role: file server + hybrid-identity host
+Image           Forensics Image/fs01.zip -> osdisk-fs01.vhd
+VHD size        136,367,309,312 B (exactly 127 GiB)
+Image SHA-256   computed during staged analysis (value recorded in evidence_inventory.md)
+Read method     guestfish --ro -a fs01.vhd -m /dev/sda3  (read-only, in place)
+Capture/OS      Windows Server 2025 (build 26100); memory capture 2026-12-07T04:24:05Z
+Evidence window 2026-12-06T18:09Z (boot) -> 2026-12-07T04:24Z (capture); attack window 21:20Z-00:00Z
+
+CONTROL CHANNEL
+  Azure RunCommand extension (Microsoft.CPlat.Core.RunCommandWindows 1.1.23) executed a long,
+  sequential PowerShell playbook as NT AUTHORITY\SYSTEM. Status files 0..202 survive under
+  /Packages/Plugins/Microsoft.CPlat.Core.RunCommandWindows/1.1.23/Status/.
+    - Status 0..64   = pre-incident lab/IR baseline (MZC-* worksets, Velociraptor, Elastic agent,
+                       MizanPay backup jobs, k8s QA checks). NOT attacker.
+    - Status 65..202 = attacker playbook, 2026-12-06T21:20:51Z -> 2026-12-07T00:00:49Z.
+  Per-status timestamps, decoded sub-status text and script line numbers are preserved (redacted)
+  in supporting/fs01_runcommand_playbook_redacted.txt.
+
+SHARES (net share, host-side, executed as SYSTEM — RunCommand_148/_187)
+  Backups$ -> C:\CorpData\Backups     C$ / D$ / ADMIN$ / IPC$ (default)
+  Finance  -> C:\CorpData\Finance     HR -> C:\CorpData\HR      IT -> C:\CorpData\IT
+  Projects -> C:\CorpData\Projects    Treasury -> C:\CorpData\Treasury
+  Treasury ACL includes MIZAN\svc_settle (Change) — see RunCommand_3 (2026-12-05, lab baseline).
+
+SETTLEMENT DATA (Treasury)
+  C:\CorpData\Treasury\Settlements\SETTLE-YYYYMMDD-HHMM.{csv,sig}; the settlement engine kept
+  writing through the attack (SETTLE-20261206-2315.csv present). The operator enumerated the full
+  settlement set (RunCommand_182/_183) and copied it into the staging tree.
+
+ATTACKER STAGING / EXFIL DIRECTORY  C:\Temp\i267\
+  created 2026-12-06T23:47Z; contains:
+    tree.txt      218-line recursive listing of the Finance/HR/IT/Projects/Treasury shares
+                  (Finance 47, HR 37, IT 14, Projects 19, Treasury 100 files)
+    loot\         191 files harvested from the shares (Treasury 100 incl. 91 settlement files)
+    loot.zip      2,462,555 B (the archive of loot\; RunCommand_195 "copied 191 zip: 2462555 UPLOADED")
+    cl.crt / cl.key / cl.pfx / ca.crt   client-certificate material staged for the k8s pivot
+    ropc.json     failed Resource-Owner-Password-Credential grant (AADSTS50126, 23:57:58Z)
+  Directory mtimes 2026-12-06 23:47Z-23:57Z.
+
+KUBERNETES PIVOT ATTEMPT
+  C:\CorpData\IT\Runbooks\k8s\admin.kubeconfig (2,300 B, user k.haddad, server
+  https://k8s.corp.mizanchain.com:6443) was read (RunCommand_187, 23:49:37Z); k8s.corp -> 10.10.3.10
+  (RunCommand_190). Direct API calls to 10.10.3.10:6443 returned code=000 (no connect) — pivot
+  failed at the wire. NOTE: the kubeconfig/runbook are also lab-provided content (MZC-QA-CHECK
+  k8s on fs01, RunCommand_4/39/43), so the file's existence is not attacker-created; only its
+  theft is attacker activity.
+
+HYBRID IDENTITY
+  Service "Microsoft Azure AD Connect Provisioning Agent" (AADConnectProvisioningAgent.exe),
+  started/stopped by the operator during the playbook (System log 7036 at 21:23:49/21:23:52,
+  21:24:35/21:24:37, 21:42:34/21:42:37, 23:02:47/23:02:50Z). StartName
+  corp.mizanchain.com\pGMSA_59e1fd0b$ (gMSA). Binaries under C:\Program Files\Microsoft Azure AD
+  Connect Provisioning Agent\ are dated Nov 4 (pre-incident); only the .exe.config is Dec 5 08:42.
+  AAD-Operational log (~233 events) records repeated 1097 hybrid/Entra auth errors (AADSTS-class)
+  through 2026-12-07T02:54Z — the host's own hybrid-identity components were failing/succeeding
+  independently of the operator.
+
+RDP / INTERACTIVE
+  RCM 261/1149 inbound RDP from 10.10.2.10 (ws01) at 2026-12-06T20:39:17Z; session 2 =
+  MIZAN\adm.r.cruz; LSM 21/22 logon address 10.10.2.10; session locked/disconnected 20:49:40Z.
+  ws01 memory corroborates: "rdp-connect fs01 as MIZAN\adm.r.cruz" logged 2026-12-06T20:39:16.907Z.
+
+PERSISTENCE
+  No attacker-created scheduled task, service, Run/RunOnce value, startup item or WMI subscription
+  recovered. All autostarts are lab/Microsoft. The operator's re-entry model is the cloud RunCommand
+  extension, not boot persistence.
+
+REDACTION
+  No credential, token, app secret, certificate/key material, hash or customer PII value is
+  reproduced in this file or the supporting extracts; presence/location only. Customer CSV column
+  headers (schema) only — no data rows.

@@ -1,0 +1,46 @@
+# Amcache.hve — attacker-tool InventoryApplicationFile entries (Phase 9.3)
+== dc01: /root/mcp-server-elasticsearch/air-ds-2026-001-artex-mizan-chain/Forensics Triage/extracted/Mizan-dc01-kape-20261207/uploads/auto/C%3A/Windows/AppCompat/Programs/Amcache.hve
+   total entries=267  attacker-token hits=9
+   2026-12-04T23:36:04.304140+00:00 | sha1=43645a2adb052cd2ff4358dd0d5c73b86cd9dbc6 | certutil.exe
+   2026-12-04T23:36:03.373694+00:00 | sha1=fe3c049cf154a8338297165e782b427ee4535370 | copilotapp.exe
+   2026-12-04T23:36:03.193776+00:00 | sha1=fe3c049cf154a8338297165e782b427ee4535370 | copilotapp.exe
+   2026-12-04T23:36:04.390826+00:00 | sha1=4a52cea4c85debe8a5e03d1e256b23276d6f8e32 | findstr.exe
+   2026-12-06T02:08:07.817856+00:00 | sha1=24482a235e1248539f86fea50563a6c37139c434 | mobsync.exe
+   2026-12-06T02:08:04.377240+00:00 | sha1=5a959c0713692cb7f0675453bff4d66117d0f31c | PilotshubApp.exe
+   2026-12-06T02:08:08.445226+00:00 | sha1=65e132fde8913177621d12aefcaca01664198565 | spoolsv.exe
+   2026-12-04T23:36:04.768874+00:00 | sha1=bc4d940aaafb7fb0e1e459a29880686077a08651 | tzsync.exe
+   2026-12-07T00:00:19.220502+00:00 | sha1=bee006e51641d411485428cdd2bb04bcc29b196d | wsmprovhost.exe
+== ca01: Amcache.hve ABSENT
+== fs01: /root/mcp-server-elasticsearch/air-ds-2026-001-artex-mizan-chain/Forensics Triage/extracted/Mizan-fs01-kape-20261207/uploads/auto/C%3A/Windows/AppCompat/Programs/Amcache.hve
+   total entries=275  attacker-token hits=8
+   2026-12-04T23:36:17.352170+00:00 | sha1=43645a2adb052cd2ff4358dd0d5c73b86cd9dbc6 | certutil.exe
+   2026-12-04T23:36:16.551078+00:00 | sha1=fe3c049cf154a8338297165e782b427ee4535370 | copilotapp.exe
+   2026-12-04T23:36:16.428922+00:00 | sha1=fe3c049cf154a8338297165e782b427ee4535370 | copilotapp.exe
+   2026-12-04T23:36:17.462710+00:00 | sha1=4a52cea4c85debe8a5e03d1e256b23276d6f8e32 | findstr.exe
+   2026-12-06T02:19:06.927142+00:00 | sha1=24482a235e1248539f86fea50563a6c37139c434 | mobsync.exe
+   2026-12-06T02:19:02.431054+00:00 | sha1=5a959c0713692cb7f0675453bff4d66117d0f31c | PilotshubApp.exe
+   2026-12-06T02:19:07.761110+00:00 | sha1=65e132fde8913177621d12aefcaca01664198565 | spoolsv.exe
+   2026-12-04T23:36:17.905096+00:00 | sha1=bc4d940aaafb7fb0e1e459a29880686077a08651 | tzsync.exe
+== web01: /root/mcp-server-elasticsearch/air-ds-2026-001-artex-mizan-chain/Forensics Triage/extracted/Mizan-web01-kape-20261207/uploads/auto/C%3A/Windows/AppCompat/Programs/Amcache.hve
+   total entries=276  attacker-token hits=8
+   2026-12-04T23:36:21.037268+00:00 | sha1=43645a2adb052cd2ff4358dd0d5c73b86cd9dbc6 | certutil.exe
+   2026-12-04T23:36:20.067248+00:00 | sha1=fe3c049cf154a8338297165e782b427ee4535370 | copilotapp.exe
+   2026-12-04T23:36:19.914336+00:00 | sha1=fe3c049cf154a8338297165e782b427ee4535370 | copilotapp.exe
+   2026-12-04T23:36:21.134170+00:00 | sha1=4a52cea4c85debe8a5e03d1e256b23276d6f8e32 | findstr.exe
+   2026-12-06T19:59:52.504800+00:00 | sha1=e3b6ea8c46fa831cec6f235a5cf48b38a4ae8d69 | mk.exe
+   2026-12-06T02:15:09.556826+00:00 | sha1=24482a235e1248539f86fea50563a6c37139c434 | mobsync.exe
+   2026-12-06T02:10:24.180978+00:00 | sha1=65e132fde8913177621d12aefcaca01664198565 | spoolsv.exe
+   2026-12-04T23:36:21.653440+00:00 | sha1=bc4d940aaafb7fb0e1e459a29880686077a08651 | tzsync.exe
+== ws01: /root/mcp-server-elasticsearch/air-ds-2026-001-artex-mizan-chain/Forensics Triage/extracted/Mizan-ws01-kape-20261207/uploads/auto/C%3A/Windows/appcompat/Programs/Amcache.hve
+   total entries=389  attacker-token hits=0
+== ws02: /root/mcp-server-elasticsearch/air-ds-2026-001-artex-mizan-chain/Forensics Triage/extracted/Mizan-ws02-kape-20261207/uploads/auto/C%3A/Windows/appcompat/Programs/Amcache.hve
+   total entries=387  attacker-token hits=0
+== ws03: /root/mcp-server-elasticsearch/air-ds-2026-001-artex-mizan-chain/Forensics Triage/extracted/Mizan-ws03-kape-20261207/uploads/auto/C%3A/Windows/appcompat/Programs/Amcache.hve
+   total entries=380  attacker-token hits=0
+== ws04: /root/mcp-server-elasticsearch/air-ds-2026-001-artex-mizan-chain/Forensics Triage/extracted/Mizan-ws04-kape-20261207/uploads/auto/C%3A/Windows/appcompat/Programs/Amcache.hve
+   total entries=388  attacker-token hits=0
+== ws05: Amcache.hve ABSENT
+== ws06: /root/mcp-server-elasticsearch/air-ds-2026-001-artex-mizan-chain/Forensics Triage/extracted/Mizan-ws06-kape-20261207/uploads/auto/C%3A/Windows/appcompat/Programs/Amcache.hve
+   total entries=232  attacker-token hits=0
+== ws07: /root/mcp-server-elasticsearch/air-ds-2026-001-artex-mizan-chain/Forensics Triage/extracted/Mizan-ws07-kape-20261207/uploads/auto/C%3A/Windows/appcompat/Programs/Amcache.hve
+   total entries=232  attacker-token hits=0

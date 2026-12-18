@@ -1,0 +1,139 @@
+// G02 — Investigation Timeline — AIR-DS-2026-001 (ARTEX vs Mizan Chain)
+// Engine: dot (rankdir=TB). A vertical chronological spine grouped into phase clusters.
+// Sources: IR_Report.md §6 (T-001..T-085) + §6.1 (T-086..T-106), timeline.md.
+// All timestamps UTC. Node colour encodes host/source; node text carries the T-id. No secret values.
+digraph investigation_timeline {
+  graph [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD ALIGN="LEFT"><FONT FACE="DejaVu Sans" POINT-SIZE="15" COLOR="#FFFFFF"><B>INVESTIGATION GRAPH &#183; FIG 02</B></FONT></TD><TD ALIGN="RIGHT"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="11" COLOR="#4ADE80">● VERIFIED</FONT></TD></TR><TR><TD ALIGN="LEFT" COLSPAN="2"><FONT FACE="DejaVu Sans" POINT-SIZE="12" COLOR="#FFFFFF">Investigation Timeline (UTC): chronological reconstruction with cross-host relationships</FONT></TD></TR><TR><TD ALIGN="LEFT" COLSPAN="2"><FONT FACE="DejaVu Sans" POINT-SIZE="10" COLOR="#CFCFCF">Chronological spine, top→bottom (rows = the report's master-timeline events, T-nnn). Green = verified progression path; dashed grey = cross-host relationship (temporal, not causal).</FONT></TD></TR><TR><TD ALIGN="LEFT" COLSPAN="2"><FONT FACE="DejaVu Sans Mono" POINT-SIZE="10" COLOR="#4ADE80">50 entities · 17 relationships · 8 verified paths</FONT></TD></TR></TABLE>>, labelloc="t", labeljust="l", fontname="DejaVu Sans", fontcolor="#FFFFFF", bgcolor="#111111", margin=0.2, pad=0.2, rankdir=TB, compound=true, splines=spline, nodesep=0.6, ranksep=0.6];
+  node [fontname="DejaVu Sans", fontsize=11, style="filled,rounded", fillcolor="#191919", color="#3F3F3F", fontcolor="#E5E5E5", penwidth=1.2, margin="0.18,0.14", shape=box, width=3.6, fixedsize=false];
+  edge [color="#525252", fontcolor="#DADADA", fontname="DejaVu Sans Mono", fontsize=9, penwidth=1.0, arrowsize=0.8];
+
+  // ---- Legend ----
+  subgraph cluster_legend {
+  graph [label="Host / source colour key", fontname="DejaVu Sans Mono", fontsize=10, fontcolor="#9DABB8", style="rounded", color="#2E3A45", bgcolor="#151A20", penwidth=1.0, margin=16, ranksep=0.18, nodesep=0.18, sep="+6"];
+  l_c2 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">External / C2</FONT>>, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  l_web [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">web01 (IIS portal)</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  l_dc [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">dc01 (domain controller)</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  l_ca [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">ca01 (AD CS)</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  l_fs [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">fs01 (file server)</FONT>>, style="filled,rounded", fillcolor="#241A0C", color="#E0A458", penwidth=1.3];
+  l_lnx [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">lnx01 (DB / k8s deploy)</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  l_k8s [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">k8s / registry</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  l_cl [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">Azure / Entra / Storage</FONT>>, style="filled,rounded", fillcolor="#191919", color="#3F3F3F", penwidth=1.2];
+  l_ir [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">IR / benign / context</FONT>>, style="filled,rounded,dashed", fillcolor="#151515", color="#2A2A2A", penwidth=1.0];
+  l_ct [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">Contested / contradiction</FONT>>, style="filled,rounded,dotted", fillcolor="#191919", color="#3F3F3F", penwidth=1.2];
+    l_c2 -> l_web -> l_dc -> l_ca -> l_fs -> l_lnx -> l_k8s -> l_cl -> l_ir -> l_ct [style=invis];
+  }
+
+  // ---- Phase A: pre-window context ----
+  subgraph cluster_pa {
+  graph [label="Pre-window context (12-04 → 12-06 18:46Z)", fontname="DejaVu Sans Mono", fontsize=10, fontcolor="#F87171", style="rounded", color="#2E3A45", bgcolor="#151A20", penwidth=1.0, margin=16];
+  t001 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-001 · 12-04 23:49:09 — Helpdesk Temp created (pwd cleartext in AD Description)</FONT>>, style="filled,rounded,dashed", fillcolor="#151515", color="#2A2A2A", penwidth=1.0];
+  t002 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-002 · 12-06 17:28:58 — provisioning syncs Description → Entra</FONT>>, style="filled,rounded", fillcolor="#191919", color="#3F3F3F", penwidth=1.2];
+  t003 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-003 · 18:00:13 — script3: first attacker RunCommand (C2 workspace upload)</FONT>>, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  t007 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-007 · 18:30:12 — KYC upload t.aspx rejected (pre-cursor probe)</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  t008 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-008 · 18:46 — ATTACK WINDOW OPENS (ROE)</FONT>>, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+    t001 -> t002 -> t003 -> t007 -> t008;
+  }
+
+  // ---- Phase B: initial access ----
+  subgraph cluster_pb {
+  graph [label="Initial access (18:48 → 19:30Z)", fontname="DejaVu Sans Mono", fontsize=10, fontcolor="#F87171", style="rounded", color="#2E3A45", bgcolor="#151A20", penwidth=1.0, margin=16];
+  t009 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-009 · 19:00–19:20 — WAF storm: 112,185 rule hits from C2 (peak ≈44k/min)</FONT>>, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  t010 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-010 · 19:02:59 — SQLi: UPDATE admin_users SET role='admin'</FONT>>, style="filled,rounded", fillcolor="#191919", color="#3F3F3F", penwidth=1.2];
+  t012 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-012 · 19:13:03 — kubelet :10250 port-scan (508 nc checks) from lnx01</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  t013 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-013 · 19:13:33 — SQLi → PostgreSQL COPY … FROM PROGRAM RCE (as postgres)</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  t014 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-014 · 19:14:20 — cat /opt/mizan-deploy/kubeconfig (world-readable)</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  t015 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-015 · 19:14:25 — kubelet /run exec into pods (kyc-docs, settlement-engine, api)</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  t017 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-017 · 19:15:34 — ServiceAccount token theft from pod mounts</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  t019 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-019 · 19:23:35 — Entra password spray from C2; e.costa locked</FONT>>, style="filled,rounded", fillcolor="#191919", color="#3F3F3F", penwidth=1.2];
+  t020 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-020 · 19:24:17 — LDAP dump /tmp/ld.py → dc01:636 (binds as MIZAN\helpdesk.temp)</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+    t009 -> t010 -> t012 -> t013 -> t014 -> t015 -> t017 -> t019 -> t020;
+  }
+
+  // ---- Phase C: tooling & SP secret ----
+  subgraph cluster_pc {
+  graph [label="Tooling & service-principal secret (19:35 → 19:44Z)", fontname="DejaVu Sans Mono", fontsize=10, fontcolor="#F87171", style="rounded", color="#2E3A45", bgcolor="#151A20", penwidth=1.0, margin=16];
+  t022 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-022 · 19:35–19:44 — tool &amp; web-shell uploads (x/y/r/g/s/e/sh/put.ASHX, mk.exe, pp.exe)</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  t023 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-023 · 19:39:35 — svc_settle explicit logons from web01 → dc01/fs01/ca01</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  t024 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-024 · 19:39:46 — Key Vault SecretGet app-mizanpay-db (web01 managed identity)</FONT>>, style="filled,rounded", fillcolor="#191919", color="#3F3F3F", penwidth=1.2];
+  t025 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-025 · 19:40:30 — findstr "MizanPay-Deploy" → SP secret discovery</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  t031 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-031 · 19:43:33 — FIRST RUNCOMMAND/ACTION (MizanPay-Deploy SP, VM Contributor)</FONT>>, style="filled,rounded", fillcolor="#191919", color="#3F3F3F", penwidth=1.2];
+    t022 -> t023 -> t024 -> t025 -> t031;
+  }
+
+  // ---- Phase D: AD compromise ----
+  subgraph cluster_pd {
+  graph [label="Active Directory compromise (19:47 → 21:11Z)", fontname="DejaVu Sans Mono", fontsize=10, fontcolor="#F87171", style="rounded", color="#2E3A45", bgcolor="#151A20", penwidth=1.0, margin=16];
+  t033 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-033 · 19:47:05 — DCSync 4662 Get-Changes only (refused/partial) as svc_settle</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  t035 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-035 · 19:51–20:16 — web shells srv/srv2/f.ASHX accepted (exfil shell)</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  t036 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-036 · 19:53–20:29 — C2 egress from lnx01/k8s02/web01 (37 TCP flows, TLS)</FONT>>, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+  t037 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-037 · 20:00:46 — C2 pulls EXACTLY six backup blobs via SAS (stmizanbackups)</FONT>>, style="filled,rounded", fillcolor="#191919", color="#3F3F3F", penwidth=1.2];
+  t040 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-040 · 20:25:01 — dc01 dump: reg save · comsvcs lsass · ntdsutil IFM · net share artx</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  t044 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-044 · 20:33:29 — ADCS ESC1 cert issued → CN=adm.r.cruz (template MizanVPNUser)</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  t046 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-046 · 20:34:04 — NTDS.dit exfil 100,663,523 B via f.ASHX (UNC read)</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  t049 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-049 · 20:53:57 — Certify → Rubeus → mk.exe lsadump::dcsync</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  t051 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-051 · 20:55:45 — LOCAL SYSTEM DCSync: 4662 full replication (dc01$)</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  t058 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-058 · 21:03:01 — PKINIT TGT for adm.r.cruz (PreAuthType 16)</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  t059 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-059 · 21:09:08 — ca01 Rubeus PTT adm.kirbi + mk DCSync as SYSTEM</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+    t033 -> t035 -> t036 -> t037 -> t040 -> t044 -> t046 -> t049 -> t051 -> t058 -> t059;
+  }
+
+  // ---- Phase E: cloud escalation & fleet ----
+  subgraph cluster_pe {
+  graph [label="Cloud escalation & fleet collection (21:02 → 23:25Z)", fontname="DejaVu Sans Mono", fontsize=10, fontcolor="#F87171", style="rounded", color="#2E3A45", bgcolor="#151A20", penwidth=1.0, margin=16];
+  t057 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-057 · 21:02–21:18 — browser/DPAPI theft on ws01–ws07 (loot i230_*, via put.ASHX)</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  t098 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-098 · 21:20:51 — fs01 SECOND RunCommand pivot (Status 65–202, SYSTEM)</FONT>>, style="filled,rounded", fillcolor="#241A0C", color="#E0A458", penwidth=1.3];
+  t061 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-061 · 22:01–22:14 — ws02 mimikatz sekurlsa/cloudap + lsadump::cache</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  t062 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-062 · 23:00:19 — adm.r.cruz (135.116.68.125) Add member to role</FONT>>, style="filled,rounded", fillcolor="#191919", color="#3F3F3F", penwidth=1.2];
+  t063 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-063 · 23:01:36 — Helpdesk Temp → permanent Global Admin (outside PIM)</FONT>>, style="filled,rounded", fillcolor="#191919", color="#3F3F3F", penwidth=1.2];
+  t066 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-066 · 23:22:02 — SIM-Vendor app credential pentest-i251 added</FONT>>, style="filled,rounded", fillcolor="#191919", color="#3F3F3F", penwidth=1.2];
+  t067 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-067 · 23:22:58 — Renzon Cruz (admin) → permanent Global Admin (outside PIM)</FONT>>, style="filled,rounded", fillcolor="#191919", color="#3F3F3F", penwidth=1.2];
+  t102 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-102 · 23:24:43 — NEW Entra app credential via controlled Provisioning Agent</FONT>>, style="filled,rounded", fillcolor="#241A0C", color="#E0A458", penwidth=1.3];
+    t057 -> t098 -> t061 -> t062 -> t063 -> t066 -> t067 -> t102;
+  }
+
+  // ---- Phase F: collection & exfil ----
+  subgraph cluster_pf {
+  graph [label="Collection, exfiltration & persistence (23:31 → 00:05Z)", fontname="DejaVu Sans Mono", fontsize=10, fontcolor="#F87171", style="rounded", color="#2E3A45", bgcolor="#151A20", penwidth=1.0, margin=16];
+  t068 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-068 · 23:31–23:38 — repeat PostgreSQL RCE (COPY … FROM PROGRAM 'sh /tmp/pl.sh')</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  t070 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-070 · 23:34–23:38 — production image poisoning: PUT settlement-engine:1.4.0</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  t072 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-072 · 23:43 — fs01 share sweep Finance/HR/IT/Projects (cleartext svc_settle)</FONT>>, style="filled,rounded", fillcolor="#241A0C", color="#E0A458", penwidth=1.3];
+  t073 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-073 · 23:50–23:53 — fs01 k8s admin kubeconfig theft + FAILED API pivot code=000</FONT>>, style="filled,rounded", fillcolor="#241A0C", color="#E0A458", penwidth=1.3];
+  t103 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-103 · 23:55:46 — loot.zip 2,462,555 B (Treasury/Fin/HR/IT) uploaded</FONT>>, style="filled,rounded", fillcolor="#241A0C", color="#E0A458", penwidth=1.3];
+  t077 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-077 · 23:57:58 — cloudadmin ROPC attempt → fail 50126 (CONTRADICTED)</FONT>>, style="filled,rounded,dotted", fillcolor="#191919", color="#3F3F3F", penwidth=1.2];
+  t078 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-078 · 23:59:14 — k8s secrets base64 collection (sec/*.b64 on lnx01)</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  t079 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-079 · 00:01:02 — web01 IMDS token request (ARM + Key Vault)</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  t081 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-081 · 00:05 — ATTACK WINDOW CLOSES (ROE)</FONT>>, style="filled,rounded", fillcolor="#191919", color="#4ADE80", penwidth=1.4];
+    t068 -> t070 -> t072 -> t073 -> t103 -> t077 -> t078 -> t079 -> t081;
+  }
+
+  // ---- Phase G: post-window / IR ----
+  subgraph cluster_pg {
+  graph [label="Post-window / IR (12-07Z)", fontname="DejaVu Sans Mono", fontsize=10, fontcolor="#F87171", style="rounded", color="#2E3A45", bgcolor="#151A20", penwidth=1.0, margin=16];
+  t083 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-083 · 03:17–03:23 — Velociraptor IR collection (BENIGN, post-incident)</FONT>>, style="filled,rounded,dashed", fillcolor="#151515", color="#2A2A2A", penwidth=1.0];
+  t084 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-084 · 04:15/05:15/06:15 — poisoned settlement-engine re-executes HIJACK-MARKER-v2 hourly</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+  t106 [label=<<FONT FACE="DejaVu Sans" POINT-SIZE="11" COLOR="#FFFFFF">T-106 · 12:25–13:05 — memory acquisition; attacker backdoor up.py:9911 still live</FONT>>, style="filled,rounded", fillcolor="#0F1E2B", color="#4C9EEB", penwidth=1.3];
+    t083 -> t084 -> t106;
+  }
+
+  // ---- Phase progression (forces vertical stacking, top → bottom) ----
+  l_ct -> t001 [style=invis];
+  t008 -> t009 [label="  window opens", color="#4ADE80", fontcolor="#4ADE80", penwidth=1.3, style="solid"];
+  t020 -> t022 [color="#4ADE80", fontcolor="#4ADE80", penwidth=1.3, style="solid"];
+  t031 -> t033 [color="#4ADE80", fontcolor="#4ADE80", penwidth=1.3, style="solid"];
+  t059 -> t057 [color="#4ADE80", fontcolor="#4ADE80", penwidth=1.3, style="solid"];
+  t102 -> t068 [color="#4ADE80", fontcolor="#4ADE80", penwidth=1.3, style="solid"];
+  t081 -> t083 [color="#4ADE80", fontcolor="#4ADE80", penwidth=1.3, style="solid"];
+
+  // ---- Cross-host relationship edges (temporal, not causal) ----
+  t013 -> t015 [constraint=false, label=" kubelet exec", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="dashed"];
+  t020 -> t023 [constraint=false, label=" svc_settle", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="dashed"];
+  t025 -> t031 [constraint=false, label=" SP secret → RunCommand", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="dashed"];
+  t031 -> t040 [constraint=false, label=" RunCommand → dc01 dump", color="#4ADE80", fontcolor="#4ADE80", penwidth=1.3, style="solid"];
+  t040 -> t046 [constraint=false, label=" artx share → exfil", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="dashed"];
+  t044 -> t058 [constraint=false, label=" ESC1 cert → PKINIT", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="dashed"];
+  t051 -> t059 [constraint=false, label=" krbtgt taken", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="dashed"];
+  t063 -> t067 [constraint=false, label=" second GA", color="#4ADE80", fontcolor="#4ADE80", penwidth=1.3, style="solid"];
+  t059 -> t098 [constraint=false, label=" playbook → fs01", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="dashed"];
+  t070 -> t084 [constraint=false, label=" poisoned image persists", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="dashed"];
+  t103 -> t077 [constraint=false, label=" contradiction preserved", color="#525252", fontcolor="#DADADA", penwidth=1.0, style="dashed"];
+}

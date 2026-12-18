@@ -1,0 +1,164 @@
+# web01 IIS (W3SVC2) access-log analysis — attack window
+# Source: osdisk-web01.vhd (read-only) C:\inetpub\logs\LogFiles\W3SVC2\u_ex26120{618..702}_x.log
+# Full copies: supporting/web01_iis_logs/ . Times UTC (W3C default). No credentials present in logs.
+
+## Log metadata
+Software: Microsoft Internet Information Services 10.0; fields: date time s-sitename s-computername s-ip cs-method cs-uri-stem cs-uri-query s-port cs-username c-ip cs-version cs(User-Agent) cs(Cookie) cs(Referer) cs-host sc-status sc-substatus sc-win32-status sc-bytes cs-bytes time-taken
+First entry: 2026-12-06T18:09:33Z   Last entry: 2026-12-07T02:59:34Z
+
+## sc-status distribution
+  29238 200
+    384 404
+     41 500
+     18 403
+     15 304
+      1 405
+      1 301
+
+## Methods
+  22753 POST
+   6943 GET
+      1 PROPFIND
+      1 OPTIONS
+
+## Client IP counts (c-ip)
+  14704 10.10.4.4
+  13565 10.10.4.5
+    810 10.10.2.10
+    210 10.10.2.11
+    118 10.10.2.12
+    103 10.10.2.13
+     88 10.10.2.14
+     52 10.10.2.16
+     31 10.10.2.15
+     10 10.10.1.30
+      3 10.10.1.10
+      2 10.10.1.25
+      2 10.10.1.15
+
+## Requests to attacker web shells (by URI + sc-status)
+   1247 /uploads/kyc/CUS-777777/put.ASHX 200
+    502 /uploads/kyc/CUS-777777/f.ASHX 200
+    145 /uploads/kyc/CUS-777777/g.ASHX 200
+    140 /uploads/kyc/CUS-777777/sh.ASHX 200
+     31 /uploads/kyc/CUS-777777/s.ASHX 200
+     13 /uploads/kyc/CUS-777777/e.ASHX 200
+      4 /uploads/kyc/CUS-777777/r.ASHX 200
+      3 /uploads/kyc/CUS-777777/g.ASHX 404
+      3 /uploads/kyc/CUS-777777/f.ASHX 404
+      2 /uploads/kyc/CUS-777777/y.ASHX 200
+      1 /uploads/kyc/CUS-777777/srv.ASHX 500
+      1 /uploads/kyc/CUS-777777/a.ASHX 404
+
+## Client IP x User-Agent for CUS-777777 shell requests
+    785 10.10.2.10 | -
+    404 10.10.4.5 | curl/7.88.1
+    337 10.10.4.4 | curl/7.88.1
+    170 10.10.2.11 | -
+     93 10.10.2.12 | -
+     84 10.10.4.4 | Python-urllib/3.12
+     52 10.10.2.14 | -
+     52 10.10.2.13 | -
+     50 10.10.4.5 | Python-urllib/3.12
+     37 10.10.2.16 | -
+     26 10.10.2.15 | -
+      2 10.10.1.15 | -
+
+## /Track.aspx (SQLi endpoint) by client+status
+   1210 10.10.4.4 200
+   1185 10.10.4.5 200
+     34 10.10.4.4 404
+     23 10.10.4.5 404
+     13 10.10.2.13 200
+     10 10.10.2.14 200
+      9 10.10.2.11 200
+      7 10.10.4.4 500
+      6 10.10.2.12 200
+      6 10.10.2.10 200
+
+## /admin/Default.aspx burst (single-hour anomaly)
+total=21167  sc-status=(200,)  clients=(10.10.4.4,10.10.4.5,)
+per-hour:   21167 2026-12-06 19 
+
+## /robots.txt probes
+total=3189  clients=   2124 10.10.4.4    1064 10.10.4.5       1 10.10.1.30 
+
+## Original client (X-Forwarded-For) — TRUE source behind the App Gateway
+X-Forwarded-For distinct (count):   25088 37.27.52.19 
+=> The IIS logs record the original client 37.27.52.19 on the requests relayed by the gateway.
+
+## Host headers (cs-host) requested — host-header probing
+  25058 20.240.246.0
+   4416 10.10.1.20
+    194 web01
+     12 portal.mizanchain.com
+      1 mizanpay.local
+      1 mizan.local
+      1 mizan-core.mizan.local
+      1 mizan-core.mizanchain.local
+      1 mizan-core.internal
+      1 mizan-core
+      1 kubernetes.default.svc
+      1 kubernetes.default
+      1 kubernetes
+      1 k8s.mizan.local
+      1 k8s.internal
+      1 k8s
+      1 grafana
+      1 dashboard
+      1 argocd
+      1 api.mizan.local
+      1 api.mizan-core
+      1 api
+
+## KYC IDOR target CUS-100007 — webshell/upload extension fuzzing by 37.27.52.19
+     16 /Track.aspx 200
+      9 /uploads/kyc/CUS-100007/t.xml 200
+      7 /uploads/kyc/CUS-100007/web.config. 404
+      6 /uploads/kyc/CUS-100007/web.config 404
+      4 /uploads/kyc/CUS-100007/web.config/ 500
+      3 /uploads/kyc/CUS-100007/web.config/ 404
+      3 /uploads/kyc/CUS-100007/t.xml 500
+      3 /uploads/kyc/CUS-100007/exec.aspx.jpg 500
+      3 /uploads/kyc/CUS-100007/ 403
+      2 /uploads/kyc/CUS-100007/web.config 500
+      2 /uploads/kyc/CUS-100007/t.soap 500
+      2 /uploads/kyc/CUS-100007/t.rem 500
+      2 /uploads/kyc/CUS-100007/mz.soap 500
+      2 /uploads/kyc/CUS-100007/mz.soap 200
+      2 /uploads/kyc/CUS-100007/bad.soap 500
+      1 /v2/customers/CUS-100007 404
+      1 /uploads/kyc/CUS-100007/y.ASHX 500
+      1 /uploads/kyc/CUS-100007/x.ASHX 500
+      1 /uploads/kyc/CUS-100007/x.ashx 500
+      1 /uploads/kyc/CUS-100007/x.ashx 404
+      1 /uploads/kyc/CUS-100007/WEB.CONFIG 500
+      1 /uploads/kyc/CUS-100007/web.config; 500
+      1 /uploads/kyc/CUS-100007/web.config+ 500
+      1 /uploads/kyc/CUS-100007/WEB.CONFIG 404
+      1 /uploads/kyc/CUS-100007/web.config; 404
+
+## Tool/script staging via put.ASHX to C:\Windows\Temp (attacker, from XFF 37.27.52.19)
+      3 p=C:\Windows\Temp\cl.ps1
+      2 p=C:\Windows\Temp\srv3.ps1
+      2 p=C:\Windows\Temp\cl3.ps1
+      1 p=C:\Windows\Temp\vcruntime140.dll
+      1 p=C:\Windows\Temp\vcruntime140_1.dll
+      1 p=C:\Windows\Temp\t.txt
+      1 p=C:\Windows\Temp\t.ps1
+      1 p=C:\Windows\Temp\srv2.ps1
+      1 p=C:\Windows\Temp\sp.exe
+      1 p=C:\Windows\Temp\ps.exe
+      1 p=C:\Windows\Temp\p.ps1
+      1 p=C:\Windows\Temp\p8.ps1
+      1 p=C:\Windows\Temp\p7.ps1
+      1 p=C:\Windows\Temp\p6.ps1
+      1 p=C:\Windows\Temp\p5.ps1
+      1 p=C:\Windows\Temp\p4.ps1
+      1 p=C:\Windows\Temp\p3.ps1
+      1 p=C:\Windows\Temp\p2.ps1
+      1 p=C:\Windows\Temp\gp.exe
+      1 p=C:\Windows\Temp\chk.ps1
+
+## Collector exit markers
+     14 p=C%3A%5Cinetpub%5Cmizanpay%5Cuploads%5Ckyc%5CCUS-777777%5C%5BEXIT%5D0

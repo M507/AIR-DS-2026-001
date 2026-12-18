@@ -1,0 +1,94 @@
+# Linux process-memory dumps: IOC string hits (raw stored blob scan)
+# NOTE: values may include secrets; this file lists IOC tokens only, not secrets.
+
+## egress01 :: egress01-haproxy-master-F.DCBAU03P6TICI :: pid 1050 (size=19881984)
+   bind             x136
+   secret           x94
+   ncat             x62
+   token            x39
+   reverse          x12
+   artex            x1
+   /etc/passwd      x1
+   /etc/shadow      x1
+
+## egress01 :: egress01-haproxy-worker-F.DCBATOTENRJL2 :: pid 1576 (size=22818816)
+   bind             x136
+   secret           x100
+   ncat             x64
+   token            x40
+   agentic-ir       x15
+   reverse          x13
+   agenticir        x10
+   10250            x2
+   37.27.52.19      x1
+   artex            x1
+   /etc/passwd      x1
+   /etc/shadow      x1
+
+## lnx01 :: lnx01-mizanpay-api-F.DCBATV12CF4E0 :: pid 1599 (size=38764544)
+   token            x225
+   bind             x173
+   ncat             x171
+   secret           x114
+   reverse          x97
+   artex            x11
+   kubeconfig       x4
+   /opt/mizan       x4
+   kubectl          x4
+   /etc/passwd      x2
+   10250            x1
+   /etc/shadow      x1
+
+## lnx01 :: lnx01-nginx-worker-1-F.DCBAU46ATO3E2 :: pid 1012 (size=12763136)
+   bind             x46
+   secret           x33
+   ncat             x26
+   token            x15
+   37.27.52.19      x13
+   artex            x9
+   reverse          x9
+   /etc/passwd      x1
+   /etc/shadow      x1
+
+## lnx01 :: lnx01-nginx-worker-2-F.DCBAU53VTTO3U :: pid 1013 (size=12763136)
+   bind             x46
+   secret           x33
+   ncat             x26
+   37.27.52.19      x17
+   artex            x15
+   token            x14
+   reverse          x9
+   10250            x3
+   /etc/passwd      x1
+   /etc/shadow      x1
+
+## lnx01 :: lnx01-postgres-F.DCBAU30M5B0CS :: pid 1133 (size=228130816)
+   ncat             x249
+   token            x214
+   bind             x167
+   secret           x125
+   artex            x47
+   reverse          x34
+   10250            x9
+   9911             x7
+   kubectl          x5
+   /opt/mizan       x4
+   kube-system      x4
+   37.27.52.19      x3
+   svc_settle       x3
+   kubeconfig       x2
+   /etc/passwd      x2
+   /etc/shadow      x1
+
+## lnx01 :: lnx01-tmp-up.py-F.DCBATO4FOGH4M :: pid 156617 (size=24285184)
+   ncat             x106
+   reverse          x78
+   bind             x63
+   token            x35
+   secret           x32
+   /tmp/up.py       x3
+   artex            x1
+   9911             x1
+   /etc/passwd      x1
+   /etc/shadow      x1
+

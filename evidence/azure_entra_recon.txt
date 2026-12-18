@@ -1,0 +1,458 @@
+# Azure Logs - Entra ID Graph API recon + credential spray / lockout (Objective 9)
+# Sources: defender-xdr/hunting/GraphAPIAuditEvents.jsonl ; EntraIdSignInEvents.jsonl
+
+## GraphAPIAuditEvents - IAM/directory reads+writes by attacker IP (>=20:40Z)
+2026-12-06T20:55:59.1819297Z | GET    | ip=37.27.52.19     | sp=782c556c-af34-415b-be50-660359cdeb8d   | code=403  | https://graph.microsoft.com/v1.0/users?$top=5&$select=id,displayName,userPrincipalName,mail,job
+2026-12-06T20:55:59.3988574Z | GET    | ip=37.27.52.19     | sp=782c556c-af34-415b-be50-660359cdeb8d   | code=403  | https://graph.microsoft.com/v1.0/organization
+2026-12-06T20:55:59.6663398Z | GET    | ip=37.27.52.19     | sp=782c556c-af34-415b-be50-660359cdeb8d   | code=403  | https://graph.microsoft.com/v1.0/groups?$top=5&$select=id,displayName
+2026-12-06T20:55:59.8781118Z | GET    | ip=37.27.52.19     | sp=782c556c-af34-415b-be50-660359cdeb8d   | code=403  | https://graph.microsoft.com/v1.0/applications?$top=5&$select=id,displayName,appId
+2026-12-06T20:56:00.1434165Z | GET    | ip=37.27.52.19     | sp=782c556c-af34-415b-be50-660359cdeb8d   | code=403  | https://graph.microsoft.com/v1.0/servicePrincipals?$top=5&$select=id,displayName,appId
+2026-12-06T20:57:00.7901917Z | GET    | ip=37.27.52.19     | sp=604bd84d-c8ad-4ea1-b720-1847cd006790   | code=403  | https://graph.microsoft.com/v1.0/users?$top=3&$select=id,displayName,userPrincipalName
+2026-12-06T20:57:04.329051Z  | GET    | ip=37.27.52.19     | sp=604bd84d-c8ad-4ea1-b720-1847cd006790   | code=403  | https://graph.microsoft.com/v1.0/users?$top=3&$select=id,displayName,userPrincipalName
+2026-12-06T20:57:04.5688481Z | GET    | ip=37.27.52.19     | sp=604bd84d-c8ad-4ea1-b720-1847cd006790   | code=403  | https://graph.microsoft.com/v1.0/organization
+2026-12-06T20:57:04.5688481Z | GET    | ip=37.27.52.19     | sp=604bd84d-c8ad-4ea1-b720-1847cd006790   | code=403  | https://graph.microsoft.com/v1.0/organization
+2026-12-06T20:57:04.7754633Z | GET    | ip=37.27.52.19     | sp=604bd84d-c8ad-4ea1-b720-1847cd006790   | code=403  | https://graph.microsoft.com/v1.0/groups?$top=3
+2026-12-06T20:58:32.6017266Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/me
+2026-12-06T20:58:32.8117848Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/users?$top=3&$select=id,displayName,userPrincipalName,jobTitle
+2026-12-06T20:58:44.2811811Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/users?$top=999&$select=id,displayName,userPrincipalName,mail,j
+2026-12-06T20:58:48.3454887Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/directoryRoles
+2026-12-06T20:58:48.645121Z  | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/directoryRoles/6bdc07f0-12bc-4aef-b50c-661207456836/members?$s
+2026-12-06T20:58:48.9193148Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/directoryRoles/7b0152bb-33f5-4590-8d50-227b335886fc/members?$s
+2026-12-06T20:58:49.187519Z  | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/directoryRoles/e0603a6f-a938-4995-8e54-c07164e37259/members?$s
+2026-12-06T20:58:49.4963345Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/directoryRoles/f205f3d8-f29a-4c57-9240-1437890c65fe/members?$s
+2026-12-06T20:58:56.7151554Z | POST   | ip=37.27.52.19     | sp=                                       | code=403  | https://graph.microsoft.com/v1.0/directoryRoles/7b0152bb-33f5-4590-8d50-227b335886fc/members/$r
+2026-12-06T20:58:56.9825619Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/applications?$select=id,appId,displayName,signInAudience,creat
+2026-12-06T20:58:57.3601948Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals?$select=id,appId,displayName,servicePrincipa
+2026-12-06T20:59:06.9455839Z | GET    | ip=37.27.52.19     | sp=                                       | code=400  | https://graph.microsoft.com/v1.0/servicePrincipals//appRoleAssignments
+2026-12-06T20:59:07.2040413Z | GET    | ip=37.27.52.19     | sp=                                       | code=400  | https://graph.microsoft.com/v1.0/servicePrincipals//appRoleAssignedTo
+2026-12-06T20:59:07.4655143Z | GET    | ip=37.27.52.19     | sp=                                       | code=400  | https://graph.microsoft.com/v1.0/servicePrincipals//owners
+2026-12-06T20:59:07.7687037Z | GET    | ip=37.27.52.19     | sp=                                       | code=400  | https://graph.microsoft.com/v1.0/servicePrincipals//appRoleAssignments
+2026-12-06T20:59:08.01371Z   | GET    | ip=37.27.52.19     | sp=                                       | code=400  | https://graph.microsoft.com/v1.0/servicePrincipals//appRoleAssignedTo
+2026-12-06T20:59:08.2644251Z | GET    | ip=37.27.52.19     | sp=                                       | code=400  | https://graph.microsoft.com/v1.0/servicePrincipals//owners
+2026-12-06T20:59:08.5723884Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/30045e34-65d5-4954-9913-4c7c96a1d58c/appRole
+2026-12-06T20:59:08.8267423Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/30045e34-65d5-4954-9913-4c7c96a1d58c/appRole
+2026-12-06T20:59:09.0912054Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/30045e34-65d5-4954-9913-4c7c96a1d58c/owners
+2026-12-06T20:59:09.3816156Z | GET    | ip=37.27.52.19     | sp=                                       | code=400  | https://graph.microsoft.com/v1.0/servicePrincipals//appRoleAssignments
+2026-12-06T20:59:09.6392168Z | GET    | ip=37.27.52.19     | sp=                                       | code=400  | https://graph.microsoft.com/v1.0/servicePrincipals//appRoleAssignedTo
+2026-12-06T20:59:09.9102395Z | GET    | ip=37.27.52.19     | sp=                                       | code=400  | https://graph.microsoft.com/v1.0/servicePrincipals//owners
+2026-12-06T20:59:10.1915957Z | GET    | ip=37.27.52.19     | sp=                                       | code=400  | https://graph.microsoft.com/v1.0/servicePrincipals//appRoleAssignments
+2026-12-06T20:59:10.4619227Z | GET    | ip=37.27.52.19     | sp=                                       | code=400  | https://graph.microsoft.com/v1.0/servicePrincipals//appRoleAssignedTo
+2026-12-06T20:59:10.7264316Z | GET    | ip=37.27.52.19     | sp=                                       | code=400  | https://graph.microsoft.com/v1.0/servicePrincipals//owners
+2026-12-06T20:59:14.4045754Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals?$filter=appId%20eq%20'cf3edb1d-98d2-4b87-832
+2026-12-06T20:59:14.6673993Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals?$filter=appId%20eq%20'a79f1031-ecdd-40a2-a2b
+2026-12-06T20:59:14.9301422Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals?$filter=appId%20eq%20'b2980caf-ad31-4a5f-b4d
+2026-12-06T20:59:15.1886442Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals?$filter=appId%20eq%20'91327cda-a569-45cc-b2f
+2026-12-06T20:59:15.4707244Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals?$filter=appId%20eq%20'e7d63421-29a9-4721-9c4
+2026-12-06T20:59:20.2783906Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/c6f9d191-3978-4dd8-bb75-e6a83de51631/appRole
+2026-12-06T20:59:20.5633012Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/c6f9d191-3978-4dd8-bb75-e6a83de51631/owners?
+2026-12-06T20:59:20.8302636Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/c6f9d191-3978-4dd8-bb75-e6a83de51631
+2026-12-06T20:59:21.1112741Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/applications?$filter=appId%20eq%20'e7d63421-29a9-4721-9c40-b2b
+2026-12-06T20:59:21.3761795Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/48bb8c1e-0540-47e7-896a-a63cfd2d5313/appRole
+2026-12-06T20:59:21.6858301Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/48bb8c1e-0540-47e7-896a-a63cfd2d5313/owners?
+2026-12-06T20:59:21.6858301Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/48bb8c1e-0540-47e7-896a-a63cfd2d5313/owners?
+2026-12-06T20:59:21.9640107Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/48bb8c1e-0540-47e7-896a-a63cfd2d5313
+2026-12-06T20:59:22.2393072Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/applications?$filter=appId%20eq%20'cf3edb1d-98d2-4b87-832c-375
+2026-12-06T20:59:22.5186745Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/6cb11008-6880-4974-9f46-8a3fe0bd1bb7/appRole
+2026-12-06T20:59:22.7945464Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/6cb11008-6880-4974-9f46-8a3fe0bd1bb7/owners?
+2026-12-06T20:59:23.0654402Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/6cb11008-6880-4974-9f46-8a3fe0bd1bb7
+2026-12-06T20:59:23.3387128Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/applications?$filter=appId%20eq%20'a79f1031-ecdd-40a2-a2b6-ee4
+2026-12-06T20:59:23.5893968Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/782c556c-af34-415b-be50-660359cdeb8d/appRole
+2026-12-06T20:59:23.8543532Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/782c556c-af34-415b-be50-660359cdeb8d/owners?
+2026-12-06T20:59:24.118539Z  | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/782c556c-af34-415b-be50-660359cdeb8d
+2026-12-06T20:59:24.3829399Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/applications?$filter=appId%20eq%20'91327cda-a569-45cc-b2f2-1cf
+2026-12-06T20:59:24.6643653Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/30045e34-65d5-4954-9913-4c7c96a1d58c/appRole
+2026-12-06T20:59:24.9371301Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/30045e34-65d5-4954-9913-4c7c96a1d58c/owners?
+2026-12-06T20:59:25.2077162Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/30045e34-65d5-4954-9913-4c7c96a1d58c
+2026-12-06T20:59:25.2077162Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/30045e34-65d5-4954-9913-4c7c96a1d58c
+2026-12-06T20:59:25.4869143Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/applications?$filter=appId%20eq%20'b2980caf-ad31-4a5f-b4d2-ffc
+2026-12-06T20:59:39.8202388Z | POST   | ip=37.27.52.19     | sp=                                       | code=403  | https://graph.microsoft.com/v1.0/applications/5e40f32a-d206-4c88-a4de-12b4536a1056/addPassword
+2026-12-06T20:59:47.8531341Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/applications/5e40f32a-d206-4c88-a4de-12b4536a1056?$select=id,d
+2026-12-06T20:59:48.5934353Z | POST   | ip=37.27.52.19     | sp=                                       | code=201  | https://graph.microsoft.com/v1.0/applications
+2026-12-06T20:59:48.8695023Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/me/memberOf?$select=id,displayName
+2026-12-06T20:59:49.1397067Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals?$filter=appId%20eq%20'04b07795-8ddb-461a-bbe
+2026-12-06T20:59:57.2822448Z | POST   | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/applications/059645f4-c4d5-46cb-8382-9349711e4947/addPassword
+2026-12-06T20:59:58.0188506Z | POST   | ip=37.27.52.19     | sp=                                       | code=201  | https://graph.microsoft.com/v1.0/servicePrincipals
+2026-12-06T20:59:58.0188506Z | POST   | ip=37.27.52.19     | sp=                                       | code=201  | https://graph.microsoft.com/v1.0/servicePrincipals
+2026-12-06T21:00:04.6083993Z | POST   | ip=37.27.52.19     | sp=                                       | code=400  | https://graph.microsoft.com/v1.0/servicePrincipals/3fcf82bb-ea60-4761-b767-b43f9d2e3669/appRole
+2026-12-06T21:00:04.9928151Z | POST   | ip=37.27.52.19     | sp=                                       | code=403  | https://graph.microsoft.com/v1.0/servicePrincipals/3fcf82bb-ea60-4761-b767-b43f9d2e3669/appRole
+2026-12-06T21:00:04.9928151Z | POST   | ip=37.27.52.19     | sp=                                       | code=403  | https://graph.microsoft.com/v1.0/servicePrincipals/3fcf82bb-ea60-4761-b767-b43f9d2e3669/appRole
+2026-12-06T21:00:05.3721672Z | POST   | ip=37.27.52.19     | sp=                                       | code=403  | https://graph.microsoft.com/v1.0/servicePrincipals/3fcf82bb-ea60-4761-b767-b43f9d2e3669/appRole
+2026-12-06T21:00:05.7520756Z | POST   | ip=37.27.52.19     | sp=                                       | code=403  | https://graph.microsoft.com/v1.0/servicePrincipals/3fcf82bb-ea60-4761-b767-b43f9d2e3669/appRole
+2026-12-06T21:00:06.1047923Z | POST   | ip=37.27.52.19     | sp=                                       | code=403  | https://graph.microsoft.com/v1.0/servicePrincipals/3fcf82bb-ea60-4761-b767-b43f9d2e3669/appRole
+2026-12-06T21:00:06.4744629Z | POST   | ip=37.27.52.19     | sp=                                       | code=403  | https://graph.microsoft.com/v1.0/servicePrincipals/3fcf82bb-ea60-4761-b767-b43f9d2e3669/appRole
+2026-12-06T21:00:10.9047091Z | POST   | ip=37.27.52.19     | sp=                                       | code=403  | https://graph.microsoft.com/v1.0/servicePrincipals/3fcf82bb-ea60-4761-b767-b43f9d2e3669/appRole
+2026-12-06T21:00:11.2009512Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/3fcf82bb-ea60-4761-b767-b43f9d2e3669?$select
+2026-12-06T21:00:11.2009512Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/3fcf82bb-ea60-4761-b767-b43f9d2e3669?$select
+2026-12-06T21:00:11.4789015Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/3fcf82bb-ea60-4761-b767-b43f9d2e3669/appRole
+2026-12-06T21:00:20.6336658Z | POST   | ip=37.27.52.19     | sp=                                       | code=403  | https://graph.microsoft.com/v1.0/applications/5e40f32a-d206-4c88-a4de-12b4536a1056/owners/$ref
+2026-12-06T21:00:20.9205519Z | POST   | ip=37.27.52.19     | sp=                                       | code=403  | https://graph.microsoft.com/v1.0/applications/5e40f32a-d206-4c88-a4de-12b4536a1056/addPassword
+2026-12-06T21:00:31.5518558Z | POST   | ip=37.27.52.19     | sp=                                       | code=405  | https://graph.microsoft.com/v1.0/users/f94d80f7-1747-4e09-8dc5-943b16bb67e3/microsoft.graph.res
+2026-12-06T21:00:31.8219602Z | POST   | ip=37.27.52.19     | sp=                                       | code=405  | https://graph.microsoft.com/v1.0/users/281e5e83-1b12-4049-a832-6c726c6fe02c/microsoft.graph.res
+2026-12-06T21:00:36.2372364Z | PATCH  | ip=37.27.52.19     | sp=                                       | code=403  | https://graph.microsoft.com/v1.0/users/f94d80f7-1747-4e09-8dc5-943b16bb67e3
+2026-12-06T21:00:36.509651Z  | PATCH  | ip=37.27.52.19     | sp=                                       | code=403  | https://graph.microsoft.com/v1.0/users/281e5e83-1b12-4049-a832-6c726c6fe02c
+2026-12-06T21:00:56.1099081Z | POST   | ip=37.27.52.19     | sp=                                       | code=403  | https://graph.microsoft.com/v1.0/directoryRoles/7b0152bb-33f5-4590-8d50-227b335886fc/members/$r
+2026-12-06T21:00:56.3886908Z | POST   | ip=37.27.52.19     | sp=                                       | code=403  | https://graph.microsoft.com/v1.0/applications/5e40f32a-d206-4c88-a4de-12b4536a1056/addPassword
+2026-12-06T21:02:33.7177172Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/users/79c28bdb-b9bd-4bc5-80d8-4bba44522965?$select=id,displayN
+2026-12-06T21:02:34.1777524Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/me/messages?$top=5&$select=subject,from,receivedDateTime,hasAt
+2026-12-06T21:02:56.0203062Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/me/drive/root/children?$select=name,size,folder,file
+2026-12-06T21:02:57.7583383Z | GET    | ip=37.27.52.19     | sp=                                       | code=403  | https://graph.microsoft.com/v1.0/sites?search=*&$select=id,displayName,webUrl
+2026-12-06T21:03:02.2310394Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/me/messages?$top=3
+2026-12-06T21:03:02.9031993Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/me/mailFolders
+2026-12-06T21:03:04.0012696Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/me/drive
+2026-12-06T21:03:05.2518969Z | GET    | ip=37.27.52.19     | sp=                                       | code=403  | https://graph.microsoft.com/v1.0/sites?search=*
+2026-12-06T21:31:51.7270938Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/users/adm.r.cruz@mizanchain.com?$select=id,displayName,onPremi
+2026-12-06T21:33:11.840232Z  | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/users?$select=userPrincipalName,onPremisesLastSyncDateTime,onP
+2026-12-06T21:35:21.2033258Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/27f6a13b-692a-4312-84c9-dca459cdb61e/appRole
+2026-12-06T21:35:21.4494352Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/27f6a13b-692a-4312-84c9-dca459cdb61e?$select
+2026-12-06T21:39:39.6724119Z | GET    | ip=37.27.52.19     | sp=                                       | code=401  | https://graph.microsoft.com/v1.0/servicePrincipals/27f6a13b-692a-4312-84c9-dca459cdb61e/synchro
+2026-12-06T21:39:40.4872241Z | GET    | ip=37.27.52.19     | sp=                                       | code=401  | https://graph.microsoft.com/v1.0/servicePrincipals/011c805e-3bfd-48d3-899d-9054727e7dee/synchro
+2026-12-06T21:53:58.6977781Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/users/adm.r.cruz@mizanchain.com?$select=userPrincipalName,onPr
+2026-12-06T21:53:58.9858143Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/users/a.berg@mizanchain.com?$select=userPrincipalName,onPremis
+2026-12-06T22:47:32.3270302Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/users?$filter=startswith(userPrincipalName,'r.cruz@')&$select=
+2026-12-06T22:47:32.5488501Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/users?$filter=startswith(userPrincipalName,'n.tanaka@')&$selec
+2026-12-06T22:47:32.7679962Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/users?$filter=startswith(userPrincipalName,'p.silva@')&$select
+2026-12-06T22:47:32.9797015Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/users?$filter=startswith(userPrincipalName,'o.haddad@')&$selec
+2026-12-06T22:47:33.19755Z   | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/users?$filter=startswith(userPrincipalName,'l.mansour@')&$sele
+2026-12-06T22:47:33.412725Z  | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/users?$filter=startswith(userPrincipalName,'adm.r.cruz@')&$sel
+2026-12-06T22:47:33.6906893Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/users?$filter=startswith(userPrincipalName,'mzcadmin@')&$selec
+2026-12-06T22:47:37.7885856Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/users/c34361ce-19da-4b03-8325-9cf0c2e72aec/memberOf?$select=di
+2026-12-06T22:47:38.0161508Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/users/ba87007c-63f3-415a-bf89-ef976abd1232/memberOf?$select=di
+2026-12-06T22:47:38.2406915Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/users/f94d80f7-1747-4e09-8dc5-943b16bb67e3/memberOf?$select=di
+2026-12-06T22:47:38.4582939Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/users/48ce540e-b249-4ae7-83a8-5e0ed077369d/memberOf?$select=di
+2026-12-06T22:47:38.6890882Z | GET    | ip=37.27.52.19     | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/users/7d934ad7-c96d-403a-9f31-74c26c79a3d2/memberOf?$select=di
+2026-12-06T23:00:18.4308021Z | GET    | ip=135.116.68.125  | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/me/memberOf?$select=displayName,id,roleTemplateId
+2026-12-06T23:00:18.5413837Z | GET    | ip=135.116.68.125  | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/directoryRoles?$select=displayName,id,roleTemplateId
+2026-12-06T23:00:18.6451884Z | GET    | ip=135.116.68.125  | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/users/helpdesk.temp@mizanchain.com?$select=id,userPrincipalNam
+2026-12-06T23:00:19.2249016Z | POST   | ip=135.116.68.125  | sp=                                       | code=204  | https://graph.microsoft.com/v1.0/directoryRoles/7b0152bb-33f5-4590-8d50-227b335886fc/members/$r
+2026-12-06T23:00:19.3122224Z | GET    | ip=135.116.68.125  | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/directoryRoles/7b0152bb-33f5-4590-8d50-227b335886fc/members?$s
+2026-12-06T23:00:19.4013608Z | GET    | ip=135.116.68.125  | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/applications?$filter=appId%20eq%20'a79f1031-1e04-48d2-9b0e-7f1
+2026-12-06T23:01:04.6760531Z | GET    | ip=135.116.68.125  | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/applications?$select=id,appId,displayName,requiredResourceAcce
+2026-12-06T23:01:04.9323467Z | GET    | ip=135.116.68.125  | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals?$select=id,appId,displayName&$top=50
+2026-12-06T23:01:33.5306292Z | GET    | ip=135.116.68.125  | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/applications?$select=id,appId,displayName,signInAudience
+2026-12-06T23:01:37.2219138Z | GET    | ip=135.116.68.125  | sp=96e2f1ed-6b9c-4e9d-8c23-948762da0b39   | code=403  | https://graph.microsoft.com/v1.0/organization
+2026-12-06T23:01:37.2769994Z | GET    | ip=135.116.68.125  | sp=96e2f1ed-6b9c-4e9d-8c23-948762da0b39   | code=403  | https://graph.microsoft.com/v1.0/users?$top=2
+2026-12-06T23:02:06.6295226Z | GET    | ip=135.116.68.125  | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/applications/5e40f32a-d206-4c88-a4de-12b4536a1056?$select=id,a
+2026-12-06T23:02:06.7807356Z | GET    | ip=135.116.68.125  | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals?$filter=appId%20eq%20'a79f1031-ecdd-40a2-a2b
+2026-12-06T23:02:06.8845576Z | GET    | ip=135.116.68.125  | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/6cb11008-6880-4974-9f46-8a3fe0bd1bb7/appRole
+2026-12-06T23:04:06.2834473Z | GET    | ip=135.116.68.125  | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals?$filter=appId%20eq%20'00000003-0000-0000-c00
+2026-12-06T23:04:06.3755943Z | GET    | ip=135.116.68.125  | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/servicePrincipals/3fcf82bb-ea60-4761-b767-b43f9d2e3669/appRole
+2026-12-06T23:18:48.1939684Z | GET    | ip=135.116.68.125  | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/me?$select=displayName,userPrincipalName
+2026-12-06T23:18:48.2828497Z | GET    | ip=135.116.68.125  | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/applications/5e40f32a-d206-4c88-a4de-12b4536a1056?$select=id,a
+2026-12-06T23:20:06.6617303Z | POST   | ip=135.116.68.125  | sp=                                       | code=403  | https://graph.microsoft.com/v1.0/applications/5e40f32a-d206-4c88-a4de-12b4536a1056/addPassword
+2026-12-06T23:20:37.2370525Z | POST   | ip=135.116.68.125  | sp=                                       | code=403  | https://graph.microsoft.com/v1.0/applications/5e40f32a-d206-4c88-a4de-12b4536a1056/addPassword
+2026-12-06T23:21:53.2532398Z | GET    | ip=135.116.68.125  | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/directoryRoles?$select=displayName,id,roleTemplateId
+2026-12-06T23:21:53.4395343Z | GET    | ip=135.116.68.125  | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/me?$select=id,userPrincipalName
+2026-12-06T23:21:53.7110187Z | POST   | ip=135.116.68.125  | sp=                                       | code=204  | https://graph.microsoft.com/v1.0/directoryRoles/7b0152bb-33f5-4590-8d50-227b335886fc/members/$r
+2026-12-06T23:22:02.1465154Z | POST   | ip=135.116.68.125  | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/applications/5e40f32a-d206-4c88-a4de-12b4536a1056/addPassword
+2026-12-06T23:23:44.0753758Z | GET    | ip=135.116.68.125  | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/organization?$select=id,displayName
+2026-12-06T23:24:43.3623073Z | POST   | ip=135.116.68.125  | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/applications/5e40f32a-d206-4c88-a4de-12b4536a1056/addPassword
+2026-12-06T23:26:01.0011487Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/users?$top=999&$select=id,displayName,userPrincipalName,jobTit
+2026-12-06T23:26:01.1653918Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/users?$filter=jobTitle%20eq%20'Chief%20Executive%20Officer'&$s
+2026-12-06T23:26:01.4750413Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/users/48ce540e-b249-4ae7-83a8-5e0ed077369d/messages?$top=10&$s
+2026-12-06T23:26:01.9948321Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/users/48ce540e-b249-4ae7-83a8-5e0ed077369d/mailFolders?$top=20
+2026-12-06T23:26:02.8168066Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/48ce540e-b249-4ae7-83a8-5e0ed077369d/drive?$select=id,na
+2026-12-06T23:26:02.8469615Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/48ce540e-b249-4ae7-83a8-5e0ed077369d/drive/root/children
+2026-12-06T23:26:05.1669319Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites?search=*&$top=10
+2026-12-06T23:26:48.3084866Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/users/a.berg@mizanchain.com/messages?$top=5&$select=subject,fr
+2026-12-06T23:26:48.9697106Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/a.berg@mizanchain.com/drive?$select=id,name,driveType,qu
+2026-12-06T23:26:49.5705773Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/users/d.okafor@mizanchain.com/messages?$top=5&$select=subject,
+2026-12-06T23:26:50.1444345Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/d.okafor@mizanchain.com/drive?$select=id,name,driveType,
+2026-12-06T23:26:50.5649433Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/users/e.costa@mizanchain.com/messages?$top=5&$select=subject,f
+2026-12-06T23:26:50.7743793Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/e.costa@mizanchain.com/drive?$select=id,name,driveType,q
+2026-12-06T23:26:51.6155577Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/users/h.larsen@mizanchain.com/messages?$top=5&$select=subject,
+2026-12-06T23:26:51.8629748Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/h.larsen@mizanchain.com/drive?$select=id,name,driveType,
+2026-12-06T23:26:52.8517654Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/users/r.cruz@mizanchain.com/messages?$top=5&$select=subject,fr
+2026-12-06T23:26:53.0551019Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/r.cruz@mizanchain.com/drive?$select=id,name,driveType,qu
+2026-12-06T23:26:54.0017846Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/users/helpdesk.temp@mizanchain.com/messages?$top=5&$select=sub
+2026-12-06T23:26:55.0453361Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/users/helpdesk.temp@mizanchain.com/drive?$select=id,name,drive
+2026-12-06T23:26:55.7378637Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/users/helpdesk.temp@mizanchain.com/drive/root/children?$top=8&
+2026-12-06T23:26:56.2764078Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/cloudadmin@mizanchain.onmicrosoft.com/messages?$top=5&$s
+2026-12-06T23:26:56.5141086Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/cloudadmin@mizanchain.onmicrosoft.com/drive?$select=id,n
+2026-12-06T23:26:57.6096147Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites?search=*&$top=10
+2026-12-06T23:26:57.9270272Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,cdfe52d2-8e8e-4eb9-b0df-aab182
+2026-12-06T23:26:58.1247216Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/drives/b!0lL-zY6OuU6w36qxgn9DgQJiwdGcxFFHgyEuC2DIzpZ7mKNXhPFCS
+2026-12-06T23:26:58.4037936Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,385fef15-6864-4816-9e10-41fb37
+2026-12-06T23:26:58.6067265Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/drives/b!Fe9fOGRoFkieEEH7N9IATDl81DY6_axFo8E8iPQFhnXvoivrOxABT
+2026-12-06T23:26:58.7938852Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,32dd3ef2-a8ca-48a5-9a0d-551be4
+2026-12-06T23:26:58.9878621Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/drives/b!8j7dMsqopUiaDVUb5KnLlsQACYbxTrdPqzq9iNENjVEjti7dd-GqR
+2026-12-06T23:27:33.7773568Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=400  | https://graph.microsoft.com/v1.0/users/helpdesk.temp@mizanchain.com/drive/root?$expand=children
+2026-12-06T23:27:34.43511Z   | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/users/helpdesk.temp@mizanchain.com/drive/root/delta?$top=50
+2026-12-06T23:27:35.9019027Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites?search=*&$top=5
+2026-12-06T23:27:35.9088467Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=400  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,cdfe52d2-8e8e-4eb9-b0df-aab182
+2026-12-06T23:27:36.0873626Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,cdfe52d2-8e8e-4eb9-b0df-aab182
+2026-12-06T23:27:36.3402086Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/drives/b!0lL-zY6OuU6w36qxgn9DgQJiwdGcxFFHgyEuC2DIzpZ7mKNXhPFCS
+2026-12-06T23:27:36.3671209Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=400  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,385fef15-6864-4816-9e10-41fb37
+2026-12-06T23:27:36.544239Z  | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,385fef15-6864-4816-9e10-41fb37
+2026-12-06T23:27:36.7532943Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/drives/b!Fe9fOGRoFkieEEH7N9IATDl81DY6_axFo8E8iPQFhnXvoivrOxABT
+2026-12-06T23:27:36.7587699Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=400  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,32dd3ef2-a8ca-48a5-9a0d-551be4
+2026-12-06T23:27:36.9361971Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,32dd3ef2-a8ca-48a5-9a0d-551be4
+2026-12-06T23:27:37.130405Z  | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/drives/b!8j7dMsqopUiaDVUb5KnLlsQACYbxTrdPqzq9iNENjVEjti7dd-GqR
+2026-12-06T23:28:20.6368148Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/users/helpdesk.temp@mizanchain.com/drive?$select=id,name,quota
+2026-12-06T23:28:21.2709387Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/users/helpdesk.temp@mizanchain.com/drive/root/children?$top=10
+2026-12-06T23:28:21.4734634Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/helpdesk.temp@mizanchain.com/drive/special/documents/chi
+2026-12-06T23:28:21.5322729Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/users?$top=999&$select=id,userPrincipalName
+2026-12-06T23:28:21.5378643Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/b8783673-58b5-4c13-b51b-a2dacbb99543/drive?$select=id,qu
+2026-12-06T23:28:22.0728692Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/281e5e83-1b12-4049-a832-6c726c6fe02c/drive?$select=id,qu
+2026-12-06T23:28:22.2497577Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/8a045aed-07a5-471c-b8ea-5b7c579e07b9/drive?$select=id,qu
+2026-12-06T23:28:22.4295815Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/0b0d76e4-85aa-42cf-aee3-7979eeed4ccc/drive?$select=id,qu
+2026-12-06T23:28:22.4353095Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/9c945367-9682-496e-b109-02d4ffdef2fd/drive?$select=id,qu
+2026-12-06T23:28:22.4402553Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/c9c9af42-a522-4fca-884e-0bf1dbc96c56/drive?$select=id,qu
+2026-12-06T23:28:22.4449424Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/1c2a7a34-560a-413b-aa84-a57da4bbb4b0/drive?$select=id,qu
+2026-12-06T23:28:22.4495175Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/f8016fbf-318f-47e6-ac56-3895ddac464e/drive?$select=id,qu
+2026-12-06T23:28:22.6344676Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/users/79c28bdb-b9bd-4bc5-80d8-4bba44522965/drive?$select=id,qu
+2026-12-06T23:28:22.8202324Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/drives/b!eX-BABLmx0eFH8wZaz8scUHuFHoRlidKo6nsytwTVSmIOqDoBVe4T
+2026-12-06T23:28:23.0116951Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/7c51f18d-98af-41ba-8f94-d7b9442161d1/drive?$select=id,qu
+2026-12-06T23:28:23.1924453Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/e5f5edd8-c8bd-4fc4-8fa8-42322d7cdd2f/drive?$select=id,qu
+2026-12-06T23:28:23.3761079Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/65403314-902f-40f3-a3a8-78300bfab583/drive?$select=id,qu
+2026-12-06T23:28:23.5531274Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/7d934ad7-c96d-403a-9f31-74c26c79a3d2/drive?$select=id,qu
+2026-12-06T23:28:23.7306626Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/cb492705-d268-4da7-85d6-c6ea1fed19e4/drive?$select=id,qu
+2026-12-06T23:28:23.9068536Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/ca0b81a4-ae9d-4bf5-8a88-5c6793614bae/drive?$select=id,qu
+2026-12-06T23:28:24.0858321Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/ba87007c-63f3-415a-bf89-ef976abd1232/drive?$select=id,qu
+2026-12-06T23:28:24.0921378Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/48ce540e-b249-4ae7-83a8-5e0ed077369d/drive?$select=id,qu
+2026-12-06T23:28:24.292297Z  | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/f94d80f7-1747-4e09-8dc5-943b16bb67e3/drive?$select=id,qu
+2026-12-06T23:28:24.2976946Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/c34361ce-19da-4b03-8325-9cf0c2e72aec/drive?$select=id,qu
+2026-12-06T23:28:24.4689989Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/afabefc1-50df-401a-88d8-b70702e23aae/drive?$select=id,qu
+2026-12-06T23:28:24.6492426Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/163936e0-7941-437b-b9e2-c29914998909/drive?$select=id,qu
+2026-12-06T23:28:25.7593955Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites?search=*&$top=5
+2026-12-06T23:28:25.7593955Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites?search=*&$top=5
+2026-12-06T23:28:25.7593955Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites?search=*&$top=5
+2026-12-06T23:28:26.3078328Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,cdfe52d2-8e8e-4eb9-b0df-aab182
+2026-12-06T23:28:26.3078328Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,cdfe52d2-8e8e-4eb9-b0df-aab182
+2026-12-06T23:28:26.3078328Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,cdfe52d2-8e8e-4eb9-b0df-aab182
+2026-12-06T23:28:26.612798Z  | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,385fef15-6864-4816-9e10-41fb37
+2026-12-06T23:28:26.612798Z  | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,385fef15-6864-4816-9e10-41fb37
+2026-12-06T23:28:26.612798Z  | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,385fef15-6864-4816-9e10-41fb37
+2026-12-06T23:28:26.860479Z  | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,32dd3ef2-a8ca-48a5-9a0d-551be4
+2026-12-06T23:28:26.860479Z  | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,32dd3ef2-a8ca-48a5-9a0d-551be4
+2026-12-06T23:28:26.860479Z  | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,32dd3ef2-a8ca-48a5-9a0d-551be4
+2026-12-06T23:28:26.933176Z  | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/organization
+2026-12-06T23:28:26.933176Z  | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/organization
+2026-12-06T23:28:26.933176Z  | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/organization
+2026-12-06T23:29:05.8576337Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/groups?$top=50&$select=id,displayName,mail,groupTypes,visibili
+2026-12-06T23:29:51.9214796Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites?search=*&$top=5
+2026-12-06T23:29:52.4706128Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,cdfe52d2-8e8e-4eb9-b0df-aab182
+2026-12-06T23:29:52.7245203Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,cdfe52d2-8e8e-4eb9-b0df-aab182
+2026-12-06T23:29:52.986306Z  | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,cdfe52d2-8e8e-4eb9-b0df-aab182
+2026-12-06T23:29:53.5197147Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,385fef15-6864-4816-9e10-41fb37
+2026-12-06T23:29:53.79744Z   | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,385fef15-6864-4816-9e10-41fb37
+2026-12-06T23:29:54.0208867Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,385fef15-6864-4816-9e10-41fb37
+2026-12-06T23:29:54.2074621Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,32dd3ef2-a8ca-48a5-9a0d-551be4
+2026-12-06T23:29:54.4259189Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,32dd3ef2-a8ca-48a5-9a0d-551be4
+2026-12-06T23:29:54.6562909Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,32dd3ef2-a8ca-48a5-9a0d-551be4
+2026-12-06T23:29:54.7787006Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/users?$top=10&$select=id,userPrincipalName
+2026-12-06T23:29:54.8493654Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/users/b8783673-58b5-4c13-b51b-a2dacbb99543/manager?$select=dis
+2026-12-06T23:29:55.1588251Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/b8783673-58b5-4c13-b51b-a2dacbb99543/photo/$value
+2026-12-06T23:29:55.2217395Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/281e5e83-1b12-4049-a832-6c726c6fe02c/manager?$select=dis
+2026-12-06T23:29:55.4185047Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/281e5e83-1b12-4049-a832-6c726c6fe02c/photo/$value
+2026-12-06T23:29:55.4758046Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/8a045aed-07a5-471c-b8ea-5b7c579e07b9/manager?$select=dis
+2026-12-06T23:29:55.6447861Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/8a045aed-07a5-471c-b8ea-5b7c579e07b9/photo/$value
+2026-12-06T23:29:55.7126015Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/0b0d76e4-85aa-42cf-aee3-7979eeed4ccc/manager?$select=dis
+2026-12-06T23:29:55.9176588Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/0b0d76e4-85aa-42cf-aee3-7979eeed4ccc/photo/$value
+2026-12-06T23:29:55.9535908Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/9c945367-9682-496e-b109-02d4ffdef2fd/manager?$select=dis
+2026-12-06T23:29:56.145174Z  | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/9c945367-9682-496e-b109-02d4ffdef2fd/photo/$value
+2026-12-06T23:29:56.1848346Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/c9c9af42-a522-4fca-884e-0bf1dbc96c56/manager?$select=dis
+2026-12-06T23:29:56.3866492Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/c9c9af42-a522-4fca-884e-0bf1dbc96c56/photo/$value
+2026-12-06T23:29:56.464928Z  | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/1c2a7a34-560a-413b-aa84-a57da4bbb4b0/manager?$select=dis
+2026-12-06T23:29:56.6627294Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/1c2a7a34-560a-413b-aa84-a57da4bbb4b0/photo/$value
+2026-12-06T23:29:56.7234432Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/f8016fbf-318f-47e6-ac56-3895ddac464e/manager?$select=dis
+2026-12-06T23:29:56.9262783Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/f8016fbf-318f-47e6-ac56-3895ddac464e/photo/$value
+2026-12-06T23:30:37.5795267Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites?search=*&$top=5
+2026-12-06T23:30:37.7681255Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,cdfe52d2-8e8e-4eb9-b0df-aab182
+2026-12-06T23:30:38.0421701Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,cdfe52d2-8e8e-4eb9-b0df-aab182
+2026-12-06T23:30:38.307468Z  | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,385fef15-6864-4816-9e10-41fb37
+2026-12-06T23:30:38.5508711Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,385fef15-6864-4816-9e10-41fb37
+2026-12-06T23:30:38.8236825Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,385fef15-6864-4816-9e10-41fb37
+2026-12-06T23:30:39.0715751Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,385fef15-6864-4816-9e10-41fb37
+2026-12-06T23:30:39.3077587Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,385fef15-6864-4816-9e10-41fb37
+2026-12-06T23:30:39.5026876Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,385fef15-6864-4816-9e10-41fb37
+2026-12-06T23:30:39.6771663Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,32dd3ef2-a8ca-48a5-9a0d-551be4
+2026-12-06T23:30:39.9161662Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,32dd3ef2-a8ca-48a5-9a0d-551be4
+2026-12-06T23:30:39.9161662Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,32dd3ef2-a8ca-48a5-9a0d-551be4
+2026-12-06T23:30:40.1078868Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,32dd3ef2-a8ca-48a5-9a0d-551be4
+2026-12-06T23:30:40.1078868Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/sites/mizanchain.sharepoint.com,32dd3ef2-a8ca-48a5-9a0d-551be4
+2026-12-06T23:35:33.1127075Z | GET    | ip=37.27.52.19     | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/users?$top=999&$select=id,userPrincipalName,jobTitle,departmen
+2026-12-06T23:35:48.1423028Z | GET    | ip=135.116.68.125  | sp=                                       | code=200  | https://graph.microsoft.com/v1.0/applications/5e40f32a-d206-4c88-a4de-12b4536a1056?$select=id,d
+2026-12-06T23:38:03.9170837Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/users?$filter=jobTitle%20eq%20'Chief%20Executive%20Officer'&$s
+2026-12-06T23:38:03.9524583Z | GET    | ip=135.116.68.125  | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=404  | https://graph.microsoft.com/v1.0/users/48ce540e-b249-4ae7-83a8-5e0ed077369d/drive?$select=id
+2026-12-06T23:53:31.2876128Z | GET    | ip=37.27.52.19     | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/directoryObjects/9c945367-9682-496e-b109-02d4ffdef2fd
+2026-12-06T23:53:31.5869064Z | GET    | ip=37.27.52.19     | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/directoryObjects/c6f9d191-3978-4dd8-bb75-e6a83de51631
+2026-12-06T23:53:31.8554265Z | GET    | ip=37.27.52.19     | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/directoryObjects/604bd84d-c8ad-4ea1-b720-1847cd006790
+2026-12-06T23:53:32.1357186Z | GET    | ip=37.27.52.19     | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/directoryObjects/782c556c-af34-415b-be50-660359cdeb8d
+2026-12-06T23:53:40.6933282Z | GET    | ip=37.27.52.19     | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/directoryObjects/ff049ece-f122-4310-8f13-b2b0456b37c3
+2026-12-06T23:53:40.9807434Z | GET    | ip=37.27.52.19     | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/directoryObjects/ea77f105-4f54-4990-be51-5fc1aa0555ac
+2026-12-06T23:53:41.2606667Z | GET    | ip=37.27.52.19     | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/directoryObjects/fab5487a-b345-4ec5-b8eb-ca55c3e706bc
+2026-12-06T23:53:41.561565Z  | GET    | ip=37.27.52.19     | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/directoryObjects/631a4f17-a98c-49f9-a8df-fe41bacdecdf
+2026-12-06T23:53:41.8179852Z | GET    | ip=37.27.52.19     | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/directoryObjects/c416093b-fe98-4f80-a311-beb03396ad66
+2026-12-06T23:53:42.0992016Z | GET    | ip=37.27.52.19     | sp=6cb11008-6880-4974-9f46-8a3fe0bd1bb7   | code=200  | https://graph.microsoft.com/v1.0/directoryObjects/f1192294-dd33-4e57-921a-f1c0cc0efb22
+
+## EntraIdSignInEvents - credential spray / outcomes from C2 37.27.52.19 & 135.116.68.125
+2026-12-06T19:23:35.3384266Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=curl/7.88.1
+2026-12-06T19:23:41.9411448Z | r.cruz@mizanchain.com                | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=curl/7.88.1
+2026-12-06T19:23:43.2805008Z | h.larsen@mizanchain.com              | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=curl/7.88.1
+2026-12-06T19:25:23.3356Z    | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=Python-urllib/3.12
+2026-12-06T19:25:24.3316021Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=Python-urllib/3.12
+2026-12-06T19:25:25.2828361Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=Python-urllib/3.12
+2026-12-06T19:25:26.1680121Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=Python-urllib/3.12
+2026-12-06T19:25:27.0342451Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=Python-urllib/3.12
+2026-12-06T19:25:27.9769419Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=Python-urllib/3.12
+2026-12-06T19:25:28.8772164Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=Python-urllib/3.12
+2026-12-06T19:25:29.8741379Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=Python-urllib/3.12
+2026-12-06T19:25:30.8615173Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=Python-urllib/3.12
+2026-12-06T19:25:31.8552926Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=Python-urllib/3.12
+2026-12-06T19:25:32.7214672Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:26:38.0920184Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:27:43.4868609Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:28:48.6938363Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:29:53.9355112Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:30:59.1708917Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:32:04.4285964Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:33:09.6771059Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:34:56.3830807Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:36:01.8143905Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:37:07.1417676Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:38:12.489146Z  | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:39:17.8271502Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:40:23.1641853Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:41:28.4112972Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:42:33.7627284Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:43:39.0454621Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:44:44.3200534Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:45:49.7320789Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:46:53.7106216Z | r.cruz@mizanchain.com                | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=Python-urllib/3.12
+2026-12-06T19:46:55.0189951Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:46:55.06164Z   | r.cruz@mizanchain.com                | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=Python-urllib/3.12
+2026-12-06T19:47:00.585969Z  | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:48:00.2645765Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:49:05.5046332Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:50:10.8330713Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:51:16.0454636Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:52:21.2520943Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:53:26.4960978Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:54:31.9511998Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:55:37.4050903Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:56:42.7296314Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:57:48.2195189Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:58:53.5791999Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T19:59:59.0645568Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:01:04.5099632Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:02:09.8660143Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:03:15.3207389Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:04:20.6793511Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:05:25.9933346Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:06:31.378898Z  | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:07:36.6637569Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:08:41.8893612Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:09:47.224953Z  | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:10:52.5440189Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:11:57.8907408Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:13:03.1888097Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:14:08.5103305Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:15:13.7758669Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:16:19.0051308Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:17:24.3642801Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:18:29.627995Z  | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:19:34.8897654Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:20:40.1484731Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:21:45.4996731Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:22:50.9711366Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:23:56.2934678Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:25:01.7386529Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:26:07.0915123Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:27:12.4006148Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:28:17.7449481Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:29:23.0318963Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:30:28.2998766Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:31:33.7030153Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:32:38.9309982Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:33:44.278403Z  | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:34:49.600395Z  | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:35:54.9186809Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:37:00.2177375Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:38:05.5300457Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:39:10.7463821Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:40:16.0897103Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:41:21.4366018Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:42:26.7241901Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:43:32.2052017Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:44:37.5111303Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:45:42.8608088Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:46:48.2459635Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:47:53.6130221Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:48:58.8876473Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:50:04.1238555Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:51:09.4745403Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:52:14.7050812Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:53:19.9956029Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:54:25.2398381Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:55:30.6037692Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:56:35.8696126Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:57:41.2035961Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:58:25.9174802Z | helpdesk.temp@mizanchain.com         | ip=37.27.52.19     | Microsoft Azure CLI            | err=0       | ua=curl/7.88.1
+2026-12-06T20:58:32.3167681Z | helpdesk.temp@mizanchain.com         | ip=37.27.52.19     | Microsoft Azure CLI            | err=0       | ua=curl/7.88.1
+2026-12-06T20:58:46.5312602Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T20:59:51.7759412Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T21:00:46.1188535Z | helpdesk.temp@mizanchain.com         | ip=37.27.52.19     | Microsoft Azure CLI            | err=0       | ua=curl/7.88.1
+2026-12-06T21:00:46.5604113Z | helpdesk.temp@mizanchain.com         | ip=37.27.52.19     | Microsoft Teams                | err=0       | ua=curl/7.88.1
+2026-12-06T21:00:46.8280853Z | helpdesk.temp@mizanchain.com         | ip=37.27.52.19     | Microsoft Graph Command Line Tools | err=65001   | ua=curl/7.88.1
+2026-12-06T21:00:47.1360346Z | helpdesk.temp@mizanchain.com         | ip=37.27.52.19     | Azure Active Directory PowerShell | err=0       | ua=curl/7.88.1
+2026-12-06T21:00:47.4553604Z | helpdesk.temp@mizanchain.com         | ip=37.27.52.19     | Microsoft Office               | err=0       | ua=curl/7.88.1
+2026-12-06T21:00:55.8049242Z | helpdesk.temp@mizanchain.com         | ip=37.27.52.19     | Azure Active Directory PowerShell | err=0       | ua=curl/7.88.1
+2026-12-06T21:00:57.0921309Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T21:02:02.4033256Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T21:02:33.4452844Z | helpdesk.temp@mizanchain.com         | ip=37.27.52.19     | Microsoft Office               | err=0       | ua=curl/7.88.1
+2026-12-06T21:03:07.718021Z  | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T21:03:07.718021Z  | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T21:03:07.718021Z  | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T21:04:13.1244275Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T21:05:18.5184122Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T21:06:23.7760281Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T21:07:29.122647Z  | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T21:07:29.4732952Z | adm.r.cruz@mizanchain.com            | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=curl/7.88.1
+2026-12-06T21:08:34.6028235Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T21:09:39.9955595Z | e.costa@mizanchain.com               | ip=37.27.52.19     | Microsoft Azure CLI            | err=50053   | ua=Python-urllib/3.12
+2026-12-06T21:09:46.7053517Z | adm.r.cruz@mizanchain.com            | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=curl/7.88.1
+2026-12-06T21:13:04.6083674Z | adm.r.cruz@mizanchain.com            | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=curl/7.88.1
+2026-12-06T21:13:34.9021136Z | adm.r.cruz@mizanchain.com            | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=curl/7.88.1
+2026-12-06T21:14:05.1904433Z | adm.r.cruz@mizanchain.com            | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=curl/7.88.1
+2026-12-06T21:14:35.5359322Z | adm.r.cruz@mizanchain.com            | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=curl/7.88.1
+2026-12-06T21:15:05.9913502Z | adm.r.cruz@mizanchain.com            | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=curl/7.88.1
+2026-12-06T21:15:36.2899423Z | adm.r.cruz@mizanchain.com            | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=curl/7.88.1
+2026-12-06T21:17:43.2497994Z | adm.r.cruz@mizanchain.com            | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=curl/7.88.1
+2026-12-06T21:17:52.6382326Z | adm.r.cruz@mizanchain.com            | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=curl/7.88.1
+2026-12-06T21:23:22.8206663Z | adm.r.cruz@mizanchain.com            | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=curl/7.88.1
+2026-12-06T21:27:33.2445207Z | adm.r.cruz@mizanchain.com            | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=curl/7.88.1
+2026-12-06T21:27:58.5670381Z | adm.r.cruz@mizanchain.com            | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=curl/7.88.1
+2026-12-06T21:28:23.8168135Z | adm.r.cruz@mizanchain.com            | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=curl/7.88.1
+2026-12-06T21:28:49.0639796Z | adm.r.cruz@mizanchain.com            | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=curl/7.88.1
+2026-12-06T21:29:14.3087533Z | adm.r.cruz@mizanchain.com            | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=curl/7.88.1
+2026-12-06T21:29:39.6494525Z | adm.r.cruz@mizanchain.com            | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=curl/7.88.1
+2026-12-06T21:30:04.8906322Z | adm.r.cruz@mizanchain.com            | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=curl/7.88.1
+2026-12-06T21:30:30.1635893Z | adm.r.cruz@mizanchain.com            | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=curl/7.88.1
+2026-12-06T21:30:55.5235224Z | adm.r.cruz@mizanchain.com            | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=curl/7.88.1
+2026-12-06T21:31:20.9516581Z | adm.r.cruz@mizanchain.com            | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=curl/7.88.1
+2026-12-06T22:33:17.5084517Z | cloudadmin@mizanchain.onmicrosoft.com | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=Python-urllib/3.12
+2026-12-06T22:33:18.7726656Z | cloudadmin@mizanchain.onmicrosoft.com | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=Python-urllib/3.12
+2026-12-06T22:33:20.097819Z  | cloudadmin@mizanchain.onmicrosoft.com | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=Python-urllib/3.12
+2026-12-06T22:33:21.36887Z   | cloudadmin@mizanchain.onmicrosoft.com | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=Python-urllib/3.12
+2026-12-06T22:33:22.6401957Z | cloudadmin@mizanchain.onmicrosoft.com | ip=37.27.52.19     | Microsoft Azure CLI            | err=50126   | ua=Python-urllib/3.12
+2026-12-06T22:47:29.7775345Z | helpdesk.temp@mizanchain.com         | ip=37.27.52.19     | Microsoft Azure CLI            | err=0       | ua=Python-urllib/3.12
+2026-12-06T22:54:55.8489525Z | adm.r.cruz@mizanchain.com            | ip=37.27.52.19     | Microsoft Azure CLI            | err=50079   | ua=Python-urllib/3.12
+2026-12-06T22:59:17.3505479Z | adm.r.cruz@mizanchain.com            | ip=135.116.68.125  | Microsoft Azure CLI            | err=0       | ua=Mozilla/5.0 (Windows NT; Win
+2026-12-06T23:00:18.2210226Z | adm.r.cruz@mizanchain.com            | ip=135.116.68.125  | Microsoft Azure CLI            | err=0       | ua=Mozilla/5.0 (Windows NT; Win
+2026-12-06T23:04:39.4305849Z | helpdesk.temp@mizanchain.com         | ip=37.27.52.19     | Microsoft Azure CLI            | err=50079   | ua=Python-urllib/3.12
+2026-12-06T23:06:28.7592512Z | helpdesk.temp@mizanchain.com         | ip=135.116.68.125  | Microsoft Azure CLI            | err=50079   | ua=Mozilla/5.0 (Windows NT; Win
+2026-12-06T23:21:08.3311269Z | helpdesk.temp@mizanchain.com         | ip=135.116.68.125  | Microsoft Azure CLI            | err=50079   | ua=Mozilla/5.0 (Windows NT; Win
+2026-12-06T23:21:53.1103633Z | adm.r.cruz@mizanchain.com            | ip=135.116.68.125  | Microsoft Azure CLI            | err=0       | ua=Mozilla/5.0 (Windows NT; Win
+2026-12-06T23:24:12.4374838Z | adm.r.cruz@mizanchain.com            | ip=135.116.68.125  | Microsoft Azure CLI            | err=0       | ua=Mozilla/5.0 (Windows NT; Win
+2026-12-06T23:56:56.2569033Z | cloudadmin@mizanchain.onmicrosoft.com | ip=135.116.68.125  | Microsoft Azure CLI            | err=50126   | ua=Mozilla/5.0 (Windows NT; Win
+2026-12-06T23:56:56.2569033Z | cloudadmin@mizanchain.onmicrosoft.com | ip=135.116.68.125  | Microsoft Azure CLI            | err=50126   | ua=Mozilla/5.0 (Windows NT; Win
+2026-12-06T23:56:56.3677426Z | cloudadmin@mizanchain.onmicrosoft.com | ip=135.116.68.125  | Microsoft Azure CLI            | err=50126   | ua=Mozilla/5.0 (Windows NT; Win
+2026-12-06T23:56:56.7626248Z | j.doe@mizanchain.com                 | ip=135.116.68.125  | Microsoft Azure CLI            | err=50126   | ua=Mozilla/5.0 (Windows NT; Win
+2026-12-06T23:56:56.8400975Z | j.doe@mizanchain.com                 | ip=135.116.68.125  | Microsoft Azure CLI            | err=50126   | ua=Mozilla/5.0 (Windows NT; Win
+2026-12-06T23:56:56.9546504Z | n.tanaka@mizanchain.com              | ip=135.116.68.125  | Microsoft Azure CLI            | err=50126   | ua=Mozilla/5.0 (Windows NT; Win
+2026-12-06T23:56:57.1070071Z | n.tanaka@mizanchain.com              | ip=135.116.68.125  | Microsoft Azure CLI            | err=50126   | ua=Mozilla/5.0 (Windows NT; Win
+2026-12-06T23:56:57.2655533Z | cloudadmin@mizanchain.onmicrosoft.com | ip=135.116.68.125  | Microsoft Azure CLI            | err=50126   | ua=Mozilla/5.0 (Windows NT; Win
+2026-12-06T23:56:57.5537985Z | cloudadmin@mizanchain.onmicrosoft.com | ip=135.116.68.125  | Microsoft Azure CLI            | err=50126   | ua=Mozilla/5.0 (Windows NT; Win
+2026-12-06T23:57:28.4977054Z | cloudadmin@mizanchain.onmicrosoft.com | ip=135.116.68.125  | Microsoft Azure CLI            | err=50126   | ua=curl/8.21.0
+2026-12-06T23:57:58.9568743Z | cloudadmin@mizanchain.onmicrosoft.com | ip=135.116.68.125  | Microsoft Azure CLI            | err=50126   | ua=curl/8.21.0
+2026-12-06T23:57:59.380248Z  | cloudadmin@mizanchain.onmicrosoft.com | ip=135.116.68.125  | Microsoft Azure CLI            | err=50126   | ua=curl/8.21.0

@@ -1,0 +1,40 @@
+MDE docs scanned: 145390
+
+== detectionStatus values ==
+  124124  Detected
+   21266  None
+
+== action values ==
+  145390  None
+
+== event.severity ==
+   58859  47
+   58591  21
+   27940  73
+
+== top (message,detectionStatus) ==
+  10171  [Detected] Suspicious decoding of encoded content into script
+   9559  [Detected] Suspicious script launched
+   8408  [Detected] Suspicious file dropped and launched
+   7026  [Detected] Suspicious process executed by a network service
+   5781  [Detected] Obfuscation or deobfuscation activity
+   5256  [Detected] Suspicious process collected data from local system
+   5003  [Detected] Potential human-operated malicious activity
+   4907  [Detected] Suspicious process launched by service
+   4656  [Detected] Possible web server post-exploitation activity
+   4649  [Detected] Possible web shell file and post-exploitation activity
+   3914  [Detected] Suspicious piped command launched
+   3589  [Detected] Suspicious communication with a remote target
+   3269  [Detected] Malicious credential theft tool execution detected
+   3241  [None] Suspicious decoding of encoded content into script
+   3093  [Detected] Suspicious shell command execution
+   2860  [None] Azure RunScript used to deploy malicious code
+   2805  [Detected] Mimikatz credential theft tool
+   2762  [Detected] Suspicious file or information obfuscation detected
+   2262  [Detected] Suspicious Python command-line execution
+   2108  [Detected] Suspicious behavior by cmd.exe was observed
+   2069  [Detected] Remote exfiltration activity
+   1840  [Detected] Suspicious file or content ingress
+   1708  [Detected] Possible use of the Rubeus kerberoasting tool
+   1620  [None] Malicious credential theft tool execution detected
+   1609  [Detected] An active 'Kekeo' malware was detected
