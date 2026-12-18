@@ -101,7 +101,7 @@ channels**, not just host-to-host SMB/RDP. The five planes and their pivots:
 
 ### 3.2 Management plane (Azure) — the main lateral mechanism
 The actor **did not roam host-to-host** for the fleet-wide stage: the compromised **`MizanPay-Deploy` service
-principal** (Virtual Machine Contributor) issued **1,646 `runCommand/action`** operations that delivered
+principal** (Virtual Machine Contributor) issued **1,644 `runCommand/action`** operations (1,646 runCommand-family, incl. 2 writes) that delivered
 `scriptNN.ps1` to **every VM** and executed as `MIZAN\SYSTEM` — no SMB/WinRM trail (T1651). First action
 **19:43:33 on web01**; targets fs01 534, web01 475, dc01 209, ws02 143, … (all 11 hosts). This is how the actor
 re-entered the fleet *after* leaving no on-host persistence. (`[AZ]` `AzureActivity.jsonl`; F12/F24.)
@@ -227,7 +227,7 @@ Defender for Endpoint** instead, and **nothing was ever blocked**.
 | `mizan-stop-2-linux-cloud-auth` | 29 | 18:10:20 (k8s01 baseline) | Linux host → Entra/Azure sign-in/management | Yes |
 | `mizan-adcs-offensive-tooling` | 41 | **20:30:51** (web01) | `Certify.exe` executed | Yes — after ESC1 already began |
 | `mizan-adcs-esc1-san-mismatch` | 12 | **20:33:48** (ca01) | certificate issued for another identity | Yes |
-| `mizan-adcs-esc1-template-request` | 12 | **20:34:27** (ca01) | request on vulnerable `MizanVPNUser` template | Yes |
+| `mizan-adcs-esc1-template-request` | 13 | **20:34:27** (ca01) | request on vulnerable `MizanVPNUser` template | Yes |
 | `mizan-adcs-pkinit-any` | 46 | 18:09:41 (machine-account baseline); attacker PKINIT **21:03** | certificate logon (PKINIT) | Yes (with baseline noise) |
 | `mizan-adcs-pkinit-privileged` | 1 | **21:03:45** (dc01) | PKINIT as a privileged account (`adm.r.cruz`) | Yes |
 | `mizan-adcs-esc1-chain` | 3 | **21:04:09** | vulnerable-template cert **followed by** a cert logon | Yes |

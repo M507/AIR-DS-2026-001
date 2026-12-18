@@ -164,3 +164,28 @@ additional-phase trees. Full detail: `reporting/internal/qa_report.md`.
   out of scope of a read-only review.
 
 **Outcome:** no Critical or High issue remains unresolved in the client-facing deliverable.
+
+---
+
+## Independent validation pass (AIR-DS-2026-001, Phase 11)
+
+An **independent, adversarial** re-derivation of the material claims was performed directly from raw source
+(`ELK Logs/`, `Azure Logs/`, window slices, `evidence/`, `derived/`) — see `task_plan.md` §Phase 11 and
+`progress.md` pass 5. Backlog **V-01…V-24** adjudicated. Four corrections were applied in place (E-1…E-4):
+
+- **E-1** `findings.md` v1.1 addendum item (3): the claim that the `SYSTEM`-hive value **19,472,610 B** was
+  "a typo" is **wrong** — both figures are valid vantages (on-disk/Zeek 19,472,384 B; IIS response framing
+  19,472,610 B), exactly as for `ntds.dit`. Reworded.
+- **E-2** `findings.md` F1: added the App-Gateway vs IIS-vantage figures and the **contested-attribution**
+  caveat for the `/admin/Default.aspx` burst (consistency with `IR_Report.md` §12.2 n.16).
+- **E-3** RunCommand label corrected to **1,644 `runCommand/action`** (+2 write = 1,646 family) in the
+  F5/F24 sections of `findings.md`, `IR_Report.md`, `reporting/IR_Report.md`, and in `Qs_answers.md` /
+  `attack_mapping.md`.
+- **E-4** `Qs_answers.md` §6.1: `mizan-adcs-esc1-template-request` count **12 → 13** (raw tally; reconciles
+  the Q6 table sum to 965).
+
+Claims **re-confirmed** from raw source: corpus 47 streams / 24,139,154 docs; alerts 965 / 16 rules;
+WAF 112,380 rows / 112,185 from C2 / Matched 109,173 / Detected 3,012; MDE 322,818 docs / 145,390 window /
+Detected 124,124 / None 21,266 / `action=null` / 239 unique; six storage blobs + 51 `runcommands/DELETE`;
+`cloudadmin` ROPC `50126` throughout. Residual and out-of-scope items are recorded in `task_plan.md`; none
+changes a headline verdict.

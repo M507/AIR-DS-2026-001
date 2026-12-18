@@ -13,7 +13,9 @@ Derived evidence copies: `investigation/evidence/*.jsonl` (each record carries `
 > Appendix F**. Material corrections folded into v1.1: (1) **DCSync is host-scoped** — remote attempts
 > failed (RPC 1825) but a **local SYSTEM DCSync on dc01 succeeded**, so `krbtgt` reset is mandatory;
 > (2) `ntds.dit` transferred = **100,663,296 B** (IIS response framing 100,663,523 B); (3) the `SYSTEM`
-> hive was **19,472,384 B** (a prior 19,472,610 B figure was a typo); (4) the `/admin/Default.aspx` burst
+> hive was **19,472,384 B** on disk (IIS response framing **19,472,610 B** — the *same* transfer-framing
+> effect as `ntds.dit`, **not** a typo: DF-46/NF-08 record 19,472,384 B on disk/on the wire, the IIS
+> access log records 19,472,610 B; both figures are correct in their own vantage); (4) the `/admin/Default.aspx` burst
 > differs by vantage (84,668 AppGW vs 21,167 IIS) and its attribution is **contested**; (5) the Elastic
 > sink is `es.agentic-ir.com`. No credential values are recorded in this register.
 
@@ -36,7 +38,7 @@ Derived evidence copies: `investigation/evidence/*.jsonl` (each record carries `
 **Evidence:** `logs-azure.application_gateway-mizan.window.jsonl` (137,385 records), `logs-iis.access-mizan.window.jsonl` (30,106), `logs-mizanpay.upload-mizan.window.jsonl` (164), `evidence/iis_webshell.jsonl`, `derived/appgw_attacker_uris.txt`.
 
 - Application Gateway received **137,329 requests from `37.27.52.19`** in the window; the only other client was the gateway's own `20.240.246.0` (56). `37.27.52.19` is therefore the sole external client. (`logs-azure.application_gateway-mizan.window.jsonl`; `derived/appgw_attacker_uris.txt`).
-- **84,668 requests to `/admin/Default.aspx`** from `37.27.52.19` between 19:03:19 and 19:21:26 (HTTP 200) — path brute-force / auth enumeration of an admin interface.
+- **84,668 requests to `/admin/Default.aspx`** from `37.27.52.19` between 19:03:19 and 19:21:26 (HTTP 200) — path brute-force / auth enumeration of an admin interface. *(App-Gateway vantage; the IIS host-side count of `/admin/Default.aspx` HTTP-200s is **21,167** — a different vantage. The **attribution of this burst is contested** — attacker scan vs App-Gateway health-probe / lab load generator — see `correlation/` and `IR_Report.md` §12.2 note 16.)*
 - **SQL injection** via `/Track.aspx?ref=...` (routed internally to `mizanpay-api` `/api/track`): thousands of `UNION SELECT ... FROM artex_out` payloads plus stacked-query **`COPY ... FROM PROGRAM 'sh -c "sh /tmp/pl.sh ..."'`** (PostgreSQL `COPY FROM PROGRAM` RCE on the DB backend). Distinct payloads: 1,588. Key stages:
   - `19:13:33–19:26:49` `artex_out` / `i144_out` enumeration;
   - `21:23–21:25` `DELETE FROM artex_out` + `UNION SELECT string_agg(line...)` (OS command output retrieval);
@@ -165,7 +167,7 @@ The requester supplied an arbitrary `subject`/`SAN` → classic **ESC1** misconf
 
 **Evidence:** `logs-azure.activitylogs-mizan.window.jsonl`, `evidence/ps_attacker_scripts.jsonl`, `evidence/sysmon_attacker_procs.jsonl`.
 
-- Attacker service principal **`MizanPay-Deploy`** (appId `91327cda-a569-45cc-b2f2-1cf56d56ce05`, spId `782c556c-af34-415b-be50-660359cdeb8d`, role **Virtual Machine Contributor** on `rg-prod-compute`) executed **1,646 `RUNCOMMAND/ACTION`** operations across the fleet — from `135.116.68.125` (first, 19:43:33 on WEB01) and `37.27.52.19` (last DC01 failure 2026-12-07T01:17:18, `VMExtensionProvisioningTimeout`). Per-host RunCommand counts (started/completed): FS01 534/540, WEB01 475/490, DC01 209/243, WS02 143/149, others smaller.
+- Attacker service principal **`MizanPay-Deploy`** (appId `91327cda-a569-45cc-b2f2-1cf56d56ce05`, spId `782c556c-af34-415b-be50-660359cdeb8d`, role **Virtual Machine Contributor** on `rg-prod-compute`) executed **1,646 `runCommand` operations** (Sentinel in-window ≥18:46Z: **1,644 `RUNCOMMAND/ACTION`** + 2 `RUNCOMMAND/WRITE`) across the fleet — from `135.116.68.125` (first, 19:43:33 on WEB01) and `37.27.52.19` (last DC01 failure 2026-12-07T01:17:18, `VMExtensionProvisioningTimeout`). Per-host RunCommand counts (started/completed): FS01 534/540, WEB01 475/490, DC01 209/243, WS02 143/149, others smaller.
 - **How the SP credential was obtained:** at **19:40:30Z** the web shell ran, as `IIS APPPOOL\MizanPay` (parent `w3wp.exe`), `findstr /s /i /m "MizanPay-Deploy" C:\inetpub\*.config C:\inetpub\*.json C:\inetpub\*.ps1 C:\inetpub\*.yml C:\AzureData\* C:\Temp\* C:\ProgramData\*.json` — a targeted filesystem hunt for the service-principal secret on the compromised web host. The first SP ARM sign-in followed at 19:42:02 and the first RunCommand at 19:43:33. (`logs-system.security` L1146516/L1146518; `logs-windows.sysmon_operational` eid 1 PID 5364, `sha256 867816f8a714a87f5f573ebbe3a526931fbe787cc03b4ec7ac8a970c9d8c0264`.)
 - RunCommand scripts land in `C:\Packages\Plugins\Microsoft.CPlat.Core.RunCommandWindows\1.1.23\Downloads\scriptNN.ps1` and run as `MIZAN\SYSTEM` (confirmed in PowerShell 4104/4103 and Sysmon).
 - Representative attacker RunCommand scripts (full text in `evidence/ps_attacker_scripts.jsonl`):
@@ -536,7 +538,7 @@ Two independent control-plane sources corroborate F5 and add the caller-IP and c
 | `activity-log/*.json` (3–7 Dec, production+security) | 4,505 | 3,977 (action) + 261 delete + 259 write + 8 read | 1,652 by SP `782c556c`, 2,853 by `cloudadmin` |
 
 - **Caller IPs (Sentinel `AzureActivity.CallerIpAddress`): `37.27.52.19` = 1,633 (C2), `5.30.164.213` = 1,583 (legitimate cloudadmin provisioning), `135.116.68.125` = 13.**
-- **Attack-window (`≥18:46Z`) = 1,646 `runCommand/action`, ALL by the `MizanPay-Deploy` SP, caller IP `37.27.52.19`** (`evidence/azure_runcommand.txt`); first attacker RunCommand **19:43:33Z on web01** — immediately after the `findstr`-recovered SP secret (19:40:30) and the IMDS token theft. Targets: **fs01 534, web01 475, dc01 209/215, ws02 143, …**
+- **Attack-window (`≥18:46Z`) = 1,644 `runCommand/action` (+ 2 `runCommand/write` = 1,646 runCommand-family), ALL by the `MizanPay-Deploy` SP — caller IPs `37.27.52.19` (1,631) and `135.116.68.125` (13)** (`evidence/azure_runcommand.txt`); first attacker RunCommand **19:43:33Z on web01** — immediately after the `findstr`-recovered SP secret (19:40:30) and the IMDS token theft. Targets: **fs01 534, web01 475, dc01 209/215, ws02 143, …**
 - **Cleanup evidence:** 51 `…/runcommands/{DELETE}` operations (Sentinel) and the collected ARM snapshot `azure-state/vm-run-commands.json` is **empty for every VM** — i.e. the actor extended/deleted the RunCommand extensions after use, so the *live* resource state no longer shows the abuse; only the Activity Log retains it.
 
 **Assessment:** Confirms and *reconciles* F5: the attacker's fleet-wide SYSTEM execution was issued entirely by the compromised `MizanPay-Deploy` service principal from the C2 IP, and the actor cleaned up the RunCommand extension state afterwards. **Confidence: High.**

@@ -243,8 +243,8 @@ Volatility resolved the kernel on the padded, read-only ws01 image: **Windows bu
 - **Analysis:** The `Operation`/`Substatus` JSON is the Azure RunCommand extension result format; its
   `StdOut` (`kubeconfig`/`kubectl` presence, "to-do lines: 2/2") is a **recon checklist** across the
   fleet — matching the operator's automated RunCommand playbook.
-- **Corroboration:** prior F5 (1,646 `RUNCOMMAND/ACTION` operations fleet-wide) and F12 (reconstructed
-  RunCommand playbook).
+- **Corroboration:** prior F5 (1,646 `runCommand` operations fleet-wide — 1,644 `RUNCOMMAND/ACTION` + 2
+  `RUNCOMMAND/WRITE`; see the F5/F24 correction) and F12 (reconstructed RunCommand playbook).
 - **Assessment:** Memory shows the customer-facing result of the Azure RunCommand abuse, corroborating
   it from the endpoint side. **MITRE:** T1059.001, T1106.
 

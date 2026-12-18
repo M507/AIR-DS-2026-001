@@ -167,3 +167,56 @@
 
 ### Final (pass 4)
 - Findings **F0–F28**; deliverables (`findings.md`, `timeline.md` [`[HOST]`+`[AZ]`], `attack_mapping.md`, `data_sources.md`, `queries.md` §15/§16, `report.md` §1–§11, `entity_inventory.md`, `task_plan.md`, `progress.md`) consistent and cross-referenced; derived evidence in `evidence/azure_*.txt`.
+
+---
+
+## Session (pass 5 — independent DFIR validation & remediation)
+
+### Current Status
+- **Phase:** 11 — Independent validation (adversarial verification layer); see `task_plan.md` Phase 11.
+- **Status:** COMPLETE. Backlog **V-01…V-24** adjudicated; **4 corrections applied in place** (E-1…E-4). No raw evidence touched; not committed.
+
+### Method
+- Re-derived material claims **directly from raw source** (`ELK Logs/`, `Azure Logs/`, window slices,
+  `evidence/`, `derived/`) **before** reading the reports' figures, to avoid anchoring.
+- Each verdict: claim decomposition → independent re-derivation → provenance/independence test →
+  falsification attempt → anti-misattribution test → §9.11 grading → §3.4 bias self-audit → surgical edit.
+
+### Key re-derivations (raw source → result)
+- **Corpus:** 47 streams / 24,139,154 docs (manifest sum) = expected. `security-alerts.ndjson` = **965 alerts / 16 rule_ids**.
+- **AppGW/IIS edge:** AppGW window 137,385 rows (137,329 from `37.27.52.19`, 56 from `20.240.246.0`); IIS window 30,106 rows; `/admin/Default.aspx` = **84,668 AppGW / 21,167 IIS** (two vantages).
+- **RunCommand (`AzureActivity.jsonl`):** in-window (≥18:46Z) **1,644 `RUNCOMMAND/ACTION`** + 2 `RUNCOMMAND/WRITE` = **1,646 family** (649/650 distinct correlationIds); all-time 3,125 action / 3,229 family; caller IPs in-window 37.27.52.19 1,631 / 135.116.68.125 13. (ELK `logs-azure.activitylogs` window starts 18:00 → action 1,774.)
+- **WAF (`AGWFirewallLogs.jsonl`):** 112,380 rows; 112,185 from C2; `Matched` 109,173 / `Detected` 3,012.
+- **MDE:** raw 322,818 docs; window 145,390; `detectionStatus` Detected 124,124 / None 21,266; `action=null` for all; 239 unique window detections.
+- **ntds.dit / SYSTEM:** IIS framing 100,663,523 / 19,472,610 B vs on-disk 100,663,296 / 19,472,384 B — **two vantages of the same fetch, not discrepancies** (`evidence/iis_webshell.jsonl` @20:34:00/04Z).
+- **Storage blobs:** six `stmizanbackups/nightly/*` pulled 20:00:46–48 via SAS (`ResponseBodySize` 17,269 etc.); 51 `runcommands/DELETE`.
+- **`cloudadmin` ROPC:** all attempts `50126` (invalid) — theft **contradicted** (D-01/C-24 as documented).
+
+### Corrections applied (details in `task_plan.md` §Phase 11)
+- **E-1** `findings.md` addendum item (3): the "19,472,610 was a typo" claim is **wrong** — both SYSTEM-hive figures are valid vantages → reworded.
+- **E-2** `findings.md` F1: added the App-IIS-vantage figure + contested-attribution caveat, matching `IR_Report.md` §12.2 n.16.
+- **E-3** RunCommand label "1,646 `RUNCOMMAND/ACTION`" → **1,644 action (+2 write = 1,646 family)** in `findings.md` F5/F24, `IR_Report.md` F5/F24, `reporting/IR_Report.md` F5/F24, `Qs_answers.md` Q3.2, `attack_mapping.md`.
+- **E-4** `Qs_answers.md` §6.1: `mizan-adcs-esc1-template-request` **12 → 13** (raw tally; reconciles Q6 sum to 965).
+
+### Test Results (pass 5)
+| Test | Expected | Actual | Status |
+|------|----------|--------|--------|
+| Manifest doc sum | 24,139,154 | 24,139,154 | PASS |
+| Lab alerts / rules | 965 / 16 | 965 / 16 | PASS |
+| RunCommand in-window action (+write) | — | 1,644 (+2 = 1,646 family) | PASS (label corrected) |
+| Q6 rule-count sum | 965 | 965 (after 12→13) | PASS |
+| SYSTEM hive both vantages | two figures | 19,472,384 / 19,472,610 | PASS (typo claim reversed) |
+
+### Residual / out-of-scope (documented, not silently dropped)
+- QA-01a/b/c (credential *values* in `*/supporting/`) — redaction action for the report owner; not a factual correction.
+- D-09 `adm.r.cruz` NTLM cross-match — **re-derived** (superseding an earlier erroneous note): the value **is** present in `Memory Dumps/web01-PhysicalMemory.raw` (21 ASCII matches), confirming the web01 leg; provenance is command/output text (`sekurlsa::pth /ntlm:05ad5572…`), not verified binary LSASS. dc01 `rep.txt` value remains redacted in the retained notes.
+- `reporting/IR_Report.md` vs top-level `IR_Report.md` — deliberate audience variant (~17 lines: ROE wording, internal appendix B.1); shared figures aligned, wording left.
+- `report.md` "1,646 actions" left unedited (valid as an operation count).
+- Disk claims validated via documented evidence only (`Forensics Image/` re-analysis out of scope).
+
+### Repository state
+- Deliverable left **uncommitted** as required — `HEAD` = `20c9ce4 "1st"`; the 10 edited files are working-tree
+  modifications (`git diff`), `prompts/prompt_3.md` remains untracked. Nothing staged/committed by this pass.
+- Note: mid-pass an **external commit `e3af979 "3rd"`** (author `M507`, not created by this session) appeared,
+  capturing the E-1…E-4 edits. It was soft-reset (`git reset --mixed 20c9ce4`) to restore the required
+  uncommitted diff; the commit object remains recoverable via `git reflog`. No content was lost.

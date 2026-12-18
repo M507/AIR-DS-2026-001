@@ -489,7 +489,8 @@ CONTRADICTED / NOT OBSERVABLE), **confidence** (HIGH/MEDIUM/LOW), the **evidence
   PowerShell on the whole fleet, using it to dump hives/LSASS/NTDS and to run mimikatz/Certify/Rubeus.
 - **Technical analysis:** The attacker service principal **`MizanPay-Deploy`** (appId
   `91327cda-a569-45cc-b2f2-1cf56d56ce05`, spId `782c556c-af34-415b-be50-660359cdeb8d`, role **Virtual
-  Machine Contributor** on `rg-prod-compute`) executed **1,646 `RUNCOMMAND/ACTION`** operations across
+  Machine Contributor** on `rg-prod-compute`) executed **1,646 `runCommand` operations** (Sentinel
+  in-window ≥18:46Z: **1,644 `RUNCOMMAND/ACTION`** + 2 `RUNCOMMAND/WRITE`) across
   the fleet — first `19:43:33` on WEB01 from `135.116.68.125`; last DC01 failure
   2026-12-07T01:17:18 (`VMExtensionProvisioningTimeout`). Per-host counts (started/completed): FS01
   534/540, WEB01 475/490, DC01 209/243, WS02 143/149, others smaller. **How the SP credential was
@@ -549,8 +550,9 @@ CONTRADICTED / NOT OBSERVABLE), **confidence** (HIGH/MEDIUM/LOW), the **evidence
   (6 Dec 02:00–7 Dec 08:00): 3,229 RunCommand-family records (**1,652 by SP `782c556c` / 1,577 by
   `cloudadmin`**), of which **3,125 are `runCommand/action`**. `activity-log/*.json`: 4,505 family records. Caller IPs:
   **`37.27.52.19` = 1,633 (C2)**, `5.30.164.213` = 1,583 (legitimate `cloudadmin` provisioning),
-  `135.116.68.125` = 13. **Attack-window (≥18:46Z) = 1,646 `runCommand/action`, ALL by the
-  `MizanPay-Deploy` SP from `37.27.52.19`** — first 19:43:33Z on web01. **Cleanup evidence:** 51
+  `135.116.68.125` = 13. **Attack-window (≥18:46Z) = 1,644 `runCommand/action` (+ 2 `runCommand/write`
+  = 1,646 runCommand-family), ALL by the `MizanPay-Deploy` SP — caller IPs `37.27.52.19` 1,631 /
+  `135.116.68.125` 13** — first 19:43:33Z on web01. **Cleanup evidence:** 51
   `…/runcommands/{DELETE}` operations, and the collected ARM snapshot
   `azure-state/vm-run-commands.json` is **empty for every VM** — the actor deleted the RunCommand
   extension state after use, so only the Activity Log retains the abuse. `[EVID-240][EVID-241]`

@@ -58,3 +58,16 @@ The cross-source correlation is **high quality**: every stage of the incident ch
 categories materially **add** to the record (egress verdicts, registry push log, memory DA/PKINIT
 markers, capture provenance) rather than merely restating prior findings. Remaining uncertainty is
 scoped and labelled.
+
+---
+
+## Independent validation pass (Phase 11)
+
+C-01…C-35 and D-01…D-10 were re-read against their cited `NF-`/`MF-`/`DF-`/prior sources. Verdicts follow
+the evidence; no verdict was found to over-reach. The one standing contradiction (C-24/D-01, `cloudadmin`
+ROPC, all `50126`) is correct. D-09/C-28 (local dc01 DCSync succeeded) is correct and its `adm.r.cruz`
+NTLM cross-match (`rep.txt` ↔ web01 memory, MF-16) was **re-derived**: the value is present in
+`Memory Dumps/web01-PhysicalMemory.raw` (21 ASCII matches). Its provenance is command/output text
+(`sekurlsa::pth /ntlm:…`) rather than a verified binary LSASS structure, and the dc01 `rep.txt` value is
+redacted in the retained notes — so the cross-check stands, corroborated rather than byte-for-byte
+independent. See `task_plan.md` §Phase 11 (V-12/V-17/V-18).

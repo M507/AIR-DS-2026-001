@@ -19,7 +19,7 @@ Mapped **only** from observed evidence. Each row cites the stream/evidence artef
 | Command and Scripting Interpreter: PowerShell | T1059.001 | RunCommand `scriptNN.ps1` as SYSTEM (`evidence/ps_attacker_scripts.jsonl`) |
 | Command and Scripting Interpreter: Unix Shell | T1059.004 | `sh /tmp/pl.sh`, `bash -c` on lnx01 (`logs-auditd.log`) |
 | Command and Scripting Interpreter: Windows Command Shell | T1059.003 | web-shell `cmd /c`, `pth.bat` (`evidence/sysmon_attacker_procs.jsonl`) |
-| Cloud Administration Command | T1651 | **Azure VM Run Command** — 1,646 `RUNCOMMAND/ACTION` by `MizanPay-Deploy` SP (`logs-azure.activitylogs`); **690 recovered `scriptNN.ps1` bodies (`evidence/runcommand_scripts.jsonl`, F12) [MDE: *Azure RunScript used to deploy malicious code*]** |
+| Cloud Administration Command | T1651 | **Azure VM Run Command** — 1,646 `runCommand` operations (1,644 `RUNCOMMAND/ACTION` + 2 `RUNCOMMAND/WRITE`) by `MizanPay-Deploy` SP (`logs-azure.activitylogs`); **690 recovered `scriptNN.ps1` bodies (`evidence/runcommand_scripts.jsonl`, F12) [MDE: *Azure RunScript used to deploy malicious code*]** |
 | Container Administration Command | T1609 | Kubelet `/run/...?cmd=` exec into pods (`logs-auditd.log`) |
 | Scheduled Task/Job | T1053.005 | ws01 `\IT\Patch Saturday reminder`, `\IT\Disk space report`, `\IT\GPO report` (**resolved benign — `r.cruz` automation**, F6) (`evidence/security_4697_4698_services.jsonl`) |
 
@@ -150,7 +150,7 @@ The Azure Logs corpus independently corroborates every mapped cloud technique an
 |---|---|---|
 | Exploit Public-Facing Application | T1190 | WAF `112,185` rule hits from `37.27.52.19` (`SQLI.conf`/`RCE.conf`); SQLi `UPDATE admin_users SET role='admin'`; upload filter bypass via casing/`.jpg`-wrapping (`law-mizan-soc/AGWFirewallLogs.jsonl` L1136/1145/1147; `MizanUpload_CL.jsonl`; F23) |
 | Server Software Component: Web Shell | T1505.003 | KYC uploads of `x/y/r/g/s/e/sh/put/srv/srv2/f.ASHX` w/ SHA-256 (`MizanUpload_CL.jsonl`; `DeviceFileEvents`; F23/F27) |
-| Cloud Administration Command | T1651 | **1,646 `runCommand/action`** by SP `MizanPay-Deploy` (`782c556c`) from `37.27.52.19`; RUNCOMMAND extension state later **deleted/empty** (`AzureActivity.jsonl` L425; `activity-log/*.json`; `azure-state/vm-run-commands.json`; F24) |
+| Cloud Administration Command | T1651 | **1,644 `runCommand/action`** (+ 2 `runCommand/write` = 1,646 family) by SP `MizanPay-Deploy` (`782c556c`) — caller IPs `37.27.52.19` (1,631) / `135.116.68.125` (13); RUNCOMMAND extension state later **deleted/empty** (`AzureActivity.jsonl` L425; `activity-log/*.json`; `azure-state/vm-run-commands.json`; F24) |
 | Valid Accounts: Cloud Accounts | T1078.004 | `helpdesk.temp` (plaintext AD `Description` pwd) succeeded from `37.27.52.19`; `adm.r.cruz` used for Entra escalation (`entra-mizan/signIns-*`; `defender-xdr/hunting/EntraIdSignInEvents.jsonl` L10411; F25) |
 | Brute Force: Password Spraying / Credentials | T1110.003 / .004 | spray from `37.27.52.19` (`curl/7.88.1`, `Python-urllib/3.12`): `e.costa` 99×`50126` → **`50053` (locked)**; `adm.r.cruz`/`cloudadmin`/`helpdesk.temp`/`r.cruz` (F25) |
 | Account Discovery / Domain Account | T1087.002 / T1087.004 | Defender `IdentityQueryEvents`: `svc_settle`/`adm.r.cruz` LDAP `AllObjects/AllComputers/AllAccounts/AllGroups/AllUsers` vs dc01; Graph `/users/delta()`, `/directoryRoles`+members (F25/F27) |
